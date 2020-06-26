@@ -1,0 +1,11 @@
+we have 5 logging levels:
+Debug
+Info
+Warning
+Error
+Critical
+
+By default, logging contains warning, error and critical log statements ignoring debug and info logging statements.
+
+import logging
+

@@ -1,0 +1,29 @@
+abs() -> it produces absolute value i.e. you can use it to get the positive value out of negative value.
+a = -6
+print(abs(a)) -> 6
+print(abs(-5.345)) -> 5.345
+
+pow(x, y) -> it produces x to the power of y i.e. x ** y
+5 ** 3 -> 125
+pow(5,3) -> 125
+
+max(4, 6) -> 6 (gives the bigger number)
+min(4, 6) -> 6 
+round(3.5) -> 3
+round(3.7) -> 4
+round(3.456567, 2) -> 3.45
+round(3.45667, 4) -> 3.4566
+
+Some more math functions for what you need to import math module:
+from math import *
+
+floor() and ceil() function:
+These are basically used for decimal numbers. For the positive decimal numbers, floor() returns the same number but ceil() returns the one step bigger number. For the negative decimal numbers, floor() retunrs one step less number and ceil number returns the same number.
+floor(3.7) -> 3			floor(-1.01) -> -2
+ceil(3.7) -> 4       		ceil(-1.01) -> -1
+floor(3.01) -> 3                floor(-1) -> -1
+ceil(3.01) -> 4			ceil(-1) -> -1
+floor(3.0) -> 3
+ceil(3.0) -> 3
+
+squrt(36) -> 6 => returns the square root of number.

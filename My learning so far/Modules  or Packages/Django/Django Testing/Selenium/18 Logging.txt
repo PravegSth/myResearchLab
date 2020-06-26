@@ -1,0 +1,63 @@
+Logging:
+Every action of event is saved in the log files. By checking the log file, we can see if there is any issue like sometimes our code fails, sometimes we get warnings, sometimes we get forbidden and so on.
+
+Log Levels:
+DEBUG, INFO, WARNING, ERROR, CRITICAL
+
+Create a file named LoggingDemo.py
+import logging
+
+#logging.debug/info/warning/error/critical
+
+logging.debug("This is a debug message")
+logging.info("This is info message")
+logging.warning("This is warning message")
+logging.error("This is error message")
+logging.critical("This is criticial message")
+
+=> If you run this, debug and info message will not be displayed, Only the warning, error and critical message will be displayed. Because debug and info are not so critical.
+
+Okay, right now the messages are displayed on the console window, but we want them to print them on log file, not on the console window.
+Before the loggin messages, do
+
+logging.basicConfig(filename="C://D drive//Python//Log//test.log")
+=> It will create test.log with those three messages except debug and info message.
+
+If you want debug and info message to be saved as well, we have to define level along with logging.basicConfig. DEBUG is the lowest level, so if we define the level as DEBUG, it will save all the logging messages.
+
+logging.basicConfig(filename="C://D drive//Python//Log//test.log", level=logging.DEBUG)
+=> Now all the log messages will be saved in test.log
+
+It will show like this,
+DEBUG:root:This is debug message
+INFO:root:This is info message
+
+So, the level is displayed first, then the user is printed and then the message is printed.
+We can also format it. Let's say we want the time to displayed first, followed by level and message.
+We can do that by this,
+
+logging.basicConfig(filename="C://D drive//Python//Log//test.log", 
+		    format='%(asctime)s: %(levelname)s: %(message)s', 
+		    level=logging.DEBUG)
+
+if you also want to format the date, you can add datefmt like below:
+logging.basicConfig(filename="C://D drive//Python//Log//test.log", 
+		    format='%(asctime)s: %(levelname)s: %(message)s', 
+		    datefmt='%m/%d/%Y %I:%M:%S %p',
+		    level=logging.DEBUG)
+
+
+Here, we are using loggin.debug(Msg), loggin.info(Msg) and so on, but while on the project we do not create log message like this, we use logger object.
+Eg. LoggingDemo2.py
+import logging
+
+logging.basicConfig(filename="C://D drive//Python//Log//test.log", 
+		    format='%(asctime)s: %(levelname)s: %(message)s', 
+		    datefmt='%m/%d/%Y %I:%M:%S %p' )
+
+logger = logging.getLogger()
+logger.setLevel(logging.DEBUG)
+
+logger.debug("This is a debug message")
+logger.info("This is info message")
+blah blah blah 

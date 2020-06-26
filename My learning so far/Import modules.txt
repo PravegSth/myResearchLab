@@ -1,0 +1,15 @@
+import my_module
+-> here, if you want to use any variable or function of this module, you need to use them with the module name. i.e. if you want to use variable named "age" and function named "get_age()" you type,
+my_module.age
+my_module.get_age()
+
+from my_module import *
+-> here, you don't to type the name of the module to use the variable and funtion of this moduel. i.e. if you want to use "age" and "get_age()" you type,
+age
+get_age()
+
+
+So, from my_module import * is bit dangerous because if we import two or more modules that have same variable name of function name, then using those varaible or function may not produce desired output.
+But, using import my_moduel, if we import two or more modules, we will specify the variable with it's name so that the program will know which module to use.
+
+When you import a file, if there is a print statement, then that print statement also runs on your file. (That's Fucking Stupid)

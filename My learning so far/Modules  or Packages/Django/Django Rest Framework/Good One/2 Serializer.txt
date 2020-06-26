@@ -1,0 +1,75 @@
+What is Serializer 
+Before sending data to the client we need to serialize the data to JSON. the first thing we need to get started on our Web API is to provide a way of serializing and deserializing the data instances into representations such as json. We can do this by declaring serializers that work very similar to Django’s forms.
+
+So now it is time to create our model, now you need to open your models.py file in your app, and add this code, basically we are going to create an Article model.
+models.py,
+from django.db import models
+ 
+class Article(models.Model):
+    title = models.CharField(max_length=100)
+    author =models.CharField(max_length=100)
+    email = models.EmailField(max_length=100)
+    date = models.DateTimeField(auto_now_add=True)
+  
+    def __str__(self):
+        return self.title
+
+python manage.py makemigrations
+python manage.py migrate
+
+admin.py,
+from django.contrib import admin
+from .models import Article
+ 
+admin.site.register(Article)
+
+
+OK now we are going to add codes in our serializer.py file, that we have already created. there are different serialzers that you can use like Serializer or ModelSerializer, we will do this step by step.
+serializer.py,
+from rest_framework import serializers
+from .models import Article
+ 
+class ArticleSerializer(serializers.Serializer):
+    title = serializers.CharField(max_length=100)
+    author = serializers.CharField(max_length=100)
+    email = serializers.EmailField(max_length=100)
+    date = serializers.DateTimeField()
+ 
+    def create(self, validated_data):
+        # Create and return a new `Article` instance, given the validated data.
+        return Article.objects.create(validated_data)
+
+    def update(self, instance, validated_data):
+        #Update and return an existing `Article` instance, given the validated data.
+        instance.title = validated_data.get('title', instance.title)
+        instance.author = validated_data.get('author', instance.author)
+        instance.email = validated_data.get('email', instance.email)
+        instance.date = validated_data.get('date', instance.date)
+        instance.save()
+        return instance
+
+The first part of the serializer class defines the fields that get serialized/deserialized. The create() and update() methods define how fully fledged instances are created or modified when calling serializer.save()
+If we use ModelSerialzer, we don't need to add any of those, we will just define the model and fields that we want to use. But for now, we need to add all these fields and create() and update().
+
+A serializer class is very similar to a Django Form class, and includes similar validation flags on the various fields, such as required, max_length and default.
+
+Now, let's go to python shell.
+from api_basic.model import Article
+from api_basic.serializers import ArticleSerializer
+from rest_framework.renderers import JSONRenderer
+from rest_framewrok.parsers import JSONParser
+
+a = Article(title='Article Title', author='Praveg', email='pra@gmail.com')
+a.save()
+a = Article(title='New Article', author='John', email='john@gmail.com')
+a.save()
+serializer = ArticleSerializer(a)
+serialzer.data => {'title': 'New Article', 'author': 'John', 'email': 'john@gmail.com', 'date':'2019***'}
+
+#To finalize the serialization, we need to render this data on JSON
+content = JSONRenderer().render(serializer.data)
+content => b'{'title': 'New Article', 'author': 'John', 'email': 'john@gmail.com', 'date':'2019***'}
+
+#Here we serialized the model instance, but we can also serialize the query set. So in the Aritcle model, we have two data set. Let's serialize both of them.
+serializer = ArticleSerializer(Article.objects.all(), many=True)
+serializer.data => You will get both data in the form of dictionary.

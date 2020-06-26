@@ -1,0 +1,10 @@
+Open terminal or cmd
+
+Install pyinstaller
+pip install pyinstaller
+
+Go to your file location
+cd c:\python\day1\projects (Replace the path with your path where you have saved the file)
+
+type following code for the file you want to make executable
+pyinstaller --onefile hello.py (Replace hello.py with your filename)

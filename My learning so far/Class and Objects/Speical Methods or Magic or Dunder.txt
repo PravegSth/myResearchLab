@@ -1,0 +1,37 @@
+__init__ -> Dunder init
+
+
+Class Employee:
+	def __repr__(self):
+		return "Employee('{}', '{}', '{}')".format(self.first, self.last, self.pay)
+	
+
+	def __str__(self):
+		return '{} - {}'.format(self.fullname(), self.email)
+
+emp_1 = Employee('Praveg','Sth',50000)
+print(emp_1) 
+Before defining __repr__ method, it would only so the where in the memory it is saved. After defining __repr__, it will return what it is returned in the method.
+-> Employee('Praveg','Sth',50000)
+
+If __str__ method is also defined, then it will return what is returned in the __str__ method even if there is __repr__ method.
+print(emp_1)
+-> Praveg Sth - Praveg.Sth@gmail.com
+
+If you want to call both of those methods,
+print(repr(emp_1)) OR print(emp1.__repr__())
+print(str(emp_1)) OR print(emp1.__str__())
+
+
+There are many other dunder methods in python. for eg.
+print(1+2) = 3 here, int is using the dunder add method.
+print(1+2) = print(int.__add__(1,2)) -> 3
+
+print('a' + 'b') = print(str.__add__('a', 'b')) -> ab
+
+if we want to add the pay of two employees we can __add__ method in the class.
+def __add__(self, other):
+	return self.pay + other.pay
+
+print(emp_1 + emp_2) 
+=> Here + is associated with __add__ and we have defined __add__ in the class that returns the sum of two pay, therefore it will return the total of emp_1.pay and emp_2.pay

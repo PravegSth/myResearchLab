@@ -1,0 +1,141 @@
+import datetime 
+
+date
+d = datetime.date(2016, 7, 24)
+print(d) -> 2016-7-24
+NOTE: do not pass 07, pass 7
+
+tday = datetime.date.today()
+print(tday) -> gives date of today
+print(tday.year) -> gives the year of today
+print(tday.day) -> gives the day of month i.e. 1 to 30
+
+print(tday.weekday())
+For weekday, Monday = 0 and Sunday = 6
+so weekday will be from 0 to 6
+
+print(tday.isoweekday())
+For isoweekday, Monday = 1 and Sunday = 7
+so isoweekday will be from 1 to 7
+
+timedelta
+tday = datetime.date.today()
+tdelta = datetime.timedelta(days=7)
+print(tday + tdelta) -> It will print the date of after 7 days from today
+print(tday - tdelta) -> It will print the date of before 7 days from today
+
+timedelta = date1 + date2
+OR
+timedelta = date1 - date2
+
+eg.
+bday = datetime.date(2020, 3, 30)
+till_bday = bday - tday
+prit(till_bday) -> It will print how many days left till my birthday, it will show the time
+print(till_bday.days) -> Now it will only print the days
+print(till_bday.total_seconds()) -> It will show how much seconds left till the birthday
+
+
+time
+When we work with date, we work with year, month and day.
+When we work with time, we work with hour, minute, second and microsecond
+t = datetime.time(9, 30, 45, 100000)
+print(t) -> 09:30:45.100000
+print(t.hour) -> 9
+
+datetime
+When we work with datetime, we work with date and time.
+dt = datetime.datetime(2016, 7, 26, 12, 30, 45, 100000)
+print(dt) -> 2016-07-26 12:30:45.100000
+print(dt.date()) -> 2016-07-26
+print(dt.time()) -> 12:30:45.100000
+
+datetime with timedelta
+dt = datetime.datetime(2016, 7, 26, 12, 30, 45, 100000)
+tdelta = datetime.timedelta(days=7)
+print(dt + tdelta) -> date and time after the 7 days from dt
+
+tdelta = datetime.timedelta(hours=12)
+print(dt + tdelta) = date and time after 12 hours from dt
+
+The above examples are not time zone aware, because they don't give utc time. so they are called naive datetime.
+Timezone:
+dt_today = datetime.datetime.today() -> it will give the date of today
+dt_now = datetime.datetime.now() -> we can give timezone with this
+dt_utcnow = datetime.datetime.utcnow() -> we can give timezone with this
+
+To use timezone in an easier way, you can install the pytz module.
+Go to cmd and type pip install pytz
+After installing pytz
+
+import datetime
+import pytz
+
+dt = datetime.datetime(2016, 7, 26, 6, 8, 12, tzinfo=pytz.UTC) => here we left the microsecond
+print(dt) -> 2016-07-27 06:08:12+00:00
+
+dt_now = datetime.datetime.now(tz=pytz.UTC)
+print(dt_now) -> 2016-07-27 18:45:02.382576+00:00
+=> it prints the current utc time
+
+dt_utcnow = datetime.datetime.utcnow().replace(tzinfo=pytz.UTC)
+print(dt_utcnow) -> 2016-07-27 22:45:02.382576+00:00
+
+datetime.datetime.now(tz=pytz.UTC) & datetime.datetime.utcnow().replace(tzinfo=pytz.UTC) gives almost similar output, so we can just use datetime.datetime.now(tz=pytz.UTC) because it is less code.
+
+import datetime
+import pytz
+
+dt_now = datetime.datetime.now(tz=pytz.UTC)
+print(dt_now) -> it ill print the current utc time
+
+for tz in pytz.all_timezones:
+	print(tz) -> It will print all the timezones
+
+if you want to see the date and time of US/Mountain timezone,
+dt_mtn = dt_now.astimezone(pytz.timezone('US/Mountain'))
+print(dt_mtn) -> it will print the date and time of US/Mountain timezone.
+
+You can verfiy which timezone is your place, and if you see the date and time like this, then it should print the date and time as in your system date and time.
+for eg.,
+New Jersy is the Eastern timezone.
+
+dt_now = datetime.datetime.now(tz=pytz.UTC)
+dt_nj = dt_now.astimezone(pytz.timezone('US/Eastern'))
+print(dt_now)
+print(dt_nj)
+=> You will see the 4 hours difference between UTC timezone and NJ timezone.
+
+
+In the above example, dt_now is timezone aware datetime.
+dt = datetime.datetime.now() => this is not timezone aware, so it is naive datetime.
+so, we cannot get the datetime on other timezone with dt.
+dt_ma = dt.astimezone(pytz.timezone('US/Mountain')) -> Error because dt is naive datetime.
+
+In order to convert naive datetime into timezone aware datetime, we use localize function.
+dt = datetime.dateetime.now()
+east_tz = pytz.timezone('US/Eastern')
+
+dt = east_tz.localize(dt) -> now dt is timezone aware datetime
+
+Now, we can use dt to get datetime of other timezone
+dt_mtn = dt.astimezone(pytz.timezone('US/Mountain'))
+print(dt_mtn) -> gives the datetime of US/Mountain timezone.
+
+NOTE
+now = datetime.datetime.now(tz=pytz.UTC) -> It will give the current UTC datetime
+now = datetime.datetime.now(tz=pytz.timezone('US/Eastern')) -> It will give datetime of US/Eastern zone
+
+
+isoformat:
+dt_east = datetime.datetime.now(tz=pytz.timezone('US/Easter'))
+print(dt_east.strftime('%B %d, %Y')) -> April 11, 2020
+=> Go to python documents and see the codes for different format
+
+dt_str = 'April 11, 2020'
+dt = datetime.datetime.strptime(dt_str, '%B %d, %Y')
+print(dt) -> 2020-04-11
+
+Therefore, strftime converts datetime to string
+	   strptime converts string to datetime
+

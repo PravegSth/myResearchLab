@@ -1,0 +1,68 @@
+Assertion is basically the verificaton for the test case.
+
+assertEqual
+It compare two parameter, if both parameter are same then the test passes, else the test fails.
+driver.get("https://www.google.com/")
+titleOfGoogle = driver.title
+self.assertEqual("Google", titleOfGoogle)
+
+#You can also give message in case of test failure, as a third parameter.
+self.assertEqual("Google", titleOfGoogle, "Webpage title is not same")
+
+assertNotEqual
+It compare two parameter, if both parameter are same then the test fails, else the test passes.
+
+
+assertEqual and assertNoteEqual are usefull for comparing two parameters, but if we have to compare more than two parameters, then it becomes difficult with them. But assertTrue and assertFalse can be used for comparing multiple parameters.
+
+assertTrue & assertFalse
+If checks the expression and if the expression is True, the the test passes, else the test fails.
+driver.get("https://google.com")
+titleOfPage = driver.title
+self.assertTrue(titleOfPage == "Google") => pass
+self.assertFalse(titleOfPage == "Youtube") => pass
+
+assertIsNone & assertIsNotNone
+assertIsNone checks whether the parameter contains some value or not. If the paramenter doesn't contain any value that means it has none value so the test will pass else the test will fail. assertIsNotNone is vice versa of assertIsNone.
+driver = webdriver.Chrome("path")
+self.assertIsNone(driver) => It will fail, because driver has some value. driver is not None.
+
+driver = None
+self.assertIsNone(driver) => It will pass, because driver has no value.
+
+assertIn & assertNotIn
+assertIn verifies where the first element is present in the second element. If first element is present is the second element, then test passes else fails.
+assertNotIn is vice versa of assertIn.
+These two methods are helpful when you want to verify the presence of value in a list, tuple, set and dictionary.
+
+def testName(self):
+	language = ["python", "java", "Ruby"]
+	self.assertIn("python", language) => test will pass
+	self.assertIn("C++", language) => test will fail
+
+
+assertGreater
+It verifies whether first value is greater than second value or not.
+def testName(self):
+	self.assertGreater(100, 10) => test will pass
+	self.assertGreater(8, 10) => test will fail
+
+aasertGreaterEqual
+It verifies whether first value is greater or equal than the seconde value of not.
+def testName(self):
+	self.assertGreaterEqual(100, 10) => test will pass
+	self.assertGreaterEqual(10, 10) => test will pass
+	self.assertGreaterEqual(8, 10) => test will fail
+
+assertLess
+It verifies whether first value is less than second value or not.
+def testName(self):
+	self.assertLess(100, 10) => test will fail
+	self.assertGreater(8, 10) => test will pass
+
+assertLessEqual
+It verifies whether first value is less or equal than the seconde value of not.
+def testName(self):
+	self.assertLessEqual(100, 10) => test will fail
+	self.assertLessEqual(8, 10) => test will pass
+	self.assertLessEqual(10, 10) => test will pass

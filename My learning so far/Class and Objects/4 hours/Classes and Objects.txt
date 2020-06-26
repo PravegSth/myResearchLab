@@ -1,0 +1,20 @@
+With class you can define your own data type, for eg. you can define data type for you phone and store every phone data with that.
+
+Let's create student datatype with student class.
+Student.py
+class Student:
+	
+	#def __init__(self): -> initialize function (map out what attributes the student must have)
+	def __init__(self, name, major, gpa, is_on_probation):
+		self.name = name
+		self.major = major
+		self.gpa = gpa
+		self.is_on_probation = is_on_probation
+
+app.py
+from Student import Student -> from Student file import Student class
+
+student1 = Student("Jim", "Business", 3.1, False) -> create a student object with following attributes
+
+print(student1.name) -> Jim
+print(student1.gpa) -> 3.1

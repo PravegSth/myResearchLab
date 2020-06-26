@@ -1,0 +1,23 @@
+In the views.py of any app for example course app, do
+from django.views import View
+
+#View = BASE VIEW Class
+
+class CourseView(View):
+	def get(self, request, *args, **kwargs):
+		return render(request, 'about.html', {})
+		[NOTE: When we inherit View, we can only have either def get() or def post()]
+
+In the urls.py of course app,
+path('', CourseView.as_view(), name="course-list"),
+
+We can also do,
+class CourseView(View):	
+	template_name = "about.html"
+	def get(self, request, *args, **kwargs):
+		return render(request, self.template_name, {})
+
+Also, in the urls.py, we can do,
+path('', CourseView.as_view(template_name='contact.html'), name="course-list"),
+
+Now, it will take us to contact.html even if in the view, we are rendering to the about.html.

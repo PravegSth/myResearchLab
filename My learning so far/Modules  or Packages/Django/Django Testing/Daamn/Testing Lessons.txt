@@ -1,0 +1,8 @@
+Pytest tutorial 
+https://www.youtube.com/playlist?list=PLbpAWbHbi5rPC8O7WIPXA4V8JLRnTPVGR
+
+Selenium tutorial
+https://www.youtube.com/watch?v=o3tYiyE_OXE
+
+Pytest and Selenium on linux
+https://pybit.es/selenium-pytest-and-django.html

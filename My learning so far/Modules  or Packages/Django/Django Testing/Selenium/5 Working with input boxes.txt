@@ -1,0 +1,13 @@
+How to find how many textboxes are there in the web page.
+For this, we need find the common attribute between all the textboxes. Most of the time, all the text boxes have the same class. So, let's say we have form.html where ther are firstName, lastName and email. All there textboxes have class="text_field".
+
+from selenium.webdriver.common.by import By
+
+inputboxes = driver.find_element(By.CLASS_NAME, 'text_field')
+print(len(inputboxes)) => gives total no. of textboxes
+
+
+Now, how to provide value in textbox:
+driver.find_element(BY.ID, 'RESULT_TextField-1').send_keys('Praveg') => input value Praveg into the first textbox
+
+Working with radio and checkbox is only click() and is_selected()

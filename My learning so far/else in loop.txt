@@ -1,0 +1,30 @@
+else in loops:
+
+if there is else condition after loop, that means any code that is inside that else condition will only run if the loop didn't break. i.e. if there is a break condition in loop, and if that break condition occured, then else condition will not run, but if the break condition didn't occur in the loop, then else condition will run.
+
+for i in [1,2,3,4,5]:
+	print i
+	if i==6:
+		break
+else:
+	print("break didn't occur")
+=> here, break will not happen, so else will run and print 
+1
+2
+3
+4
+5
+"break didn't coour"
+
+for i in [1,2,3,4,5]:
+	print i
+	if i==5:
+		break
+else:
+	print("break didn't occur")
+=> here, break will happen, so else will not run and print
+1
+2
+3
+4
+5

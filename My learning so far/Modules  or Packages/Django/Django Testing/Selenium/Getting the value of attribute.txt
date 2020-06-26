@@ -1,0 +1,8 @@
+#First find the element by id or name or xpath or anything
+element = driver.find_element_by_xpath("/html/body/ytd-app/div/div/ytd-masthead/div[3]/input")
+
+
+#After finding that element, you can get the value of any other attribute like its id or name or anything
+value = element.get_attribute("id")
+print(value)
+=> It will print the id of the element that we found using it's xpath

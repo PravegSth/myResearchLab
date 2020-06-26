@@ -1,0 +1,62 @@
+let's we are opening a file text_file.txt
+
+try:
+	f = open('textfile.txt')
+except Exception:
+	print("Sorry! File doesn't exist")
+=> here except block will run because file name is incorrect.
+
+try:
+	f = open('textfile.txt')
+except Exceptoin as e:
+	print(e)
+=> here, instead of our custom error message, the system error message will be printed.
+
+try:
+	f = open('text_file.txt')
+	a = bcd
+except Exception:
+	print("Sorry! File doesn't exist")
+=> here file name is correct but except block will run, because we don't have any variable bcd. But except block will still print File doesn't exist. Exception is the general exception i.e. that runs if we haven't specified the original exception.
+
+try:
+	f = open('text_file.txt')
+	a = bcd
+except FileNotFoundError:
+	print("Sorry! File doesn't exist")
+except Exception as e:
+	print(e)
+=> here, file name is correct so FileNotFoundError will not run, but we have another error because bcd is not defined so Exceptoin block will run showing the system error message.
+
+try:
+	f = open('text_file.txt')
+	a = bcd
+except FileNotFoundError:
+	print("Sorry! File doesn't exist")
+except Exception as e:
+	print(e)
+else:
+	print(f.read())
+	f.close()
+finally:
+	print("Executing finally...")
+=> here, the else: block will only run if there is no exception. finally: block will run regardless of the exception. since a = bcd is an error so else block will not run but finally block will run whether there is error or not.
+
+
+We can ourselv raise the exceptoin.
+try:
+	f = open('text_file.txt')
+	if f.name == 'text_file.txt':
+		raise Exception  => here we raise the exception
+except FileNotFoundError:
+	print("Sorry! File doesn't exist")
+except Exception as e:
+	print('Error!')
+else:
+	print(f.read())
+	f.close()
+finally:
+	print("Executing Finally...")
+=> here, we raised the exception, so the Exception block will run and print Error!. else block will not run because we have error. finally will run and print Executing Finally...
+Error!
+Executing Finally...

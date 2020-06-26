@@ -1,0 +1,5 @@
+activate your virtual environment of your project
+pip install djangorestframework
+
+go to settings.py and in the django apps, add
+'rest_framework',

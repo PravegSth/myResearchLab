@@ -1,0 +1,41 @@
+Uploading file is done through <form>
+
+driver.switch_to_frame(0) => form choose gareko re ghanta jasto
+
+driver.find_element_by_xpath("xpath_of_upload_button").send_keys("C://D drive/picture/profile.jpg")
+=> Here we uploaded profile.jpg on the form
+
+
+#Downloading a file
+driver.find_element_by_xpath("xpath_of_download_button").click() => HAHAHA
+
+You can also specify the location where you want to download the files. Before creating driver, do
+from selenium.webdriver.chrome.options import Options
+
+chromeOptions = Options()
+chromeOptions.add_experimental_option("prefs", {"download.default_directory": "C:\D drive\new_downloads"})
+
+driver = webdriver.Chrome(executable_path="path_of_exe_file", chrome_options = chromeOptions)
+
+#Firefox browser
+If you are using Firefox, then for the download directory, the code will be different.
+In the Chrome, when you click on download, the file will be downloaded automatically. But in firefox, if you click on download, it will open a dialog box where we have to click OK, then only download starts. So we can actually disable this dialog box to open in selenium.
+
+from selenium import webdriver
+
+fp = webdriver.FirefoxProfile()
+fp.set_preference("browser.helperApps.neverAsk.saveToDisk", "text/plain,application/pdf")
+=> Here we are making the firefox not to ask for download diaglog box when we click download.
+
+fp.set_preference("browser.download.manager.showWhenStarting", False)
+
+fp.set_preference("broswer.download.dir", "C:\D drive\new_downloads")
+
+fp.set_preference("browser.download.folderList", 2)
+
+fp.set_preference("pdfjs.disabled", True)
+
+driver = webdriver.Firefox(executable_path="path_to_geckodriver.exe", firefox_profile=fp)
+driver.get("website")
+
+driver.find_element_by_xpath("xpath_of_download_button").click()

@@ -1,0 +1,25 @@
+To search the package name.
+pip search Pympler -> shows the name of this Package
+pip install Pympler -> to install this Package
+pip list -> shows all the packages we have in the python
+pip freeze -> shows all the packages we have installed
+
+pip list -o -> shows the version of pip (setuptools)
+pip install -U setuptools -> to update the setuptools
+
+pip install -U package_name -> to update the package
+
+pip install package_name== -> to see the list of all the versions of this package
+
+pip install package_name==version_number -> to install specific version of package
+
+Let's say you want to provide the list of all your installed packages to work on the same project. 
+pip freeze > packages.txt -> saving the list in the packages.txt
+
+pip install -r packges.txt -> install all the packages that are listed in the packages.txt
+
+
+pip list --outdated -> shows all the outdated packages
+
+pip freeze --local | grep -v '^\-e' | cut -d = -f 1 | xargs -n1 pip install -U
+-> It will update all the packages that needs to be updated.

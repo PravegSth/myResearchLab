@@ -1,0 +1,96 @@
+If we have lot's of posts, we don't want all of them to display on the same page. So we could use paginate to display certain posts in one page. SQLAlchemy helps us on paginate.
+We've been doing Post.query.all(), now we'll do Post.query.paginate()
+posts = Post.query.paginate() => here, posts will be the panigate object
+posts.per_page => no. of posts on one page. default value is 20.
+posts.page => gives us the page where we are currently at i.e. 1
+Let's say we have 25 posts. the default posts per page is 20 so on page 1, there will be 20 posts and on page 2, there will be 25 posts. Whlie looping through in paginate, we have to use items like below,
+for post in posts.items:
+	print(post) -> It will print 20 posts because we are on the page 1
+
+posts = Post.query.paginate(page=2) => We set page=2
+for post in posts.items:
+	print(post) -> It will print 5 posts because we're on the page 2
+
+Okay, now if you want to change the no. of posts per page
+posts = Post.query.paginate(per_page=5) => now there will be 5 posts per page
+posts = Post.query.paginate(per_page=5, page=2) => now there will be second 5 posts because these are posts of page 2
+
+print(posts.total) => 25
+
+now, go to routes.py, on the home route, change the Post.query.all() to 
+posts = Post.query.paginate(per_page=5)
+
+to get the page number, below def home(): do
+page = request.args.get('page', 1, type=int)
+=> here, default page no. is 1, we defined type is int because if the user pass any other data type as a page number, the page should throw value error. Now we can pass that page variable to our paginate query.
+posts = Post.query.paginate(page=page, per_page=5)
+
+now, go to home.html and change for post in posts to
+for post in posts.items
+
+now, our home route will display 5 posts per page. default page is 1, so our home route will display posts of page 1, to see the posts of other pages, on the url we can type
+localhost:5000?page=2 => gives post of page 2
+localhost:5000?page=5 => gives post of page 5 which is the last page
+localhost:5000?page=6 => gives error
+
+Now, lets create links to those page numbers. We now have just 5 pages, but to demonstrate the links, let us have more pages. If we do per_page=2, we'll have 2 posts per page so we'll have 13 pages for 25 posts.
+if we do posts.page = 6 and do
+for page in posts.iter_pages():
+	print(page) => It will print the page numbers with links of those pages. But it will not just print all the pages, for certain pages it will print None i.e. like this
+1 2 ... 4 5 6 7 8 9 10 ... 12 13
+We can define how many page numbers we want to show
+
+go to home.html
+afer {% endfor %} do
+{% for page_num in posts.iter_pages() %}
+  {% if page_num %}
+     <a class="btn btn-outline-info mb-4" href="{{ url_for('home', page=page_num) }}">{{ page_num }}</a>
+  {% else %}
+     ...
+  {% endif %}
+{% endfor %}
+
+To customize how many links to display, add arguements in the posts.iter_pages() by doing below
+{% for page_num in posts.iter_pages(left_egde=1, right_edge=1, left_current=1, right_current=2) %}
+=> here we defined that, on the far left side, far right side and left of the current page there will be just 1 link. right_current also includes the current page so we gave it value of 2.
+
+now, to distinguish between the page number that we are currently in with other page numbers, we can change a style of current page number. so your for loop in home.html should look like this,
+{% for page_num in posts.iter_pages(left_egde=1, right_edge=1, left_current=1, right_current=2) %}
+  {% if page_num %}
+    {% if posts.page == page_num %}
+      <a class="btn btn-info mb-4" href="{{ url_for('home', page=page_num) }}">{{ page_num }}</a>
+    {% else %}
+      <a class="btn btn-outline-info mb-4" href="{{ url_for('home', page=page_num) }}">{{ page_num }}</a>
+    {% endif %}
+  {% else %}
+    ...
+  {% endif %}
+{% endfor %}
+
+change the per_page = 5, because 2 is very less.
+
+Now, to display the post as newest to oldest,
+go to routes.py, in the home route, changes the posts variable as
+posts = Post.query.order_by(Post.date_posted.desc()).paginate(page=page, per_page=5)
+
+
+Now, when we click on the username of the post, we want to go to a different route where there is all the post from just that specific user. make a new route in routes.py
+@app.route("/user/<string:username>")
+def user_post(username):
+	page = request.args.get('page', 1, type=int)
+	user = User.query.filter_by(username=username).first_or_404()
+	posts = Post.query.filter_by(author=user)\
+		.order_by(Post.date_posted.desc())\
+		.paginate(page=page, per_page=5)
+	[NOTE: We can use \ to breakdown the long code like we did for posts]
+	return render_template('user_post.html', posts=posts, user=user)
+
+Create user_post.html, copy home.html to user_post.html
+below {% block content %} do
+<h1 class="mb-3">Posts by {{ user.username }} ({{ posts.total }})</h1>
+in the line of {{ post.author.username }}, change the href="#" to
+href="{{ url_for('user_posts', username=post.author.username) }}" 
+do the same href for the home.html and post.html
+
+in the user_post.html, for the page links, change the href to
+href="{{ url_for('user_posts', username=user.username, page=page_num) }}"

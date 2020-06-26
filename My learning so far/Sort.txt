@@ -1,0 +1,65 @@
+sorted() function:
+It will sort the list but it will not save the original list as sorted.
+
+li = [9,1,8,2,7,3,6,4,5]
+s_li = sorted(li) 
+print(s_li) -> [1,2,3,4,5,6,7,8,9]
+print(li) -> [9,1,8,2,7,3,6,4,5]
+
+s_li = sorted(li, reverse = True) -> sort in desceding order
+print(s_li) -> [9,8,7,6,5,4,3,2,1]
+
+sort() method:
+It will sort and save the list.
+li = [9,1,8,2,7,3,6,4,5]
+li.sort()
+print(li) -> [1,2,3,4,5,6,7,8,9]
+
+li.sort(reverse = True) -> sort in descending order
+print(li) -> [9,8,7,6,5,4,3,2,1]
+
+sort() method only works for list. We cannot use sort for tuple or dictionary, but we can use sorted() function with tuple and dictionary, but using sorted() function will return the sorted list.
+tup = (9,6,7,3,4,5,2,1,8)
+tup.sort() -> Error
+s_tup = sorted(tup)
+print(s_tup) -> [1,2,3,4,5,6,7,8,9]
+
+
+dict = {'name':'Praveg', 'age':25, 'job':'Developer', 'os':'Linux'}
+print(sorted(dict)) -> ['age', 'job', 'name', 'os']
+=> It will only sort the keys
+
+
+li = [-6,-5,-4,1,2,3]
+s_li = sorted(li) -> [-6,-5,-4,1,2,3]
+We can use key parameter with sorted()
+s_li = sorted(li, key=abs) -> [1,2,3,-4,-5,-6]
+=> here, abs() runs for each value of li, and then it will sort the values based on the result of abs().
+
+
+Now, let's see the example with class
+class Employee:
+    def __init__(self,name,age,salary):
+        self.name = name
+        self.age = age
+        self.salary = salary
+
+    def __repr__(self):
+        return '({},{},{})'.format(self.name, self.age, self.salary)
+
+e1 = Employee('Praveg',25,100000)
+e2 = Employee('Jay',30,100000)
+(NOTE: print(e1) will run __repr__(self):, if there was no __repr__, then it would show the class object.)
+li = [e1,e2]
+def e_sort(emp):
+    return emp.name
+print(sorted(li, key=e_sort)) -> it will sort based on employee name, because e_sort returns the name, if you want to sort based on age, return emp.age in the e_sort()
+
+print(sorted(li, key=e_sort, reverse=True)) -> to sort in the reverse order.
+
+OR instead of creating e_sort(emp), we can create lambda function.
+print(sorted(li, key=lambda e: e.name))
+
+OR
+from operator import attrgetter
+print(sorted(li, key=attrgetter('name')) -> it will also sort based on name attribute.

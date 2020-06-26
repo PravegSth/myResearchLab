@@ -1,0 +1,166 @@
+So far, we've been using function based views, but now we'll use class based views.
+Ther are different kinds of class based views; ListView, DetailView, CreateView, UpdateView, DelteView and so on. For eg., many websites have similarities, like blog websites show the list of all the blog contents i.e. ListView, When click on those blog contents it will take us to that blog content showing more detail i.e. DetailView, We can also update and delete those blog contents i.e. UpdateView and DeleteView. So django offers these common views so that it does alot of background work for us.
+
+Our home page is showing all the list of blog contents so it is a good candidate for ListView.
+
+Go to views.py of blog app and do
+from django.views.generic import ListView
+
+below the home functoin, do
+class PostListView(ListView):
+	model = Post
+
+In order to use this PostListView instead of home function, open urls.py of blog and do
+from .views import PostListView
+
+replace the views.home to PostListView.as_view()
+=> Here we replaced the home function with PostListView but it is a class so we need to convert it into a view thats why we did PostListView.as_view()
+
+class based view by default look for a specific template, so it will look for blog/post_list.html i.e. <app>/<model>_<viewtype>.html, so we can either make post_list.html template or if we want it to look for home.html then, go to views.py and in PostListView, under model = Post do,
+template_name = 'blog/home.html'
+[NOTE: now in the home template, it will look for the ojectlist to loop through to print each post. So we can either go to the home template and do for post in objectlist or we can leave it as for post in posts by passing the following.]
+context_object_name = 'posts'
+
+now, we can get the list of posts in the home. Now let's make the list from newer post to older post.
+Go to PostListView, under context_object_name, do
+ordering = ['-date_posted']
+
+
+Now let's ceate a view for individual post i.e. DetailView. in the views.py of blog do,
+from django.views.generic import DetailView
+
+class PostDetailView(DetailView):
+	model = Post
+
+go to urls.py of blog and do
+from .views import PostDetailView
+
+now, we have to create a route that contains variable i.e. for the post 1, we need post/1. for the post 2, we need post/2 and so on.
+In the urlpatterns, under the blog-home path, do
+path('post/<int:pk>/', PostDetailView.as_view(), name='post-detail'),
+
+now, by default, this PostDetailView will be look for the template,
+blog/post_detail.html
+let's create this template inside blog i.e. post_detail.html. Copy paste the home.html in it.
+remove for loop. delete <a> from post.title and make h2 class="article-title". Change all the post into object i.e. object.author.profile.image.url, object.author and so on.
+
+Now, let's add links to this route in home.html. in the post.title make,
+href="{% url 'post-detail' post.id %}"
+=> here post.id is the argument that we're passing to this route for pk i.e. primary key.
+
+Okay, now let's make a route for the user to create the new post. go to views.py of users do
+from django.views.generic import CreateView
+
+class PostCreateView(CreateView):
+	model = Post
+	fileds = ['title', 'content']
+
+go to urls.py of users and do,
+from .views import PostCreateView
+
+in the urlpatterns after PostDetailView, do,
+path('post/new/', PostCreateView.as_view(), name='post-create'),
+
+[NOTE: CreateView will not be default look for blog/post_create.html, actually it shares the template with UpdateView so it will be looking for blog/post_form.html, so let's create post_form.html in our users template.
+
+Copy paster register.html to post_form.html, This will look for form variable instead of object variable. We already have form variable in our form so we don't have change that. Change the legend to Blog Post. Change submit into Post. We can delete already have an account section.
+
+Now, if we go to post/new, we'll get the form with Title and Content, but when we try to create the post, it will throw an error saying author is null. So it's not taking the current user as the author of the post. 
+Go to PostCreateView, under fields, do
+def form_valid(self, form):
+	form.instance.author = self.request.user
+	return super().form_valid(form)
+=> here, the form_valid() would have run anyway in the parent class but we are overriding it so that the author is set as the current user before the from_valid() is run.
+
+Now, if we create new post from the browser, it will again give error saying it doesn't have redirect url. i.e. The post has been created successfully but it doesn't know where it wants to go after the post has been created. In the home page, the post has been created but now we just have to let view know where to redirect it after post creation.
+
+We'll be using reverse not redirect. redirect will take you to the specific route but reverse will return the full url to that route as a string. In this case we want to return the url of the string and let the view handle the redirect for us.
+
+Open models.py of blog app and do
+form django.urls import reverse
+
+in the class Post after __str__(self), do
+def get_absolute_url(self):
+	return reverse('post-detail', kwargs={'pk': self.pk})
+
+Now, after creating the post in the browser, it will take us to the detail page for the post we created.
+[NOTE: if you want to go to home page after the post creation, then you could set an attribute in the CreateView called success URL and just set that to the home page instead.] i.e.
+in the PostCreateView, under model=Post do,
+success_url = '/'
+
+OR
+
+def get_success_url(self):
+        return reverse('blog-home') OR return '/'
+
+
+
+Now, we need to make sure user has to login first to create post. go to views.py of blog and do
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+in the class PostCreateView do
+class PostCreateView(LoginRequiredMixin, CreateView):
+=> remember to put LoginRequiredMixin in the far left.
+Now, we'll be redirected to login page if we're not login.
+
+Now, UpdateView time.
+in the views.py of blog, do
+from django.views.generic import UpdateView
+
+class PostUpdateView(LoginRequiredMixin, UpdateView):	
+	model = Post
+	field = ['title', 'content']
+
+	def form_valid(self, form):
+		form.instance.author = self.request.user
+		return super().form_valid(form)
+
+got to urls.py of blog import PostUpdateView and add,
+path('post/<int:pk>/update' PostUpdateView.as_view(), name='post-update')
+
+PostUpdateView will also look for post_form.html so no problem. Now we can update the post. Click to the post, it will get us to detail post page and then if we add /update on the url, we can update the post. But we want to allow only those user that created those post to update. right now the user can update any post which is not good. So let's fix this.
+
+Go to views.py of blog and import UserPassesTestMixin beside another Mixin and do
+clas PostUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+
+now, under form_valid(), do
+def test_func(self):
+	post = self.get_object() => It will get the post that we're currently trying to update
+	if self.request.user == post.author:
+		return True
+	return False
+
+now, we can't update another user's post.
+Now, let's make DeleteView. In the views.py and import DelteView. and do
+class PostDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+	model = Post
+
+	def test_func(self):
+	post = self.get_object()
+	if self.request.user == post.author:
+		return True
+	return False
+
+go to urls.py, import PostDeleteView and add,
+path('post/<int:pk>/delete/', PostDeleteView.as_view(), name='post-delete'),
+
+We need template named post_confirm_delete.html so create it on the blog template. Copy paste the post_form.html. Change legend to Delete Post. remove load cripsy form and delete the {{ form|crispy }}. Under the legend, do
+<h2>Are you sure you want to delete the post "{{ object.title }}"</h2>
+change the submit button name to Yes, Delete and change the button class="btn btn-outline-danger"
+under button do,
+<a class="btn btn-outline-secondary" href="{% url 'post-detail' object.id %}">Cancel</a>
+
+Now, finally we need to tell the view where to go after the delete. now go to views.py of blog.
+in the PostDeleteView, under model=Post do,
+success_url = '/'
+
+Finally, let's create links for all these things.
+Go to base.html. before Profile nav bar, create another navigation named New Post and href="{% url 'post-create' %}"
+
+Go to post_detail.html after the date_posted, do
+{% if object.author == user %}
+  <div>
+	<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'post-update' object.id %}">Update</a>
+	<a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'post-delete' object.id %}">Delete</a>
+  </div>
+{% endif %}

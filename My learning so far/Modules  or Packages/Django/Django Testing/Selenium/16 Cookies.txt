@@ -1,0 +1,37 @@
+Cookie is a piece of information from website and saved by your web browser. Basically used to store username/email and password.
+
+Operations on Cookies:
+Capture all cookies from browser
+Count number of cookies
+Read cookie pairs
+Adding new cookies
+Deleting specific cookie by using name of cookie
+Deleting all the cookies
+
+Create a file name cookies.py and do
+driver.get("https://www.amazon.in/")
+
+#Capture all the cookies created by browser
+cookies = driver.get_cookies()
+print(cookies) => prints all the cookie pairs i.e. key value format
+len(cookies) => gives the total number of cookies eg. 6
+
+#Adding new cookie to the browser
+cookie = {'name': 'MyCookie', 'value': '369'}
+driver.add_cookie(cookie)
+
+#If you want to see the new cookie, you have get cookies again.
+cookies = driver.get_cookies()
+print(cookies) => you will see new cookie you just added
+len(cookies) => 7 since last time it was 6
+
+#Deleting cookie
+driver.delete_cookie(cookie) OR driver.delete_cookie('MyCookie')=> this one didn't work in the tutorial. try 1st 
+cookies = driver.get_cookies()
+print(cookies) => You won't see MyCookie
+
+#Deleting all the cookies
+driver.delete_all_cookies()
+cookies = driver.get_cookies()
+print(len(cookies)) => It will give 0
+

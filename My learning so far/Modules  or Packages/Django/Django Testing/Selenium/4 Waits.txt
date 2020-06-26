@@ -1,0 +1,73 @@
+Sometimes, when we try to access any element, that element might not be accessible at that particualr time that will throw an error. 
+Also, we might try to interact with the elements of two different web pages, but the required page might not be accessible at that time, which will also throw error.
+In such times, we need to execut wait command so that our code will wait until the required element or page is accessible.
+In selenium, we have Implicit wait & Explicit wait.
+
+Let's look at implicit wait.
+from selenium import webdriver
+
+driver = webdriver.Chrome(exe......)
+driver.get("http://newtours.demoaut.com/")
+
+#Let's say, opening this url takes some time. But our python scrip will continue to run. Below we are trying to login By getting element of username and password. Since the url takes some time to open, By the execution of that code to login, maybe page has not been loaded yet which will throw an error. 
+So, after providing this url, we would like to wait.
+
+driver.implicitly_wait(10) => waiting for 10 seconds. After 10 seconds, the remaining code will run
+
+assert "Welcome: Mercury Tours" in driver.title => It will either return True or False
+
+driver.find_element_By_name('username').send_keys("mercury")
+driver.find_element_By_password('password').send_keys("mercury")
+
+driver.find_element_By_name("login").click()
+[NOTE: Implicit wait is applicable for all the elements of the script. It is totally base on time. If the element is not accessible By the time is up, it will throw an error.]
+
+Explicit wait:
+Explicit wait is based on the condition, not based on the time as in implicit wait.
+
+from selenium import webdriver
+from selenium.webdriver.common.By import By
+import time
+from selenium.webdriver.support import expected_conditions as EC
+form selenium.webdriver.support.ui import WebDriverWait
+
+driver = webdriver.Chrome(.............)
+driver.maximize_window() => It will maximize the window
+
+driver.get('https://www.expedia.com')
+
+driver.find_element_By_id("tab-flight-tab-hp").click()   OR
+driver.find_element(By.ID, "tab-flight-tab-hp").click() => clicking the flights button
+
+driver.find_element(By.ID, "fligh-origin-hp-flight").send_keys("Delhi") => selecting departure
+
+time.sleep(2)
+
+driver.find_element(By.ID, "fligt-desitnation-hp-flight").send_keys("NYC") => selecting arrival
+
+#input departing and returning date
+driver.find_element(By.ID, "flight-departing-hp-flight").clear() => It will clear the value first
+driver.find_element(By.ID, "flight-departing-hp-flight").send_keys("12/10/2019")
+
+driver.find_element(By.ID, "flight-returning-hp-flight").clear()
+driver.find_element(By.ID, "flight-returning-hp-flight").send_keys("1/10/2020")
+
+#click the search button
+driver.find_element(By.XPATH,"copy_paste_xpath_of_search_button").click()
+
+#After clicking on serach, the web page takes a few time to fully load, so we must wait sometime
+
+wait = WebDriverWait(driver, 10)
+
+#We are taking the element Nonstop i.e. for the nonstop flight, so copy the xpath
+element = wait.until(EC.element_to_be_clickable((By.XPATH,"xpath_of_nonstop_checkbox")))
+=> It will wait until the nonstop element can be clickable
+There are lots of other conditions for expected conditions. You can serach for Selenium Expected Conditions and you will find them.
+
+element.click()
+
+time.sleep(3)
+
+driver.quit()
+
+[NOTE: On the WebDriverWait object, we gave 10 seconds, that is maximum time to wait. It doesn't mean that it will wait for 10 seconds. If the condition is met, the code will continue, if the condition is not met until after 10 seconds, then it will throw the exception.]

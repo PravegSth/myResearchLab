@@ -1,0 +1,40 @@
+Mouser Hover, Double Click, Right Click, Drag and Drop
+
+from selenium.webdriver import ActionChains
+
+driver.get("website_url")
+
+driver.find_element_by_xpath("xpath_of_username").send_keys("Admin")
+driver.find_element_by_xpath("xpath_of_password").send_keys("Admin123")
+
+driver.find_element_by_xpath("xpath_of_login_button").click()
+
+In the website, after loggin in, There are some menu items. The first menu is Admin -> User Management -> Users. If we move our cursor to Admin, it dispaly User Management, if we move our cursor to User Mgmt, it display Users. So, to click on Users, first we need to mouse over Admin, then User Management then only we can click Users.
+so let's get these elements.
+admin = driver.find_element_by_xpath("xpath_of_admin")
+userMgmt = driver.find_element_by_xpath("xpath_of_userMgmt")
+users = driver.find_element_by_xpath("xpath_of_users")
+
+actions = ActionChains(driver)
+
+actions.move_to_element(admin).move_to_element(userMgmt).move_to_element(users).click().perform() => This is Mouse Over
+
+#Double Click
+Sometimes you might need to double click on some element. In such case, you can use it.
+
+element = driver.find_element_by_xpath("xpath_of_some_button_or_text")
+actions = ActionsChains(driver)
+
+actions.double_click(element).perform() => It will double click on the element
+
+#Right Click
+actions.context_click(element).perform() => It will right click on the element
+
+#Drag and Drop
+In some website, we can drag and drop some elements. Let's say we have to drage Kathmandu into Nepal.
+
+source = driver.find_element_by_xpath("xpath_of_kathmandu")
+target = driver.find_element_by_xpath("xpath_of_nepal")
+
+actions = ActionChains(driver)
+actions.drag_and_drop(source, target).perform()

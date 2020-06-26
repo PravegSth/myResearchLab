@@ -1,0 +1,124 @@
+First create a text file or csv file in the folder of the python files.
+eg. employees.txt
+
+open("employees.txt", "r") -> opening the file to read
+open("employees.txt", "w") -> opening the file to write
+open("employees.txt", "a") -> opening the file to append
+open("employees.txt", "r+") -> opening the file to read and write
+
+Reading File
+employee_file = open("employees.txt", "r")
+
+print(employee_file.name) -> employees.txt
+print(employee_file.mode) -> r
+
+print(employee_file.readable()) -> is it readable or not (True because the mode is r)
+print(employee_file.read()) -> prints all the contents of file
+print(employee_file.readline()) -> reads the first line
+print(employee_file.readline()) -> reads the second line and so on
+
+print(employee_file.readlines()) -> reads all the lines and puts it in the list
+print(employee_file.readlines()[1]) -> shows the conten of 1 index from the list 
+
+employee_file.close()
+
+Writing File
+employee_file = open("employees.txt", "w")
+
+employee_file.write("Jim - Customer Service\n")
+employee_file.write("Kelly - Human Resources\n")
+
+employee_file.close()
+=> Here, it will write those two lines in the file. If that file doesn't exist, then the new file will be created and those lines will be written.
+
+Appending File
+employee_file = open("employees.txt", "a")
+
+employee_file.write("Henry - Customer Service\n")
+employee_file.write("Eddie - Human Resources\n")
+
+employee_file.close()
+=> Here, those lines will be added in the end of the file.
+
+
+File handling with Context manager:
+with open("employees.txt", 'r') as f:
+	print(f.read())
+=> Here, using with is same as f = open("employees.txt", 'r'). We have to write all the code inside the block. The advantage is we don't need to write f.close("employees.txt") because as soon as we leave that block it will automatically close the file.
+
+with open("employees.txt", 'r') as f:
+	print(f.read()) -> It will read the whole contents, but sometimes reading the whole contensts may cause us to go out of the memory so we can do,
+	for line in f:
+		print(line, end='') -> It will print one line per loop eventually printing all the lines
+
+
+with open("employees.txt", 'r') as f:
+	print(f.read(100)) -> It will print first 100 characters of the file
+	print(f.read(100)) -> It will print second 100 characters of the file
+	print(f.read(100)) -> It will print third 100 characters of the file and so on, if all the characters have been already printed, then it will return nothing.
+
+When dealing with large file, we can do the following
+with open("employees.txt", 'r') as f:
+	size_to_read = 20 (We are printing 20 characters per loop)
+	f_contents = f.read(size_to_read)
+	while f_contents > 0:
+		print(f_contents)
+		f_contents = f.read(size_to_read) => Here f_contents will get another 20 char
+=> In the above example, f_contents will have string of 20 charecters. At the end of file, f_contensts will have 0 character because f.read will read another 20 characters per loop, so after reading all the contents, f_contents will get value of 0 and then while loop will break.
+
+with open("employees.txt", 'r') as f:
+	size_to_read = 20
+	f_contents = f.read(size_to_read)
+	print(f.tell()) -> 20
+f.tell() will print the position of the cursor. Since we read first 20 lines, we are now at the 20th position of the file so f.tell() will return 20.
+
+We can manipulate the file poistion or cursor position with f.seek()
+with open("employees.txt", 'r') as f:
+	size_to_read = 20
+	f_contents = f.read(size_to_read)
+	print(f_contents) -> It will print first 20 characters. Cursor is now at 20th position
+	f.seek(0) -> Here we set the cursor position back to the 0th position
+	f_contents = f.read(size_to_read) 
+	print(f_contents) -> It will again print first 20 characters coz cursor was on 0th position
+
+
+Write:
+with open("test.txt", 'w') as f:	
+	f.write("Test") -> write Test
+	f.write("Test") -> write Test again after first Test
+
+with open("test.txt", 'w') as f:
+	f.write("Test")
+	f.seek(0)
+	f.write("Test") -> It will write Test from the 0th position, so there will be just one Test in the file
+
+with open("test.txt", 'w') as f:
+	f.write("Test")
+	f.seek(0)
+	f.write("R") -> It will only override 0th character i.e. T, so there will be "Rest" in the file.
+
+
+Let's open two file and copy the contents of one file to another.
+with open('test.txt', 'r') as rf:
+	with open('test_copy.txt', 'w') as wf:
+		for line in rf:
+			wf.write(line)
+=> It will copy all the contents of test.txt into test_copy.txt
+
+
+To deal with images, that means we need to deal with binary files. For the binary files, we have to add b in the mode.
+with open('dog.jpg', 'rb') as rf:
+	with open('dog_copy.jpg', 'wb') as wf:
+		for line in rf:
+			wf.write(line)
+=> Here, it will copy paste the image. (You need to have a dog.jpg in your file location then it will copy paste that picture with the name dog_copy.jpg)
+
+Now, instead of copying the file with line, let's copy it with chunk size.
+with open('dog.jpg', 'rb') as rf:
+	with open('dog_copy.jpg', 'wb') as wf:
+		chunk_size = 4096 (you can choose any chunk size)
+		rf_chunk = rf.read(chunk_size)
+		while len(rf_chunk) > 0:
+			wf.write(rf_chunk)
+			rf_chunk = rf.read(chunk_size)
+=> It will again copy paste the image.

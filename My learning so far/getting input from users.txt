@@ -1,0 +1,13 @@
+name = input("Enter your name: ")
+age = input("Enter your age: ")
+print("Hi" + name + "You are" + age)
+-> Enter your name: Paul
+   Enter you age: 25
+   Hi Paul Your are 25
+(NOTE: input takes the string input, so if you want to input numbers you can covert that into integer using int function. eg. age = int(input("Enter your age: ")).  )
+
+If there is a chance that user can hit decimal number, you better use float instead of int.
+num1 = float(input("Enter the first number:"))
+num2 = float(input("Enter the second number:"))
+sum = num1 + num2
+Here, even if the user type decimal number, you can get the correct answer but if you use int and the user give decimal number, the result will not be accurate.

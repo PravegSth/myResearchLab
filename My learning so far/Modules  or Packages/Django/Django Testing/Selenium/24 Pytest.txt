@@ -1,0 +1,24 @@
+pip install pytest
+
+while creating a python file for pytest, the name of the python file must start with test
+The function should also start with test
+
+so, lets create a file named test_TestDemo.py, and do
+import pytest
+
+def testMethod1():
+	print("This is Test method1")
+
+def testMethod2():
+	print("This is Test method2")
+
+You have to run it through cmd or pycharm terminal. If you don't see pycharm terminal, go to view -> tool windows -> Terminal
+
+type pytest
+=> It will execute the two test methods, but it will not print anything.
+
+type pytest -v -s
+=> -v is for verbose i.e. for console information and -s is for printing statements. So it will now print those print statement we have in the test methods.
+
+pytest will execute all the test moudles from the package, but if you want only one module to be execute, you have to give its name as below:
+pytest -v -s test_TestDemo.py

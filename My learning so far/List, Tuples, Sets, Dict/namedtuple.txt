@@ -1,0 +1,14 @@
+from collections import namedtuple
+
+Color = namedtuple('Color', ['red', 'green', 'blue'])
+
+orange = Color(255,165,0) => It's the RGB value for orange color
+white = Color(255,255,255) => RGB value for white color
+
+print(orange.green) -> 165
+print(white.blue) -> 255
+
+=> Here, we created a namedtuple Color with three value; red, green and blue. We can define the RGB value for each new color using that Color namedtuple. We could use the dictionary for the same purpose, but we had to type all the red,green,blue keyword each time. For example:
+
+orange = {'red':255, 'green':165, 'blue':0}
+white = {'red':255, 'green':255, 'blue':255}
