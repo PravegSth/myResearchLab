@@ -1,9 +1,0 @@
-Working with alert box. Alert box has either OK and Cancel button options.
-
-driver.get("https://testautomationpractice.blogspot.com")
-
-driver.find_element_by_xpath("paste_xpath_of_alert_box_button").click()
-time.sleep(5)
-
-driver.switch_to_alert().accept() => closes alert windows using OK button
-driver.switch_to_alert().dismiss() => clises alert windows using Cancel button

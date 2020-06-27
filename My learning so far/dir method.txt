@@ -1,4 +1,0 @@
-dir method can be used to see what methods can be used for a specific variable.
-nums = [1, 2, 3]
-nums is a list, so to see what methods can we used with this nums i.e. list
-print(dir(nums)) -> shows you the list of all methods that can be used with nums.

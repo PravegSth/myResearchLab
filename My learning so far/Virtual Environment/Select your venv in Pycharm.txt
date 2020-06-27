@@ -1,2 +1,0 @@
-Create virtual environment. Activate it and install the package in it. Create a project. 
-If you want to open it in pycharm, go to settings and select Python interpretor. Select settings of project interpretor and click show all. Click + sign to add. Select virtual environment and click existing environment. Browse to your virtual environement/Scripts.python.exe. Now it will be your python interpretor for the project.

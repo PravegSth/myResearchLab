@@ -1,4 +1,0 @@
-If you get ascii code error,
-add encoding='utf-8'
-eg.
-with open('test.txt', 'r', encoding='utf-8') as file:
