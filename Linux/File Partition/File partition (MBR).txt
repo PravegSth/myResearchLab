@@ -1,0 +1,89 @@
+Partitioning Scheme
+MBR(Master Boot Record)
+can only have up to 4 primary partitions per drive. If you need more than 4 partitions, you need to replace a primary partition with an "extended" partition and use that extended partition to create "logical" partitions.
+Can have a maximum of 16 partitions per drive.
+partitioning tools: fdisk, cfdisk, parted, gparted.
+
+GUID Partition Table (GPT)
+GUID -> Globally Unique Identifier
+It is a new scheme. Much better than MBR. can have upto 128 partitions per drive.
+
+In Virtual machine,
+Storage -> Controller: Sata : Add Hard Disk (For MBR) -> Create a new Disk, give 20 gb or soething
+Create one more hard disk (For GPT), give 20 gb or something
+Reboot the machine.
+cat /etc/redhat-release -> gives the redhat version
+sudo fdisk -l | less -> shows the list of hard disks partitions
+			shows you /dev/sda -> the disk where you installed linux the first place
+			shows you /dev/sdb -> you created for MBR
+			shows you /dev/sdc -> you created for GPT
+
+Note:
+Partition type			id
+Linux				83
+Linux LVM(logical volume)	8e
+
+Creat some MBR partition on sdb:
+sudo fdisk /dev/sdb
+Command (m for help): press m -> shows you menu
+Command (m for help): press n -> to add new partition
+Select : press p -> to create primary partition (you can press e to create extended partition)
+Partition number (1-4): press 1
+First sector: (start of the harddrive) : juse press the enter to select default
+Last sector: (you can enter to select default i.e. the entire drive OR you can give the size in Kilobytes, Megabytes or Gigabytes): Press the enter to use the entire harddrive
+
+Command : press p -> shows the partition table
+here you will see that you created type 83 partition i.e. Linux partition for your sdb1 (first partition of your sdb drive) device.
+
+Command : q -> dump us out OR d -> delete the partition sdb1
+(NOTE here we haven't written anything in the disk so far, you will have to press w to write on the disk) but here, we deleted our partition that we previously made to be written.
+
+Again,
+Command: n
+Command: p
+Partion: 1 
+First sector: press enter for default
+Last sector: +5G -> to make 5gb partition
+
+Command: t -> to toggle or change a partition's system id (earlier it was type 83 Linux partition)
+Hex code: L -> to see the list of all codes
+Most usable types are:
+type 83 = normal Linux Partition
+type 82 = Linux swap partition
+type 8e = Linux LVM(logical volume)
+type fd = Linux raid auto (Linux software raid)
+
+Hex code: 82 -> to make linux swap partition
+Command: p -> shows the partition table, you will see it created type 82 partition
+Command: n -> one more partition on sdb (sdb2)
+Select: e -> to make extended partition
+Partition number: 2
+Fist sector: default
+Last sector: default (to use remaining entire harddrive)
+Command: p -> you will see sdb2 with extended partition
+NOTE: Extended partition cannot be used directly, you can only use it to create logical partitions. The purpose of using extended or logical partitions is so that you can have more than 4 partitions on a given harddrive.
+
+Command: n -> to create new partition
+now you can choose either primary or logical partition (earlier it was primary or extended) because you can only have 1 extended partition per drive.
+Select: l -> for logical partition
+First sector: default
+Last sector: +2G
+Command: p -> you will see sdb5 (logical partition starts with number 5)
+
+Command: n
+Select: l
+First sector: default
+Last sector: +2G
+Command: p -> you will see sd6 
+NOTE: you can keep creating up to 16 partitions because MBR supports 16 partitions per drive.
+so lets create one more logical with all the remaining space.
+
+Commnd: n
+Select: l
+First sector: default
+Last sector: default
+Command: p -> you will see sd7 (All the logical drive will have Linux partition because we haven't toggle)
+Command: w -> to write on the drive (It will save all the changes on the drive)
+
+Now,
+sudo fdisk -l | less -> you will see the all the partitions.

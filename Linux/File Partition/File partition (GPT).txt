@@ -1,0 +1,32 @@
+GPT partitions (The modern technique)
+
+gdisk
+sudo which gdisk -> show the path where that command is
+sudo yum install gdisk -> to install gdisk
+sudo gdisk -l doesn't work you need to specify the drive
+sudo gdisk -l /dev/sdb -> it found invalid GPT valid MBR (because we created sdb with fdisk and it created MBR scheme partition)
+NOTE: you cannot have MBR and GPT partition in the same harddrive. You can convert the MBR ito GPT but once it is GPT, it cannot be coverted back to MBR.
+
+sudo gdisk -l /dev/sdc -> empty
+now let's create the partitions
+sudo gdisk /dev/sdc
+Command (? for help): ? -> shows you the menu
+Command: n
+Partition number: default
+First sector: default
+Last sector: +5G
+Hex code: L -> to see the list of partition types
+Hex code: 8200 -> to make it linux swap partition
+
+Command: n
+Partion: 2
+First: default
+Last: default
+Hex code: default i.e. 8300 i.e. linux filesystem
+Command: p -> shows the partition
+Command: w -> to write
+It will ask you are you sure? -> Press y
+
+sudo gdisk -l /dev/sdc -> you will see new GPT partition
+
+In the first part, we created MBR partition, and here we created GPT partition. But we are not able to use those partition yet, We need to format them.

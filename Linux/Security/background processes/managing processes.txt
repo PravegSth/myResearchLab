@@ -1,0 +1,28 @@
+ps -> it will show you the current processes
+ps -l -> it will also show the parent ID
+ps -aux -> it will show user, pid and other info
+kill 9 pid -> to terminate the process
+
+top -> show you all the running processes
+uptime -> show you system time, time it's been running, users and so on
+free -> display the memory, used memroy, free memory
+free -m -> dispalys the same thing in megabites
+seq 8888888888888888 > /dev/null & -> it makes the seq command run on the background
+you can use top to see that process
+
+to kill seq process from the system
+while you are in top command,
+press k -> it will ask you the PID to kill, and you can type the PID of that seq process. and press enter. press enter again when it shows you the signal.
+
+again, from another terminal
+from the user praveg
+seq 5555555555555555 > /dev/null &
+in the root user, if you type top
+it will show you seq process and user praveg
+get out to top
+pkill -u praveg -> it will kill all the processes with the user praveg
+
+again, from root
+seq 77777777777777777 > /dev/null &
+get out of top by typing q
+pkill seq -> it will kill the process named seq

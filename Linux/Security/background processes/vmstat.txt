@@ -1,0 +1,2 @@
+vmstat -a -> it will show you the active and inactive memory
+vmstat 4 5 -> execute vmstat after 4 seconds stops autmatically after 5th interval (You can change the numbers, first for the seconds and second for the interval i.e. how many result u want)

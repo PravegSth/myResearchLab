@@ -1,0 +1,62 @@
+ssh -> to connect ip with secure shell
+ssh -v -> this will verify the ssh client version
+ssh -l praveg 192.168.1.165 -> to connect that ip with that username
+ssh praveg@192.168.1.165 -> same as above
+pwd -> to check the path
+exit -> to disconnect
+
+default port of ssh is 22.
+if a server has changed this port number, type following to connect
+ssh -p new_port user@ip_addr    eg.
+ssh -p 3212 praveg@192.168.1.165
+
+scp -> to copy files between shells securely
+scp 1.txt root@192.168.1.11:/home/praveg
+-> this means we will copy 1.txt into /home/praveg of 192.168.1.11 server by logging in as root.
+scp -v 2.txt root@192.168.1.11:/home/praveg
+-> since we added -v, it will show the whole process during the copy
+if the server has changed the default ssh port
+scp -P new_port 3.txt root@192.168.1.11:/home/praveg
+limiting the bandwidth while copying the file:
+scp -l 800 4.txt root@192.168.1.11:/home/praveg
+-> here the transfer limit is 800 kilobits i.e. 800/8 = 100 kilobytes. that means transfer will be in the speed of within 100 kilobytes, not more than that.
+to copy direcotory between servers:
+scp -r dir1 root@192.168.1.11:/home/praveg -> copy dir1 into praveg directory
+
+ftp -> to upload and download files or folders form/to ftp server
+to install ftp -> yum install ftp
+ftp ftp.ed3mny.com -> connect to that website(you can connect to any ftp server)
+put user name and password. (try username: anonymous password: leave it blank)
+then you will be inside ftp server.
+ls -> to list the directories
+cd www -> to go inside www directory or you can go into any directory
+ls -> to list the files inside www
+get support.php -> to download support.php which is inside www
+get view.php web.php -> to download multiple files
+(NOTE: all the downloaded files will be downloaded into local directory i.e. /home/praveg)
+if you want to change the local directory where the file will be downloaded,
+lcd /home/praveg/ftp -> now files will be downloaded inside ftp directory
+mget *.jpg -> it will download all the jpg file. it will ask each time whether you to download or not, you can type y or n.
+
+delete fileName -> delete file on ftp server eg. delete view.txt
+mkdir dirName -> to make directory on ftp server eg. mkdir crash
+cd crash -> we go to crash directory
+
+put file.txt -> to upload file.txt (Since we are inside crash, it will be uploaded in crash from the /home/praveg/ftp since that's our local directory)
+mput *.txt -> to upload all the text files (it will ask each time, type y or n)
+pwd -> to see the present location in ftp
+exit -> to close ftp server and get back in your system
+
+wget -> to download files from the internet
+yum install wget -> to install wget
+wget nameOfWebsite eg. wget www.ed3mny.com/1.zip -> it will download 1.zip from ed3mny.com
+wget www.ed3mny.com/2.pdf www.ed3mny.com/fast.zip -> it will download multiple files
+wget -O first.zip www.ed3mny.com/fast.zip -> it will download fast.zip but rename it into first.zip when it is downloaded in our system.
+
+using wget, we can also download the files from the links that we have written in any files.
+For eg., we have link.txt with following texts:
+http://www.ed3mny.com/1.zip
+http://www.softonic.com/2.pdf
+http://www.quora.com/fast.zip
+We can download those three files by extracting those websites through following command,
+wget -i link.txt -> it will download 1.zip, 2.pdf and fast.zip from those websites

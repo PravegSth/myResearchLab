@@ -1,0 +1,115 @@
+command -> text
+shell -> interpreter that interprets the command and gives the meaning eg. bash shell
+terminal -> window to the shell, or the place where you write the commands
+
+Ctrl + alt + t -> open the terminal
+Ctrl + d -> close the terminal
+echo Hello -> it will print the Hello
+cal -> it will display the calender of current month
+cal 2020 -> it will display all the months of year 2020
+cal 12 2020 -> december of 2020
+date -> shows the current date and time
+Ctrl + l -> shortcut to clear command
+history -> all the used commands eg. 1 echo, 2 cal, 3 cal 2020
+!1 -> runs echo command cause its no.1 command in history
+!3 -> runs cal 2020 cause its no. 3 is history
+history -c; history -w -> clears the history and writes that command permanent
+exit -> terminal close
+
+echo $PATH -> it will show all the paths where the commands are stored. it starts from the left most path and switch to another path. If it doesn't find that command in any path, it will show command not found.
+which echo -> it will show you the path where the program/command echo is.
+ 
+Linux Manual(Man):
+it has 8 sections
+1: User Commands
+any user can use it. not need root.
+2: System Calls
+deals with some programming and kernel of the OS.
+3: C Library functions
+C programming
+4: Devices and Special Files
+how devices like cd drive, usb cord are managed
+5: File Formats and Conventions
+different formats of specific files, like word document, pdf files etc
+6: Games
+Games 
+7: Miscellaneous
+Protocols, File system
+8: System Administration
+require root priviledge
+
+man -k which -> searchig which command in manual pages to know which section shoud we look to know about which command. so which is ralted to 1st section.
+man 1 which -> man section page_name (It is first section for which) (press q to exit)
+man 6 sol -> It is 6th section with page name sol which is also related to which
+But since which page is section 1, we can remove 1
+man which -> same as man 1 which -> same manual page is open
+in man, [] -> this means optional
+	<> -> this means mandatory
+	... -> this means you can have multiple filename
+	[-a | -b] -> here pipe means u can either have -a or -b
+if man doesn't work, you can use help command. eg. 
+help cd OR cd --help
+
+if you don't know the command, but you want some outcome. then you can type man -k "the output you want". for eg., if you don't know about the ls command, but you want to list the contents of directory, you can type
+man -k "list directory contents" -> it will list you various command, and you can go inside that section to learn about those commands.
+
+Redirection:
+cat > output.txt
+Linux is amazing.
+Ctrl + C
+here, Linux is amazing is saved in output.txt
+if you want to add more text in output.txt
+cat >> output.txt
+Wow.
+here, since you used >>, Wow will be added in the existing contents of output.txt
+
+in the above eg., we save the standard input in the output.txt i.e. "Linux is amazing." is a standard input. But if you want to save the standard error.
+for eg.,
+cat -k blah -> it will produce error coz -k is not an option in cat, and if you want to save that error message in some file, you have to type 2 along with >
+cat -k blah 2> error.txt -> it will save the error msg in error.txt
+
+let's open one more terminal. in the new terminal:
+tty -> it will give you the path of that terminal eg. /dev/pts/1
+in the old terminal:
+cat output.txt > /dev/pts/1 -> it will pass the contents of output.txt into the new terminal and in the new terminal that contents will be displayed, so it works like a messager somehow.
+
+Piping
+tee command
+we want to save all the output of date in fulldate.txt and show just the day in the terminal
+if we do this,
+date > fulldate.txt | cut --delimiter=" " --field=1
+-> it will save the date, but cut command with pipe is not going to work here
+if we do this,
+date | cut --delimiter=" " --field=1 > fulldate.txt
+it will just save the day in fulldate.txt
+so we can use tee command here,
+date | tee fulldate.txt | cut --delimiter=" " --field=1
+-> here full date is saved in fulldate.txt and since we have cut command, it will display the today of data in the terminal
+date | tee fulldate.txt | cut --delimiter=" " --field=1 > today.txt
+-> here, full date is saved in fulldate.txt and today is saved in today.txt
+(When we use >, after the > we cannot use pipe, but tee command allows to continue the pipe)
+
+Piping
+xargs command
+date | echo -> it doesn't print date output, coz echo doesn't accept standard input it only accepts command line arguments
+date | xargs echo -> now it will print the date output
+date | xargs echo "hello" -> hello [date] -> first it prints hello and prints the date
+for eg. 
+we have today.txt and yesterday.txt
+we create one more txt file called deleteFiles.txt, inside deleteFiles.txt we have written
+today.txt
+yesterday.txt
+if we type,
+cat deleteFiles.txt | rm -> error will occur
+cat deleteFiles.txt | xargs rm -> it will delete the text files; today.txt and yesterday.txt because the output of cat deleteFiles.txt is today.txt and yesterday.txt which will be passed on to xargs rm which will work as rm today.txt yesterday.txt
+
+Aliases
+Aliases are the nicknames for the commands to make them easier.
+Create your own aliases:
+create a file name .bash_aliases in the root directory.
+inside .bash_aliases type
+alias getdates='date | tee /home/praveg/fulldate.txt | cut --delimiter=" " --fields=1 | tee /home/praveg/shortdate.txt | xargs echo hello'
+now, we created the alias named getdates that is going to run that long command by just giving the command getdates. So, in the terminal, if we type getdate, it's going to create two files fulldate.txt and shortdate.txt and it prints hello [today's date]. 
+You can add as much as new alias in the new line in that .bash_aliases, let's add one more alias
+alias calmagic='xarg cal -A 1 -B 1 > /home/praveg/thing.txt'
+now, in the terminal, if we type echo "12 2020" | calmagic -> it will first execute cal -A 1 -B 1 12 2020 and save the output to thing.txt so in thing.txt we saved the calender output of November, December and January. (because -A 1 means one month after the december and -B 1 means one month before the december since we have given 12 2020 i.e. december of 2020 as the input for cal)

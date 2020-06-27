@@ -1,0 +1,96 @@
+yum install httpd -> to install apache server
+yum install mod_perl -> for the perl support in apache server
+yum install php php-mysqlnd -> for the php support in apache server and the database for php i.e. php mysql
+yum install openssl mod_ssl -> for the ssl or openssl support in apache server. (mod_ssl is for https and openssl is for ssl certificate)
+
+DocumentRoot for httpd is /var/www/html. If you don't know that, you can find out by typing following command.
+grep -ri DocumentRoot /etc/httpd
+
+systemctl status/start/enable/stop/reload/restart httpd
+netstat -tupan | grep -i http -> to check if http port is listening
+netstat -tupan | grep -i '80\|443' -> to check if the http port on 80 or 443 is listening
+ps aux | grep -i [h]ttp -> to check if http process is running
+httpd -t -> check the sysntax of apache configuration file
+httpd -v -> check the version of apache server
+
+firewall-cmd --zone=public --add-port=80/tcp --permanent
+
+Important files
+/etc/httpd/conf/httpd.conf -> it is the main configuration file. it also includes or load anything inside /etc/httpd/conf.d/*.conf i.e. anything insdie conf.d directory that ends with .conf
+/var/log/httpd/* -> log files of httpd. default is access log and error log.
+/var/run/httpd/httpd.pid -> pid file i.e. process id file. it will show the pid of apache
+/usr/lib/systemd/system/httpd.service -> startup script
+
+By default, the user and group to run apache file are apache and apache. i.e. user=apache, group=apache
+
+In the main config file
+ServerRoot -> defines the root directory of the apache web server
+Listen -> to listen particular ip addresses and port
+include -> includes all th conf file
+User/Group -> apache and apache
+ServerAdmin -> root@localhost
+Directory -> per directory basis permissions
+IfModule -> in the server directory, it opens the index.html
+
+Hosting
+Name based virtual hosting
+mutiple websites on same IP address
+name VirutualHost x.x.x.x in httpd.conf
+IP based virtual hosting
+each website has its own dedicated ip address
+single NIC can have multiple IP address
+
+Eg. of virtual host:
+cd /etc/httpd/conf
+vi httpd.conf
+go to bottom and start coding OR
+cd /etc/httpd/conf.d/
+create new .conf file OR
+you can include a whole new directory and a whole new extension type into the configuration file
+
+For now, lets create a .conf file in conf.d
+vi demo.conf
+If you want to creat ip based hosting you can do
+<VirtualHost 192.168.7.182> -> i.e. specify ip address to listen on
+Or
+<VirtualHost *:80> -> let it on all interfaces on port 80
+	ServerName www.example.com
+	ServerAlias example.com *.example.com
+	ServerAdmin webmaster@example.com
+	DocumentRoot /var/www/html/example.com/
+	ErrorLog logs/example.com-error_log
+	CustomLog logs/example.com.com-access_log common
+	DirectoryIndex index.html (whatever the default file you want to display eg. main.html, home.html)
+</VirtualHost>
+httpd -t -> syntax checking in the configuration (It will say syntax is ok but could not reliably determine the server's fully qualified domain name)
+To fix that
+go to configuration file
+serach for ServerName
+you will find www.example.com
+remove that with localhost.localdomain
+now httpd-t -> if you haven't created example.com directory inside /var/www/html/, create it
+mkdir /var/www/html/example.com/
+
+now, make apache user and domain for this directory
+chown apache:apache /var/www/html/example.com/
+
+vi var/www/html/example.com/index.html
+<h1>
+THis is the main page of example.com
+</h1>
+
+To access the example.com with its name, since example.com doen't resolve any ip address
+vi /etc/hosts
+at the bottom, add the following
+127.0.0.1	www.example.com
+:wq
+
+now you can ping to www.example.com
+
+systemctl reload httpd
+curl http://www.example.com -> it will show the contents of index file of example.com
+
+TO install a text based browser,
+yum install links
+
+links http://www.example.com > it will show the contents of index file

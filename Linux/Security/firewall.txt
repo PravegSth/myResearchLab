@@ -1,0 +1,34 @@
+Firewall:
+yum install firewalld -> to install firewall
+yum install firewall-config -> to install firewall config
+systemctl start firewalld -> to start firewall
+systemctl enable firewalld -> to enable service
+firewall-cmd --get-zones -> shows the firewall zones (adding rules for different zones eg. home, work, coffee shop, public etc.)
+firewall-cmd --get-default-zone -> which is the default zone
+firewall-cmd --list-all -> list the rules for default zone or public zone 
+firewall-cmd --list-all --zone=home -> list the rules for home zone
+firewall-cmd --zone=home --add-source=192.168.7.165/24 --permanent -> adding sources of ip range for home zone i.e. adding all ips in my home network to the sources in the home zone. any ip from my home network can connect to those services. (K vane k vane ghanta)
+firewall-cmd --reload -> reload the firewall
+now
+firewall-cmd --list-all --zone=home -> now you will see the sources that we added above
+
+allwoing ftp server for home zone
+firewall-cmd --zone=home --permanent --add-port=21/tcp -> adding 21 port in home zone
+firewall-cmd --reload
+firewall-cmd --list-all --zone=home -> you will see the port number
+firewall-cmd --zone=home --permanent --remove-port=21/tcp -> removing the port
+
+firewall-cmd --get-default-zone -> i.e. public
+firewall-cmd --set-default-zone=home -> modifying default zone to home
+change it to public agian.
+
+allowing http service
+firewall-cmd --zone=public --add-service=http --permanent
+firewall-cmd --reload
+firewall-cmd --list-all --zone=public -> you will see http service has been added
+
+If system is compromised.
+firewall-cmd --panic-on -> to enable panic mode(This will prevent all the incoming traffic)
+don't run it if you don't have access to console.
+firewall-cmd --query-panic -> show you the status of panic
+firewall-cmd --panic-off -> to disable panic mode

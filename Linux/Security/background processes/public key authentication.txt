@@ -1,0 +1,19 @@
+ssh-keygen -t rsa -> generate the public and private key
+(Other eg. 
+ssh-keygen -b 2048 -t rsa -> it will generate 2048 bit encrypted key of type rsa encryption)
+it will ask for the directory to save the key, you can just press enter to set it in the default directory.
+Then it will ask you to enter passphrase i.e. password, just press the enter (no password)
+
+go to that directory where the key was saved
+cd .ssh
+ls
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_rsa
+cat id_rsa.pub -> display public key
+
+cp id_rsa.pub authorized_keys -> copying public key to file name authorized_keys
+chmod 700 .ssh
+chmod 600 .ssh/authorized_keys
+
+goto another machine,
+ssh -i ~/.ssh/id_rsa root@192.168.7.165 -> it will connect to the server without any password, just with the public key authentication

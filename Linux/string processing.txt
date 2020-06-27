@@ -1,0 +1,125 @@
+head file_Name -> display first 10 line of the file
+head -n5 file_Name -> display first 5 line of the file
+tail file_Name -> display last 10 line of the file
+tail -n4 file_Name -> display last 4 line of the file
+
+wc file_Name -> display no. of line, no. of words and size of the file
+wc -l file_Name -> display no. of line in file only
+wc -w file_Name -> display no. of words in file only
+wc -c file_Name -> display size of file only
+ls /etc/ | wc -l -> display no. of files and directories inside etc
+
+sort letters -> sort the letter inside file named letters
+sort -n numbers -> sort the number inside file named numbers
+sort -u letters OR sort letters | uniq -> it will sort and also removes the duplicate lines 
+
+to find the line that conatins the word that you're searching, we use grep command.
+For eg., if we want to search for all the lines that contains bash inside passwd,
+grep bash /etc/passwd -> It will show all the lines that has bash word
+if you want to search line that contains bash in every way like Bash, baSH, BASH etc., you have to add -i option
+grep -i bash /etc/passwd
+we can combine sort with it.
+grep bash /etc/passwd | sort -> It will show the lines in ascending order
+grep e hello.txt -> show all the lines that has e in the hello.txt
+
+cut commnad
+when you have to display just several fields of the line.
+for eg. in the file "info.text", following are written
+praveg,kathmandu,NCCS
+amrita,nayabazar,Prime
+jaivik,bhaktapur,Kits
+her you want just the name part
+cut -f1 -d, info.text
+-f1 -> 1 means the first part
+-d, -> , means the fields are seperated with ,
+
+if you need name(first) and college(third)
+cut -f1,3 -d, info.text
+
+paste
+combine the contents together.
+For eg., we have firstname.txt with following
+praveg
+jaivik
+sarswoti
+binod
+laxmi
+amrita
+then we have lastname.txt with following
+shrestha
+lama
+tamang
+sherpa
+magar
+shah
+We want to combine firstname and lastname then use following
+paste -d, firstname.txt lastname.txt > students.txt
+It will create students.txt with the following
+praveg,shrestha
+jaivik,lama
+binod,tamang
+
+grep command(search line with specific words)
+grep "Linux" life.txt -> gives all the lines with word Linux
+grep -i "Linux" life.txt -> gives all the lines with word Linux in every way
+grep "x$" life.txt -> gives all the lines with word ending with x
+grep -i "x$" life.txt -> gives all the lines with word ending with x or X
+grep -i "^w" life.txt -> gives all the lines with word beginning with w or W
+grep "x.*" life.txt -> gies all the lines with word having x in it regardless of its position eg., linux, xray, sexy.
+grep -i '\ba\w*e\b' life.txt -> gives lines with the word starting with a and ending with e. eg., apple, ape, Aeroplane
+grep -i "^L.*rse$" life.txt -> gives the lines starting with L and ending with rse. eg., Linux crash course, Lego remorse
+grep "Linux" life.txt | grep "course" -> gives the line having Linux and course.
+
+awk(like grep command)
+awk '{print $0}' life.txt -> it will show all the fields in life.txt
+awk '{print $9}' life.txt -> it will show 9th field in life.txt
+NOTE: in awk, fields are identified through "space". 
+awk '{print $1,$9}' life.txt -> it will show 1st and 9th field in life.txt
+awk '{print $1,"---",$9}' life.txt -> it will show 1st filed, --- and 9th field in life.txt 
+awk '/praveg/ {print $0}' life.txt -> it will show all the lines containg praveg
+awk '$7=="bhaktapur" {print $1}' life.txt -> it will show the 1st field where the 7th field is bhaktapur.
+
+ps -ef -> it shows all the running processes in the server
+ps -ef | awk '{print $1,$8}' | less -> it will show running user(1st) and command(8th)
+ps -ef | awk '$1=="root" {print $1,$8}' | less -> it will show first and eith field where user is root. 
+
+sed
+sed -n '2p' example.txt -> display the 2nd line of the file example.txt
+sed -e '/^$/d' example.txt > example2.txt -> it will remove all the line breaks from the example.txt and save it into example2.txt
+sed -n '2!p' example.txt -> it will show all the line except the 2nd line
+sed -n '1,5p' example.txt -> it will show 1st to 5th line of the file
+sed -n '$p' example.txt -> it will last line of the file
+sed -e '/^$/d' example.txt -> it will show all the lines (works like cat)
+sed -ne '/linux/p' example.txt -> it will show the line having the word linux
+sed -ne '/[0-9]/p' example.txt -> it will the lines having numbers
+sed -e 's/linux/centos/g' example.txt > centos.txt -> replace linux with centos and save it to centos.txt
+sed -i.bak -n '1,5p' example.txt -> make backup file for example.txt (PLEASE TRY THIS, COZ I THOUGHT IN THE BACKUP IT SHOULD SAVE JUST LINE 1 TO LINE 5 BUT IN THE TUTORIAL WHOLE LINE IS BACKED UP)
+
+locate
+NOTE: if you don't have locate command in your linux, you have to install it
+yum install mlocate -> it will install locate
+locate -i messages -> display all the files and directories containing messages regardless of capital or small letter. You might get error, if error occur update the database using this
+updatedb -> it will refresh the db
+locate -i messages | less -> it will be easy to open in less because you can easily scroll up and down
+locate -i *example* -> all the files with example in any order
+locate -i -n5 *example* -> first 5 files having example
+locate -r '\.txt$' -> show all the files with extention txt
+locate -r '\ple$' -> show all the files ending with ple
+
+find
+find /home -name "example.txt" -> search for any file named example.txt in any directory under home
+find /home -iname "example.txt" -> search for any file named example.txt regardless capital or small in any directory under home
+find /home/praveg -empty -> search for any empty files under home/praveg
+find /root/tech -name "*.txt*" -> serach for any txt file under /root/tech
+go inside cd/home/ then type following command
+find . -type f -exec ls -s {} \; | sort -n -r | head -5 
+it will display top five largest files inside home
+find . -type f -exec ls -s {} \; | sort -n | head -5
+it will display top five smallest files inside home(we removed -r)
+find . -type d -> it will search for all of the directories inside home
+find . -type f -> it will display all of the files inside home
+find . -type f -name ".*" -> It will display all of the hidden files
+find . -type d -name ".*" -> It will display all of the hidden directories
+find /home -size +1M  -> it will display all the files having size of 1mb or more
+find /home -size 1M -> all the files having size exactly of 1mb
+find /home -size -1M -> all the files less than 1mb

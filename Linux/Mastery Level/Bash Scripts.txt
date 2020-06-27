@@ -1,0 +1,58 @@
+create a text file eg. our_script.sh
+file our_script.sh -> shows what kind of file is this; it will show it's a empty file i.e. normal file
+inside that file write:
+#!/bin/bash -> this is a interpretor to ensure that the texts inside that file is not meant to be read as a normal text. it should be interpreted as bash shell script. 
+if we type which bash -> it will show the path /bin/bash so we use that path with #! to make it interpretor. Now,
+file our_script.sh -> now it will show that it is a shell script BASH(Bourne-Again Shell)
+
+which python3 -> /usr/bin/python3
+in that file
+#!/usr/bin/python3
+file our_script.sh -> it will say it is a python script
+so anythin you type will be viewed as python code.
+(NOTE: #! is called as shabang)
+
+back to bash script.
+inside our_script.sh
+#!/bin/bash
+
+echo "Hello WOrld"
+
+save it.
+bash our_script.sh -> Hello WOrld
+
+again,
+#!/bin/bash
+
+mkdir ~/Desktop/magic
+cd ~/Desktop/magic
+touch file{1..100}
+ls -lh ~/Desktop/magic > ~/Desktop/magic.log
+
+Save it.
+bash our_script.sh -> now every command is executed that we just typed inside the script file.
+ 
+another example to backup the bash script.
+create a file named backup.sh
+type
+#!/bin/bash
+
+tar -zcvf backup.tar.gz ~/{Documents,Downloads,Desktop,Pictures,Videos} -> make an archived compression of Documents,Downloads,Desktop,Pictures and Videos folders.
+
+Save it.
+bash backup.sh -> it will creat that backup.tar.gz file. It might give some standard error, if you don't want that error to show up, you can redirect to the /dev/null which will delete that error.
+so,
+tar -zcvf backup.tar.gz ~/{Documents,Downloads,Desktop,Pictures,Videos} 2>/dev/null
+
+Here, bash command works only from the directory where the scrip file is located. If you want it to work from anywhere, in the home direcotryv
+mkdir bin -> make bin directory
+mv ~/Desktop/backup.sh ~/bin -> move that script file in bin
+mv backup.sh backup -> you can rename it as backup
+chmod +x backup -> to give this file execute permission
+vi .bashrc -> open .bashrc
+go to bottom line and add
+PATH="$PATH:$HOME/bin" -> here we added /home/praveg/bin path in the PATH
+:wq
+close terminal and open again
+Now, if you type backup from anywhere, that backup script file will execute
+NOTE: In alias, we can just add one command. But in scrip file, we can add multiple commans.

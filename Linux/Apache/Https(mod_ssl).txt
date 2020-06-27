@@ -1,0 +1,34 @@
+the configuration file for ssl is in
+/etc/httpd/conf.d/ssl.conf
+
+let's create a virtual host for https.
+go inside /etc/httpd/conf.d
+create a file named webserver.conf and write,
+<VirtualHost *:443>
+	ServerName		www.praveg.com
+	ServerAdmin		root@192.168.7.182
+	DocumentRoot		/var/www/html
+	sslengine		on
+	sslcertificatefile	/etc/pki/tls/certs/server.crt -> we will generate this
+	sslcertificatekeyfile	/etc/pki/tls/private/server.key -> we will generate this
+</VirtualHost>
+
+Now, let's generate ssl certificate
+openssl req -x509 -nodes -days	365 -newkey rsa:2048 -keyout server.key -out server.crt
+Here, we generated certificate and key file valid for 365 days. server.key is keyfile and server.crt is certificate.
+Now, it will ask for some information as below:
+Country Name: US
+State: MA
+etc
+
+now, server.crt must be moved to /etc/pki/certs and server.key must be moved to /etc/pki/tls/private
+
+go to /etc/hosts and add
+192.168.7.182 www.praveg.com
+
+systemctl restart httpd
+
+firewall-cmd add-service=https --permanent
+firewall-cd --reload
+
+now you can type www.praveg.com on your browser.

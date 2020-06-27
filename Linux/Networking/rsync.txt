@@ -1,0 +1,20 @@
+rsync -> syncronises the files and folders from one location to another, while minimizing data transfer.
+yum install rsync -> to install rsync
+rsync -av /home/rsync /home/praveg/rsyncopy -> it will copy the directory rsync inside rsyncopy.
+cd /home/praveg/rsyncopy/rsync -> go inside that file
+ls -l -> to see what files and folder it have
+cd /home/rsync -> go to the original file
+seq 2000000 > 2000000.txt -> create the txt file with having number 1 to 2000000
+seq 3000000 > 3000000.txt
+seq 4000000 > 4000000.txt
+cd .. -> home directory
+rsync -av /home/rsync /home/praveg/rsyncopy -> one more time (It will transfer just the new files leaving the old files unchanged. It will save the time)
+
+to copy files using rsync into another server: (First make sure that server has rsync installed)
+rsync -av /home/rsync 192.168.1.14:/home/rsyncopy -> we copied rsync folder inside rsyncopy of 192.168.1.14 server.
+If that server has changed it's defailt ssh port,
+rsync -av -e 'ssh -p 3212' /home/rsync 192.168.1.14:/home/rsyncopy -> here we assumed that it's port number is 3212, you need to put the right port number.
+Now if you add some more file in the rsync and copy to the same location of the server, then it will copy only the added files.
+
+rsync -av --progress /home/rsync /home/new -> it will show the progress while copying rsync into /home/new.
+rsync -av --max-size="5M" rsync /home/copy -> it will copy the files from rsync that are only under 5 megabytes into /home/copy

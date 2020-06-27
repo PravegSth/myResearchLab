@@ -1,0 +1,20 @@
+changing port no. of shell:
+vi /etc/ssh/sshd_config
+go to #Port 22 -> delete # and replace 22 with new no. for eg. 
+Port 3212
+:wq
+now, restart the shell
+/etc/init.d/sshd restart -> to restart the shell
+now, we also have to add that new port into iptables (iptables is the linux firewall, in centos 8, linux firewall is nftables)
+vi /etc/sysconfig/iptables
+where you see --dport 22, change 22 with 3212
+:wq
+/etc/init.d/iptables restart -> to restart iptables
+now we have successfully changed the port no.
+
+how to prevent direct shell access through root:
+vi /etc/ssh/sshd_config
+go to # Authentication: where you will see #PermitRootLogin yes -> here remove the # and change the yes to no
+:wq
+/etc/init.d/sshd restart -> restart the shell
+Now you won't be able to access the shell through root user (But you can login through other user and switch the user through root i.e. su -)

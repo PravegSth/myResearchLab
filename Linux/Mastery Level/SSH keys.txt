@@ -1,0 +1,16 @@
+ssh-keygen -> to create ssh keys
+You can just press enter for the path and passphrase.
+If you get warning, that key already exists, do you want to overwrite? press no because you will loose the key. so you can just create copy of it, while specifying the path, use the same path but with the new file name.
+ls ~/.ssh -> you will see public key, private key and known_hosts
+you can use cate command to view those keys.
+
+We need both public and private key.
+public key will be needed for the remote computer for encryption and private key will be on you computer for decryption.
+
+Adding ssh keys on remote computer:
+ssh-copy-id john@192.168.7.182
+OR using scp
+scp /home/paul/.ssh/id_rsa.pub john@192.168.7.182:/home/john/.ssh/authorized_keys
+Now, to connect to that server using john, you won't need password of john
+you can connect using
+ssh john@192.168.7.182

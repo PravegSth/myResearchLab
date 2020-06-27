@@ -1,0 +1,18 @@
+Striped and Mirrored Logical volume.
+Striped logical volume is same as raid 1 partition.
+
+To create strip logical volume:
+partition disk (type 8e or 8e00)
+convert to physical volumes
+add pv's to volume group
+create striped logical volume using following command,
+
+sudo lvcreate -i2 -L 19.9G -I64 -n logical_volume_name volume_group_name 
+-i2 -> it describes 2 drives are there in the group
+-i3 -> it describes 3 drives are there in the group
+
+-I64 -> size of strip that goes on each volume (it is always -I64)
+
+then,
+format logical volume (ext4 or xfs)
+mount logical volume on mount point

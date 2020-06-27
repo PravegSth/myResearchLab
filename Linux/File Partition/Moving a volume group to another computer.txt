@@ -1,0 +1,33 @@
+Transfering hard drive from one to another computer.
+if you have just one drive to transfer, just take it out and transfer it to another computer.
+
+but,
+if you have multiple drives, where other drives are the member of a logical volume.
+
+eg.,
+/dev/sda	/dev/sdb	/dev/sdc
+		praveg_lv	praveg_lv
+
+we need to move sdb and sdc into another computer.
+first unmount the logical volume
+sudo lvs - you will see the logical volume name
+sudo umount /dev/praveg_group/praveg_lv
+
+then, we need to deactive the volume group.
+sudo vgs -> shows the vg name
+sudo vgchange -a n praveg_group -> to deactivate the volume group
+NOTE (sudo vgchange -a n praveg_group -> to activate the volume group)
+
+sudo vgexport praveg_group -> remove any mention of this logical volume from the computer
+
+sudo vi /etc/fstab
+delete or comment the logical volume from fstab
+
+Now, take that hard drive out and put it on another computer.
+In that computer,
+sudo vgimport -a -> to import all the volume group
+sudo vgchange -a y -> to activate the volume group
+sudo vi /etc/fstab
+write the logical volume in fstab.
+sudo mount -a
+Done!

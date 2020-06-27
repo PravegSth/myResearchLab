@@ -1,0 +1,17 @@
+tunneling X11 forwarding:
+nano /etc/ssh/sshd_config
+Ctrl + w -> to search word
+search for X11
+delete # and save -> to save X11 forwarding
+Ctrl + x and y -> to exit and save
+systemctl restart sshd.service
+
+now go to another server,
+ssh -X root@192.168.7.170 -> -X to allow X11 forwarding
+firefox & -> it will open firefox browser
+
+download Xming X server for windows
+on putty expand SSH (left side) and click on X11.
+go to session and connect to linux where X11 forwading is enabled.
+connect linux with putty.
+if you type firefox &, it will open linux firefox application on windows, you can open other linux applications on windows through X11 forwarding.

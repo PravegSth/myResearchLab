@@ -1,0 +1,33 @@
+systemctl -t help -> it will show available unit types
+systemctl -> it will show u all the available units or services and if they are active or not
+systemctl status sshd.service -> displays the status of ssh service (some line may be hidde because of being long) in the loaded section, if it says enabled that means this service runs as soon as the system boots, and if it says disabled that means it doesn't run at the time of boot.
+systemctl status sshd.service -l -> it will show the full line of the above command
+systemctl status httpd.service -> status of http service
+systemctl is-active sshd.service -> to see if ssh service is active or not -> active(running) or unknown(not running)
+systemctl is-active httpd.service -> to see if Apache web service is active or not -> active(running) or unknown(not running)
+systemctl is-enabled httpd.service -> to see if http is enabled to run at boot time
+systemctl list-units -> shows the list of loaded active units (units may be service, device, mount, unmout and so on)
+systemctl list-units --type=service -> list the service units only
+systemctl list-unitls --all -> list active and inactive units
+
+systemctl status httpd.service -> inactive i.e. http or apache is not running
+systemctl start httpd.service -> to start the http service 
+systemctl status httpd.service -> now its active and it will also show you the process id(PID)
+lets check if httpd service is running or not
+ps aux | grep httpd -> it will show the httpd process with its pid
+let's restart the httpd service -> we need the restart the service at the time or service crash, high use of serive or when we apply modifications in the service.
+systemctl restart httpd.service -> restart the apache service
+systemctl stop httpd.service -> to stop apache service
+
+masking and unmasking the service
+systemctl stop firewalld.service -> to stop firewall
+systemctl mask firewalld.service -> to prevent users to run firewall
+systemctl start firewalld.servie -> error will occur
+systemctl mask firewalld.service -> to let users run it
+systemctl start firewalld.service -> now you can run
+
+enabling and disabling the service
+systemctl status httpd.service -> it is disabled that means it won't automatically start when we boot the system
+systemctl enable httpd.service -> to enable the service
+systemctl disable httpd.service -> to disable it back
+

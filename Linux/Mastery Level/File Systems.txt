@@ -1,0 +1,36 @@
+We have a linux.png image in desktop
+file linux.png -> gives info about that image file
+
+wildcards:
+ls D* -> displays the list of all the directories staring with D
+ls Do* -> displays the list of all the directories staring with Do
+ls *.txt -> displays the list of all files ending with .txt
+ls ?.txt -> shows that ends with .txt but starts with just one character before .txt eg., a.txt, q.txt 
+ls ??.txt -> shows that ends with .txt but starts with two character before .txt eg., aa.txt, q2.txt
+ls file[1234567890].txt -> that goes with file and either 1 or 2 or 3 or...... 0 and .txt for eg., file1.txt file2.txt file3.txt (here after file there should be just one digit because there is just one []) OR you can use ls file[0-9] for the same result.
+ls file[0-9][A-Z][a-z].txt -> eg.  file1Mw.txt, file6Ub.txt and so on
+
+locate: it only finds the path of files not directories. it depends on database.
+locate *.conf -> give all the paths of files having .conf
+locate -i *.conf -> give all the paths of files having .conf with uppercase or lowercase
+locate -i --limit 3 *.conf -> first 3 results
+locate -S -> gives info about Database
+updatedb -> to update the database (it is administrative command so use sudo)
+
+find: it finds path of files and directories. no databse required.
+find -> displays all the files and folders of pwd.
+find /home/praveg/Documents -> every files and folders of Documents directory of praveg.
+find . -maxdepth 1 -> files and folder of pwd
+find . -maxdepth 2 -> files and folder of pwd and inside another folder of pwd
+find . -type f -> display only files of pwd
+find . -type d -> display only directories of pwd
+find -name "5.txt" -> find the location of 5.txt
+find -name "*.txt" -> find all the text files
+find -maxdepth 2 -name "*.txt" -> find text files but go to max depth of 2
+find . -maxdept 2 -iname "?.TXT" -> find the text file with just one character name on any case
+find / -type f -size +100k -> show all the files in the system which is greater than 100 kilobytes
+find / -type f -size +100k -size -5M -> less than 5 megabyes and more than 100 kilobytes
+find / -type f -size -100k -o -size +5M -> less than 100kilobytes OR more than 5 megabytes
+
+find / -type f -size +100k -size -5M -exec cp {} ~/Desktop/copy_here \; -> 
+here, -exec option means execute the following command after each result. we are using cp command and {} means every single result ~/ means the home/praveg if we are logged in as praveg. So here, we are copying all the files that are greater than 100k and less than 5M inside the copy_here folder.

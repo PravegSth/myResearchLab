@@ -1,0 +1,50 @@
+yum install clamav clamd -> install clamav antivirus
+if no package is available, then you need to install rpmforge package first
+if your processor architecture is x86_64, use following command to install rpmforge package
+rpm -Uhv http://packages.sw.be/rpmforge-release/rpmforge-release-0.5.2-2.el6.rf.x86_64.rpm
+
+if your processor architecture is i686, use following command to install rpmforge package
+rpm -Uhv http://packages.sw.be/rpmforge-release/rpmforge-release-0.5.2-2.el6.rf.i686.rpm
+
+to find the process architecture, use follwing command
+lscpu -> you will find the architecture
+then install the rpmforge package, then 
+yum install clamav clamd -> install antivirus
+clamscan /home -> scan all the files of directory home
+/usr/bin/freshclam -> to update clamav
+clamscan -r /home -> scan all the directories, files and subdirectories under home
+to find the infected file
+clamscan -ir /home -> display the infected file
+
+clamscan -rl /home/clamav.log -> it will scan all the files of your current directory and save those log files into clamav.log
+clamscan -ril /home/clamav.log -> it will scan and save infected files into clamav.log
+
+clamscan --remove /home/ -> it will remove the infected files of home directory
+clamscan -r --remove /home/ -> it will remove the infected files of home directory and it's sub-directory
+
+
+Linux malware detect:
+wget http://www.rfxn.com/downloads/maldetect-current.tar.gz -> to download malware detect
+tar -zxvf maldetect-current.tar.gz -> to extract that file
+cd maldetect-1.4.2 -> to go inside that file
+sh install.sh -> to install
+you will see,
+installation completed to "some path"
+config file: "some other path" -> copy this some other path
+vi "paste that some other path"
+go to email_alert=0 and change that 0 into 1 -> give email alert
+in email_addr="......." -> you type your email address where you want the alert to be sent
+go to quar_hits=0 and change that 0 into 1 -> it will move all infected files to quarantine directory
+go to clamav_scan=1 -> leave it as 1
+:wq
+you also need to install perl
+yum install perl
+now start scan with malware detect
+maldet -a /home/ -> scan files of home directory
+maldet --report -> show you the report of scanned files
+maldet will also find some files that clamav cannot find, so these two are good combination
+:q! -> to get out of report
+
+vi /usr/local/maldetect/conf.maldet
+go to email_alert
+

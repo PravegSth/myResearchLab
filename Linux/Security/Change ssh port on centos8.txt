@@ -1,0 +1,24 @@
+vi /etc/ssh/sshd_config
+in #Port 22, delete #, and remove 22 with other number eg. 3212
+type semanage port -l | grep ssh
+it should show you tcp 22
+now, add 3212 on sshd_port_t
+semanage port -a -t ssh_port_t -p tcp 3212
+now if you type semanage port -l | grep ssh
+it should show tcp 3212, 22
+open ssh port of firewall
+firewall-cmd --add-port=3212/tcp --permanent OR you can also specify the zone eg.
+firewall-cmd --zone=public --add-port=3212/tcp --permanent -> here we added the port for zone public only
+restart firewall
+firewall-cmd --reload
+now remove ssh service from firewall
+firewall-cmd --remove-service=ssh --permanent
+firewall-cmd --reload
+now restart sshd service
+systemctl restart sshd
+You can verify listen address for ssh
+netstat -tunl | grep 3212
+tcp and tcp6 for 3212 must be listening
+Now, ssh port has been changed from 22 to 3212
+
+Note, to delete port -> semanage port -d -p tcp 3212

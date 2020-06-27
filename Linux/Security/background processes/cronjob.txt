@@ -1,0 +1,80 @@
+cronjob
+cron is a deamon to run scheduled tasks.
+crontab -e -> this is the file to add cronjob in
+insert
+there should be 6 fields
+1st to 6th filed-> minute field, hour, day of the month, month, day of the week, command field
+10 19 * * * rm -rvf /tmp/* -> remove any files in tmp folder each day that 19:10 minutes
+:wq
+service crond restart -> restart the cron service
+
+cd /tmp
+ls
+top -> you can see time on the top(basically it showed you all the running processes)
+crontab -e
+insert
+change 10 and 19 to the past minute of current time to check if it removes those files in tmp
+after one minute, those files must be removed
+
+to scan the use every week
+cronjob -e
+insert
+under first rule
+0 1 * * 6 clamscan -i /home/tork -> scan the user home/tork every saturday exactly at 1 am
+service crond restart
+
+cronjob -e
+insert
+@reboot command -> it will run the command as soon as the system reboots
+@yearly command -> it will run the command once a year
+@yearly monthly -> it will run the command once a month
+@yearly weekly -> it will run the command once a week at sunday on midnight
+@daily -> it will run the command once a day
+@hourly -> it will run the command once an hour
+
+cronjob will send you email about those logs, to see the email
+vi /var/spool/mail/root -> see all the results of those jobs of cron
+
+to disable receiving email
+crontab -e
+insert
+0 1 * * 6 clamscan -i /home/tork >/dev/null 2>&1 -> it will not send email of that command or cronjob
+service crond restart
+
+to send the result of specific cronjob to specific email,
+crontab -e
+insert
+0 1 * * 6 clamscan -i /home/tork MAILTO="pravegnsth@gmail.com" -> this is one way
+0 1 * * 6 clamscan -i /home/tork -c -m pravegnsth@gmail.com > /dev/null 2>&1 -> it will send the email and at the same time it will not save in the root
+service crond restart
+
+add cronjob to flush blocked ips in the APF firewall
+vi /etc/apf/deny_hosts.rules
+you will see the blocked ips. if you want to unblock this ip, you have to delte those ip form the file and restart the firewall. But this job can be easier with cronjob.
+crontab -e
+insert
+20 1 * * * sh /root/flushapf.sh -> asking the system to clear the denied host everyday at 1:20 am
+service crond restart
+
+crontab -l -> it will show you all the cronjob in crontab
+crontab -u praveg -l -> it will show you all the cronjob applied to praveg user
+crontab -r -> delete all your cronjobs
+
+other way to add cronjob, there are 4 direcotires you can add cronjob to
+/etc/cron.daily/ -> any cronjob you add is this directory will be applied daily
+/etc/cron.hourly/ -> any cronjob you add is this directory will be applied hourly
+/etc/cron.monthly/ -> any cronjob you add is this directory will be applied monthly
+/etc/cron.weekly/ -> any cronjob you add is this directory will be applied weekly
+
+eg.
+cd /etc/cron.daily/
+ls -> show you the cronjobs
+vi manual_clamscan -> creating new rule
+insert
+#!/bin/bash
+SCAN_DIR="/home"
+LOG_FILE="/var/log/clamav/manual_clamscan.log"
+
+/usr/bin/clamscan -i -r $SCAN_DIR >> $LOG_FILE
+:wq
+chmod 777 manual_clamscan -> to make it execuatlbe by all the users

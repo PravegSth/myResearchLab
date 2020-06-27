@@ -1,0 +1,29 @@
+logical volume:
+sudo lvcreate -l 25%VG -n praveg_volume praveg_group -> takes 25% of size of the volume group. (here we used small -l)
+sudo lvcreate -l 100%VG -n praveg_volume praveg_group -> full size of volume group
+sudo lvcreate -l 100%FREE -n praveg_volume praveg_group -> if you didn't use 100% first time, the remaining 100% size will be used to create a new logical volume.
+sudo lvcreate -l 30%FREE -n praveg_volume praveg_group -> if you didn't use 100% first time, the 30% of remaining size will be used to create a new logical volume.
+
+sudo gdisk /dev/sdd
+commnad: n
+partittion number: default
+first: default
+last: default
+Hex code: 8e00
+command: w
+yes/no: y
+
+sudo pvcreate /dev/sdd1
+sudo vgextend praveg_group /dev/sdd1
+sudo vgdisplay -> you will see size has been increased and see how much is used and how much is free. here it is showing 21.95G free.
+
+sudo lvextend -L +21.95G /dev/praeg_group/praveg_lv -> give full path
+sudo lvdisplay -> you can see the full size
+
+now, we need to resize the file system
+sudo resize2fs /dev/praveg_group/praveg_lv
+Done!
+NOTE: resize2fs works for ext2, ext3 and ext4 filesystem
+      xfs_growfs works for xfs filesystem
+
+df -h -> you will see /dev/mapper/praveg_group/praveg_lv

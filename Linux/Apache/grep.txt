@@ -1,0 +1,3 @@
+grep -Ev '^#|^$' /etc/httpd/conf/http.conf
+-> it says eleminate the line or don't show the line that begins with # or that begins with end of line($) i.e. the blank line.
+so, it will show all the lines of http.conf which doesn't start with # or which is not a blank line.

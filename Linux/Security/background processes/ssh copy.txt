@@ -1,0 +1,66 @@
+dd if=/dev/zero of=file1.txt bs=1 count=0 seek=1G -> it will crate 1GB file named file1.txt
+copying files from remote host
+cd Downloads
+scp praveg@192.168.7.170:/home/praveg/file.zip . -> copying file.zip from 7.170 into downloads directory
+
+copying files to remote host
+scp file.txt praveg@192.168.7.170:/home/praveg -> copying file.txt into praveg directory of remote host
+
+copying whole directory to remote host
+scp -r /root/Downloads praveg@192.168.7.170:/home/praveg
+
+copying whole directory from remote host
+scp -r praveg@192.168.7.170:/home/praveg/Downloads /root
+
+sftp(secure file transfer protocol)
+sftp praveg@192.168.7.170 -> enter and type password
+now you will connect to remote host using sftp
+you will see sftp>
+if you type pwd -> it will show you the remote working directory: /home/praveg
+if you type lpwd -> it will show you the local working direcctory: /rote
+if you type ls -> show you the list of remote directory
+if you type lls -> show you the list of local directory
+type bye to exit
+
+uploading files to remote host with sftp
+sftp praveg@192.168.7.170
+lls -> show you the list of files in remote host e.g. file1.txt, file2.txt, file3.txt
+put file1.txt
+ls -> there shoudld be file1.txt
+put *.txt -> it will upload of transfer all the txt file into remote host
+
+downloading files to local host from remote host with sftp
+cd /tmp
+sftp praveg@192.168.7.170
+ls
+mget file1.txt -> it will transfer file1.txt into tmp directory of local host
+mget *.txt -> it will transfer all the txt file into tmp directory 
+
+switching and creating directories with sftp
+sftp praveg@192.168.7.170
+mkdir dir1 -> it will create dir1 in remote host
+lmkdir dir1 -> it will create dir1 in local host
+cd dir2 -> it will change directory to dir2 in remote host
+lcd dir2 -> it will change directory to dir2 in local host
+rm *.txt -> it will delete all the txt file in remote host
+rm * -> it will delete all the files regardless of its type, in remote host
+
+screen:
+yum install screen -> install screen
+screen -> start screen utility
+ssh praveg@192.168.7.170 -> login into remote host with screen
+top -> it will show you the background processes (Screen 0)
+Ctrl + a & c -> it will create another screen
+tail -f /var/log/messages -> it will monitor the log messages (Screen 1)
+Ctrl + a & c -> it will create 3rd screen
+wget http://mirrors/lsdjfsdljf -> download web files (Screen 2)
+Ctrl + a & n -> switch to screen 0
+Ctrl + a & n -> switch to screen 1
+Ctrl + a & n -> switch to screen 2
+Ctrl + a & p -> switch to previous screen
+
+screen
+top
+Ctrl + a & x -> to lock the screen
+type password to login back
+exit -> to exit the screen

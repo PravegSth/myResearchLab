@@ -1,0 +1,148 @@
+`ls (list of files and directories)
+root@localhost ~
+root is user, localhost is machine, ~ means we are in home directory
+ls will display the list of files(black/white color) and directory(blue color) in alphabetical order
+ls -r -> show on reverse alphabetial order
+ls -a -> It will also show all the hidden files as well
+ls -l -> It will show permissions, user, group, size(in bytes), date and files/directories (files start with d, directories start with d)
+ls -h -> It will also show the sizes in better way i.e. in -l it shows the size in bytes, but here if the file can be displayted in kilo bytes, or megabytes, it automatically show it on kb or mb.
+ls -lh -> here we combined -l and -h, so the result will be same as ls -l but with better understading of file size.
+ls -t -> It will show files by newest to oldest order, or combine with ls -lt
+"use clear commnad to clear the screen"
+
+cd(change directory)
+cd is used to go into another directory\
+cd .. -> it means go back one step
+if you are in root/dir1/dirA and you want to go to root/Desktop; either you have to go step back until you get to home or you can type the full path i.e. cd /root/Desktop
+if you are in some directory and you want to go to home directory, simply type cd and press enter.
+
+pwd(present working directory)
+pwd will show where are we i.e. our current path
+
+mkdir(make directory)
+to create new directory or folder. you can create multiple directory at once with space.
+syntax: mkdir name1 name2 name3
+if you some other place and want to make directory for another path, you have to use the full path. For eg., if you are in Downloads folder, and you want to create folder inside Desktop folder, you can type
+mkdir /root/Desktop/DirectoryName
+You can use mkdir -p for creating new folder inside new folder inside folder. That means, if you want to create first folder in desktop, second folder inside first and third folder inside second, you can type
+mkdir -p first/second/third (when you are in desktop)
+mkdir folder{1..500} -> it will create folder1 to folder500
+
+touch(crete files)
+touch file1 will create file named file1. you can create multiple files at once with following syntax.
+touch file1 file2 file3
+to creat file in another location, give full path
+touch /root/Desktop/file.txt -> It will create text file inside Desktop.
+touch folder{1..500}/file{1..100} -> insdie folder1 to folder500, we created 100 files.
+
+rmdir(remove directory) -> It removes just empty directory
+rm(remove) -> It removes file and directories(with contents in it)
+rm file1
+However, To use rm to remove directory, we have to use -r with it. 
+i.e. to remove directory dir7 type
+rm -r dir7 -> it will ask you to y or n to remove each file and directory inside the directory you want to delete. But if you dont want it to ask each time, you can force delete it using -f i.e. type
+rm -rf dir7
+We can use -f while force removing files also. i.e. rm -f file1
+To get the notification that it's deleted, we can use -v i.e.
+rm -vf file1
+it will show "removed file1"
+now, for the directory
+rm -rvf dir3
+it will show "removed directory: dir3"
+
+cp(copy files and directories)
+cp source destination
+for eg.
+cp 1.txt dir4 -> It will copy 1.txt into dir4
+for multiple copy
+cp 1.txt 2.txt 3.txt dir4 or cp /root/1.txt /root/2.txt /root/dir4
+If you are in dir4 and you want 6.txt and 7.txt into this directory type
+cp /root/6.txt /root/7.txt /root/dir4
+OR since you are already in dir4 you can just replace destination path with .   i.e.
+cp /root/6.txt /root/7.txt .
+However, to copy directories, you have to use -r. so to copy dir1 into dir2 type
+cp -r dir1 dir2
+
+mv(move files and directories)
+mv source destination
+you don't need to add -r to move directory.
+you can move multiple files, type
+mv -v 2.txt 3.txt 4.txt Downloads
+(-v gives the notifications that those files are moved into Downloads.)
+
+mv(It is also used for renaming files and directies). For eg.
+mv file1 file.txt -> renaming file1 into file.txt
+mv dir1 dir10 -> renaming dir1 into dir10
+
+cat(display contents of file)
+Syntax:cat fileName
+Eg.
+cat /etc/passwd -> it will show all the names of users we have in linux
+cat /etc/group -> all the groups
+
+cat >(to create file)
+cat > test.txt (when you press enter it will give you option to write something for it's content you can either type or press Ctrl+C to leave it blank. If you write something, after finishing your content press enter and press Ctrl+C)
+
+cat(to copy contents of one file to another)
+cat /etc/passwd > passwd.txt -> It will copy the contents of /etc/passwd, creates new file passwd.txt and paste the contents in it.
+
+less(show content of file in the file itself i.e. you are into that file)
+ctrl+f -> next page
+ctrl+b -> previous page
+/(to search specific word) -> type / and word you wana search and press enter
+q -> to get out of the file
+
+|(pipes)
+ls | less -> output of ls will be input of less
+ls -l | cat -> output of ls -l will be input of cat
+
+>(redirection)
+ls > ls.txt -> output of ls will be saved in ls.txt
+
+tar(archiving)
+syntax: tar -cvf fileName.tar file/folderToBeArchived
+eg. tar -cvf Documents-backup.tar Documents/
+To extract the files
+tar -xvf Documents-backup.tar
+To add more files into archive
+tar -rvf Documents-backup.tar password.txt (here txt file is added)
+To view what files are inside archive
+tar -tvf Documents-backup.tar
+
+gzip & bzip2(to compress files)
+seq 1000000 > million.txt
+it will save the number from 1 to 1000000 to million.txt
+gzip: 
+gzip million.txt (It will compress the text file and the size will decrease)
+to unzip,
+gzip -d million.txt.gz OR
+gunzip million.txt.gz
+bzip2:
+bzip2 million.txt (it can make the file size even smaller that gzip)
+to unzip,
+bunzip2 million.txt.bz
+
+compression using tar:
+gzip using tar
+tar -zcvf Documents-gzip.tar.gz Documents
+bzip2 using tar
+tar -jcvf Documents-bzip.tar.bz2 Documents
+To unzip
+tar -xvf Documents-gzip.tar.gz
+
+soft link(make shortcut files/folders)
+syntax: ln -s source destination/shortcut_file_name
+ln -s /root/tork.txt /root/Desktop/tork-shortcut
+Here we created short cut file for tork.txt inside Desktop and name it tork-shortcut
+We can get info about shortcut files using stat command.
+stat tork-shortcut -> it will show various info about the soft link
+To delete soft link or symbolic link
+unlink tork-shortcut
+
+hard link(clones the files)
+hard link file has same property as the original file. If you make change in hard link file, same changes will apply to the original file as well.
+syntax: ln source destination
+ln /root/tork.txt /root/Desktop/tork-hardlink
+Note: soft link will be shown as symbolic link, hard link will be shown as regular file. If we delete the original file, soft link will get error and won't work, but hard link will work.
+To delete hard link:
+unlink tork-hardlink

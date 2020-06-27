@@ -1,0 +1,60 @@
+rpm -qa -> it will install rpm package 
+rpm -qa | grep "jwhois" -> it will show the info of jwhois package, or using this command you can also find out if this package exists or not.
+rpm -qa | sort | less -> show packages in alphabetical order
+rpm -qi jwhois -> display detailed info about package jwhois
+rpm -ql jwhois -> all the jwhois's installed file and their path
+
+ls /bin -> show the list of binary files. lets choose one file i.e. sync
+rpm -qf /bin/sync -> shows to which package the sync binary file is related
+rpm -qd jwhois -> show the paths of docmentation files of jwhois package
+rpm -qc jwhois -> show the configuratino file of jwhois package
+ 
+if u have a link of package you want to install and you need information about that package before you install, type following
+rpm -qpi link, for example
+rpm -qpi http://centos.mirror.xtradlsfjsdlfjdjsflksdjfljf
+
+rpm -Vvf /bin/gzip -> it will compare the binary file gzip with the package to check if it's corrupt or if it's working. if it display .......... in all the left lines, then package gzip is working.
+
+how to install package using rpm.
+cd /
+ls
+Here you might see an unziped file with .rpm (In tutorial, he has)
+now type following
+rpm -ivh unzip-6.0-1.el6.x86_64.rpm  i.e.
+rpm -ivh name_of_the_file_with_.rpm
+it will install the package
+to check if its installed
+rpm -qa | grep "unzip" -> it will show the name of the package otherwise its not installed
+rpm -Uvh link_of_package -> to update the package
+another way to Update the package by replacing
+rpm -Uvh --replacepkgs link_of_package
+
+to uninstall the package
+rpm -e name_of_package eg.
+rpm -e jwhois
+check if it's uninstall
+rpm -qa | grep "jwhois" -> if it doesn't show anything, you uninstalled it.
+
+
+yum
+yum update -> it will update all of the packages of the system
+yum --exclude=name_of_package* update -> update all package except one package    eg.
+yum --exclude=kernal* update
+yum update grep -> it will update just grep package
+yum install name_of_package -> to install packagae    eg.
+yum install jwhois
+yum remove jwhois -> to remove package jwhois
+yum repolist -> display all the repositaries on the system
+yum provides grep -> display description about grep package
+yum search unzip -> search for any package with word unzip in it
+yum info mysql -> display info about mysql package
+yum clean all -> clean cache files
+yum deplist mysql -> it will show which rpm should be installed before you install mysql package. it will show dependencies for mysql package. it will be useful if you want to install mysql using rpm. but you dont need to worry about these dependencies if you want to install package with yum.
+yum list installed | less -> show the list of all installed packages
+
+Tutorial installing repositaries using links, it's on the note he says
+rpm -Uvh link_of_repositaries
+He installed 5 repositaries. He says these are the most popular.
+To uninstall them. for eg., to uninstall rpmforge repositary
+rpm -qa | grep rpmforge -> it will show the name of rpmforge repositary
+yum remove name_of_the_repositary -> to uninstall the repositary

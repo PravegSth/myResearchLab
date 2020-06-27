@@ -1,0 +1,73 @@
+Liux partition type: Logical Volumes
+
+Logical volumes can span across multiple drives.
+So if you run out of space in the physical volume, you can add additional drive and make it a logical drive.
+
+You can't boot from logical volume.
+
+ls -l /dev/sd* -> shows all the sd devices.
+
+Let's create logical volume partition
+For MBR
+sudo fdisk /dev/sdb -> new device sdb
+command: n
+select: p
+first: default
+last: default
+if it ask you to remove the signature incase you partitioned this device earlier, say yes.
+toggle the partition type
+command: t
+8e -> to make it logical volume
+command: w -> write it on the drive.
+
+For GPT
+sudo gdisk /dev/sdc -> new device sdc
+command: n
+partition number: default
+first: default
+last: default
+hex code: 8e00 -> making it logical volume
+command: w
+do you want to continue?: y
+
+now we have to turn this partition on physical volume.
+sudo pvcreate /dev/sdb1 dev/sdc1
+if pvcreate command not found,
+sudo yum install lvm2
+now,
+sudo pvcreate /dev/sdb1 dev/sdc1
+
+next, we have to create the logical volume group and add these two physical volume into volume group.
+sudo pvdisplay -> shows you the statistics of physical volumes
+
+now, we will create volume group
+sudo vgcreate praveg_group /dev/sdb1 /dev/sdc1 -> adding those two physical volume in the volume group praveg_group
+sudo vgdisplay -> info of volume group (You will the size of this volume group)
+
+next, we will create logical volume
+sudo lvcreate -L 45.66G -n praveg_lv praveg_group -> creating logical volume named praveg_lv for praveg_group with the full size of that volume group i.e. 45.66G which you can see from vgdisplay.
+
+sudo lvdisplay -> info of logical volume
+
+cd /dev/praveg_group/
+ls
+you will see praveg_lv
+
+sudo mke2fs -T ext4 /dev/praveg_group/praveg_lv
+sudo mount /dev/praveg_group/praveg_lv /mnt/logical_data
+sudo umount /mnt/logical_data
+
+vi /etc/fstab
+on the bottom,
+/dev/praveg_group/praveg_lv	/mnt/logical_data	ext4	defaults	1	1
+:wq
+
+sudo mount -a
+mount -> on the bottom you must see that mount
+
+to delet the logical volume, you can't just go into fdisk or gdisk and delete the partition. you have to follow this order:
+unmount /mnt/logical_data
+lvremove praveg_lv
+vgremoe praveg_group
+pvremove /dev/sdb1 /dev/sdc1
+then go to fdisk or gdisk and delete the partition

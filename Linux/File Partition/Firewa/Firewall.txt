@@ -1,0 +1,63 @@
+zone -> number of rules
+Zones
+drop zone-> lowest level of trust
+block zone-> same as drop but with icmp reply
+public -> untrusted network. you may allow only selected connections on use case basis.
+external->it is only used when use firewall as a gateway i.e. when you configure for NAT.
+internal->computers and trusted and some extra services are available.
+DMZ->only certain incoming connection are allowed. secure zone.
+work->your office.trust majority of computers. a few more extra services are allowed.
+home->your home.trust all computers
+trusted->trust everyone on the network. should be used very carefully and rarely.
+
+One network interface can only be part of one zone. network interface will be the part of your default zone. Default zone means which you are using currently.
+firewall-cmd --get-default-zone -> it will show you the default zone.
+firewall-cmd --get-get-active-zones -> show you all the active zones.
+
+firewall-cmd --list-all -> show you the details or the rules of your default zone. eg. which interface is connected, what services are allowed.
+
+firewall-cmd --zone=home --list-all -> show you the rules of home zone.
+firewall-cmd --list-all-zones -> show you the rules of all the zones.
+
+To move the interface from public to home zone,
+firewall-cmd --zone=home --change-interface=enp0s10 (public will not have that interface because interface can be a part of only one zone.)
+Since you moved the interface from public to home zone, now the active zone will be home.
+If you restart the firewall using
+systemctl restart firewalld.service OR systemctl restart firewalld
+Now, again the interface will go back to public zone. because we didn't make it permanent.
+To make it parmanent,
+firewall-cmd --zone=home --change-interface=enp0s10 --permanent
+firewall-cmd --get-zone-of-interface=enp0s10 -> it will show you the zone where that interface is allocated
+
+firewall-cmd --get-services -> it will show you all the default services, you can add the services using
+firewall-cmd --zone=public --add-service=ssh -> adding ssh service in public zone
+All these services have theri xml file inside
+/usr/lib/firewalld/services
+You can add your own service if you have. You can copy the contents of any of the xml file and create your own xml file eg. praveg.xml and paste the contents in it and modify the texts.
+Then this service will added to the firewall.
+
+You can add sources i.e. ip address in the firewall zone that you trust.
+firewall-cmd --zone=public --add-source=192.168.7.177/24 --permanent
+
+man 5 firewalld.richlanguage (too allow or block ip addresses for any or all services of port)
+firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="192.168.7.177/24" reject' -> block that ip address for all the service
+
+firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="192.168.7.177/24" service name="ftp" accept' -> allow that ip address for ftp service
+
+NAT & Port forwarding:
+NAT means hiding the private ip and showing the public ip.
+firewall-cmd --panic-on -> no one will be able to connect our system
+firewall-cmd --panic-off -> to disable the panic mode.
+
+firewall-cmd --query-masquerade -> is masquerading is on of off (Masquerading means to hide the private ip)
+firewall-cmd --zone=public --add-masquerade -> to add the masquerade
+firewall-cmd --zone=public --add-rich-rule='rule family=ipv4 source address=192.168.7.177/24 masquerade'
+This will hide the ip from this ip address.
+
+port forwarding-> receive data from a port and forward it to a different port.
+firewall-cmd --permanent --zone=public --add-forward-port=22:proto=tcp:toport=2468 -> local port forwarding (since we haven't given to which address we are forwarding) here, everything we receive in the localhost from port 22 will be forwarded to the port 2468 of the local host.
+
+firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toaddr=192.168.7.177 -> everything we receive in the localhost from port 80 will be forwarded to the 192.168.7.177 in the same port i.e. 80.
+
+firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=1442toaddr=192.168.7.177 -> everything we receive in the localhost from port 80 will be forwarded to the 192.168.7.177 in the port 1442.
+

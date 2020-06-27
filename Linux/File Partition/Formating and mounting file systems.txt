@@ -1,0 +1,43 @@
+Windows filesystem:
+FAT, NTFS, ReFS
+
+Linux filesystem:
+ext4 -> default filesystem for most Linux distros.
+xfs -> default filesystem for Red Hat Enterprise distros also default for SUSE "/home" partition
+btrfs -> default filesystem for SUSE "/" partition.
+
+We will mount the partition that is not a swap parititon because we already did the swapon swapoff thing before this one.
+For ext4 file system.
+sudo mke2fs -T ext4 /dev/sdb5 -> making sdb5(logical) an ext4 partition. We cannot use the extended partition.
+Now we need to mount it so that we can use that partition.
+
+mount | grep 'sd' -> to see what sd devices are mounted
+You will see /dev/sda1 device mounted because it is the device where we installed the virtual machine
+mount | grep 'manner' -> it will show us the mounted logical volumes
+You will see /dev/mapper/cl-root on / that means we have root partition for the logical volume
+
+Now where to put mount points.
+cd / -> root directory
+ls -> you will see mnt directory
+You can either put mount points on the root directory "/" or inside the mnt directory.
+let's create a mount point on the mnt directory.
+cd mnt
+sudo mkdir data -> make a directory for mount point
+sudo mount /dev/sdb5 /mnt/data -> we are mounting the sdb5 logical partition that we made ext4 file system into this data mount point.
+
+mount | grep 'sd' -> now you will see /dev/sdb5 with ext4 file system.
+if you go inside /mnt/data and type ls, you will see lost+found directory created.
+
+For xfs file system
+sudo mkfs.xfs /dev/sdc2 -> making the sdc2 partition a xfs file system. 
+
+go to /mnt
+make another mount point for sdc2 filesystem.
+mkdir stuff
+sudo mount /dev/sdc2 /mnt/stuff
+
+mount | grep 'sd' -> now you will /dev/sdc2 with xfs filesystem.
+when you go to /mnt/stuff and type ls, you won't find lost+found directory. it's different from ext4.
+
+If we reboot the machine, the mount will not be saved because we haven't saved them. But if you want to unmount them, you can still do that without rebooting.
+sudo umount /mnt/stuff -> it will unmount the sdc2 xfs filesystem because stuff is the mount point of sdc2 filesystem.

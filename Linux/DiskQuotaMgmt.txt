@@ -1,0 +1,6 @@
+Disk Quota Management
+
+quota
+yum install quota -> to install quota
+vi /etc/fstab 
+go to insert mode

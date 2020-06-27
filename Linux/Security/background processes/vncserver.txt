@@ -1,0 +1,23 @@
+vnc server
+yum install tigervnc-server -y -> install vnc
+useradd jaivik
+cp /lib/systemd/system/vncserver@.service \ > /etc/systemd/system/vncserver@:1.service
+here we copied the vncserver@.service and renamed the file as vncserver@:1.service
+nano /etc/systemd/system/vncserver@:1.service
+go to [Service], Change <USER> to jaivik
+Ctrl + x and y -> to save and close
+firewall-cmd --permanent --zone=public \ > --add-service vnc-server
+firewall-cmd --reload
+su jaivik
+vncserver -> to start the vncserver
+password: -> password of jaivik
+su -
+password: -> password of root
+systemctl daemon-reload
+systemctl enable vncserver@:1.service
+reboot -> to reboot the server
+systemctl start vncserver@:1.service
+
+On windows, download vnc viewer
+open vnc viewer
+type ip i.e. 192.168.8.165:5901 -> 5901 is the default port of vnc

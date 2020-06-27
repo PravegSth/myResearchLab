@@ -1,0 +1,64 @@
+when we create https web page and try to run in the browser, it says it is not secure because the web page has the self signed ssl certificate that came from mod_ssl.
+let's make our hostname praveg.com
+
+curl http://praveg.com -> it will show the content of index file on that domain.
+curl https://praveg.com -> it will generate some error bcause of the ssl certificate
+curl -k https://praveg.com -> now it will show the content.
+(NOTE: if you type curl -k !$ it will load curl -k https://praveg.com because !$ will save the last word you typed in the command terminal.)
+
+curl command:
+curl shows the contents of web pages.
+curl -O link_of_web -> it will download the file in the link
+curl -o file1 link_of_web -> it will download the file in the link and save it as file 1.
+
+Generate SSL certificate:
+We need to have certbot which we can get form epel repository. To know which repo to get certbot, you can type
+yum info certbot -> you will see Repo and it's name.
+yum install -y epel-release -> to add epel release
+yum insatll -y certbot -> to install certbot
+
+now we need apache plugin for certbot because we are using certbot for apache.
+to know what plugin to get, you can type
+yum serach certbot -> you will see the plugins and description saying the apache plugin for certbot. now install that plugin.
+yum install -y python2-certbot-apache
+
+Now, let's create the ssl certificate:
+certbot --apache -d domain_name eg.
+certbot --apache -d praveg.com -> incase our hostname is praveg.com
+now answer some questions.
+make it secure not easy on one question.
+
+to see all the files created by certbot type,
+find /etc/letsencrypt/live -> you will see all the files
+
+Now, we have valid certificate on our domain praveg.com
+if you type
+curl https://praveg.com -> it won't give any error
+
+We need to make some configuration for making it more secure:
+vi /etc/httpd/conf.d/ssl.conf
+search for SSLProtocol.
+you might see SSLProtocol all -SSLv2
+copy it into another line, comment it out. and in the new line, make it
+SSLProtocol all -SSLv2 -SSLv3
+Now,
+search for SSLCipherSuite and copy in the new line making it
+SSLCipherSuite EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH
+Now, save it.
+Everytime you make changes in the config file, check if there is any syntax error by typing
+apachectl configtest -> if it says Syntax Ok, then you're way to go.
+now, restart
+systemctl restart httpd
+
+SSL certificate issued by letsencrypt are valid for 90 days, to renew the certificate use following command,
+certbot renew -> to renew ssl certificate
+
+instead of manually renew the certbot, you can shcedule it to run daily at midnight.
+crontab -e
+0 0 * * * /usr/bin/certbot renew &>/var/log/certbot.cronlog -> to renew every midnight and save the standard input/output in the cerbot.cronlog file to see the logs.
+
+
+From Amit Nepal,
+in the ssl.conf
+under Listen 443 type,
+NameVirtualHost *:443 -> this is to enable Name Based Hosting

@@ -1,0 +1,22 @@
+vi(text editor)
+vi -> takes to notepad like file
+type :q! to quit
+
+vi test(creates test and gets you into test)
+press i to go into INSERT mode so that you can type something
+press esc after typing your thing
+press :wq to save and quit
+
+inside vi,
+if you want to go to 5th line, press 5 and capital G. 
+if you want to create new line, go there are press o. it will create new line automatically start INSERT mode to write something.
+if you press cc, it will delete the line you are in and go to INSERT mode
+
+To search word,
+press / and type the word you want to search. to search same word in next line press / and enter, again / and enter to go on. It will search the word in top to bottom approach.
+To search word in bottom to top approach, use ? instead of /
+
+To replace word,
+:s/old_word/new_word/g
+for eg., if you want to change dog to cat
+:s/dog/cat/g (NOTE: the cursor must be on the same line where you want to replace the word.)

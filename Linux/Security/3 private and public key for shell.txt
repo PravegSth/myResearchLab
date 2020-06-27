@@ -1,0 +1,19 @@
+ssh-keygen -t rsa -> generate the public and private key
+(Other eg. 
+ssh-keygen -b 2048 -t rsa -> it will generate 2048 bit encrypted key of type rsa encryption)
+it will ask for the directory to save the key, you can just press enter to set it in the default directory.
+Then it will ask you to enter passphrase i.e. password, type the password
+type it again
+
+go to that directory where the key was saved
+cd /home/praveg/.ssh
+ls
+cp id_rsa.pub authorized_keys -> copying public key to file name authorized_keys
+cat id_rsa -> display private key
+copy all those contents, make a notepad file private.ppk and paste in it.
+download puttygen to convert the private key so that we can use putty to login into our server.
+in puttygen -> press file-> load private key -> choose the private.ppk -> type the password -> save the private key and save it as id_rsa.ppk
+Open putty -> in left side, expand SSH -> click Auth, choose browse and select id_rsa.ppk, in the left side, go to session, on Saved Sessions, type praveg session, click save and open.
+login as: praveg
+enter password or passphrase. then you can login.
+privat and public key adds one more layer of security.

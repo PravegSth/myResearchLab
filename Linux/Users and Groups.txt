@@ -1,0 +1,68 @@
+Users: When u create user, a normal group will be created
+to add users
+useradd user_name  OR
+adduser user_name 
+to view users
+vi /etc/passwd
+:q! -> quit vi
+
+to add password
+passwd user_name
+to view password
+vi /etc/shadow -> it will show the encrypted passwords
+to view password options
+vi /etc/login.defs
+
+to delete user
+cd home (ls garda username haru dekhyao esko computer maa)
+userdel user_name
+ls garda aja pani tyo username aayo, so username ko directory delete garna
+userdel -r user_name
+
+to modify user
+chage -l user_name -> it will show info of username
+chage --help -> it will show the options of chage
+chage -m 3 user_name -> minimum days before password change will be 3(Atleast 3 days must pass)
+search other options
+
+Groups:
+vi /etc/group -> show group of user
+to add group
+groupadd group_name
+eg.
+groupadd sales
+groupadd it
+tail /etc/group -> tail will bring the end contents of the file 
+id user_name -> gives id of user,group
+to assign group to user
+usermod -aG group_name user_name
+usermod -aG sales praveg
+to delete group
+groupdel gorup_name
+groupdel sales
+(NOTE: username will have primary group and secondary group. eg, username praveg will have a primary group called praveg. we can assign sales group to praveg as above, if we delete the sales group, praveg will again be in its primary group i.e. praveg.)
+
+Permissions:
+When we do ls -l, and we see "rw-r--r--" this kind of things, these are permissions. first three bits are the permissions of user/owner, second three bits are the permissions of group, and the third three bits are the permissions of other users of the server.
+r -> read = 4(octal number)
+w -> write = 2
+x -> execute = 1
+Hence, rw-r--r-- = 644
+       rwxr-xr-x = 755
+       rwxrw-rw- = 766
+       rwxrw--wx = 763
+to make change in the permission
+chmod 646 test.txt -> rw-r--rw- (now other user can also write in the file)
+
+To switch user,
+su user_name
+su praveg (to switch to praveg)
+su - (to switch to root) 
+
+To change owner or user of the file
+chown -R new_Owner file_Name
+chown -R jaivik tork.txt
+
+To change group of the file
+chown -R :new_Group file_Name
+chow -R :it tork.txt

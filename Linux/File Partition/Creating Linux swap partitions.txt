@@ -1,0 +1,17 @@
+sudo swapon -s -> to look at our swap partitions
+/dev/dm-1
+We can see one swap partition when we installed the virtual machine.
+
+sudo mkswap /dev/sdb1 -> making the sdb1 swap
+sudo mkswap /dev/sdc1 -> making the sdc1 swap
+sudo swapon /dev/sdb1
+sudo swapon -s -> you will see /dev/sdb1 has been added
+dm-1 will be filled first. sdb1 will not be used until the dm-1 is filled.
+
+sudo swapon /dev/sdc1
+sudo swapon -s -> you will see /dev/sdc1 has been added
+
+sudo swapoff /dev/sdc1 -> to deactivate the sdc1 swap partition
+sudo swapon -s -> you won't see /dev/sdc1
+
+We need to make it permanent.

@@ -1,0 +1,30 @@
+make a sdd partition.
+create sdd1 with full size of type 83 normal Linux partition. It is created with fdisk so it is MBR partition sheme.
+
+cd /etc
+ls -l fstab
+vi fstab -> you will see partitions with UUID (Unique Universal Identifier)
+It has 6 columns
+file system -> there will be UUID of file system or the dev path eg. /dev/sda1
+mount point -> mount point either / or /mnt/some_directory
+type	    -> file system type eg. ext4, swap, xfs
+options	    -> options
+dump	0 -> this partition will not be included in dump operation. dump is a tpe of backup that you can 		do.
+	1 -> this partition will be included in dump operation.
+pass	0 -> it will never do fsck (file system check -> to see if the file system has any errors) on 		this partition
+	1 -> this partition will be on high priority for fsck over other partition.
+	2 -> this partition will be on low priority
+
+to mount new file system.
+go to bottom and type
+/dev/sdd1	/mnt/new_data	ext4	noatime,noexec	0	2
+but you want to change that /dev/sdd1 into UUID
+
+sudo blkid -> it will show the UUID for all the sd device. now copy that UUID and paste
+UUID=***ID***(no "") 	/mnt/new_data ext4	noatime,noexec	 0	2
+and save it.
+
+before rebooting, you must make sure there is no error in this fstab.
+sudo mount -a -> it automatically mounts the new fstab file and also checks the errors in that file.
+mount -> you will see at the bottom, your new mounted device
+now reboot the machine.

@@ -1,0 +1,8 @@
+ssh -V -> it will verify the ssh version (you can also use it to see if it's or not)
+yum install openssh-server openssh-clients -> to install openSSH server and openSSH clients
+systemctl start sshd.service -> to start sshd
+ssh User@IP_addr -> to connect via ssh
+cat /root/.ssh/known_hosts -> it will show you the list of known hosts we connect using ssh with root
+cat /home/praveg/.ssh/known_hosts -> it will show you the list of known hosts we connect using ssh with praveg
+ssh -t praveg@192.168.7.160 "cd /home/praveg/dir1/dir2 ; bash" -> it will directly take to that dir2 as soon as you login
+ssh praveg@192.168.7.160 "touch /tmp/newfile.txt" -> it create new file on the tmp directory without connecting to the remote host i.e. you won't be redirected in that host and still that file will create on that host.

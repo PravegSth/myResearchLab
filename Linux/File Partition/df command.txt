@@ -1,0 +1,4 @@
+df -> shows the disk space
+df -h -> shows the disk space in human readable format i.e. in K,M or G
+In the RHEL based OS, when we choose default installation process, it will create the logical volume. and you will see /dev/mapper/...... when you check df -h. And this name could be very long that it could take more space and it goes until the column of Size, and you might get difficulty reading it properly. so,
+df -Ph -> now, regardless of the length of the name, it won't exceed the name column.

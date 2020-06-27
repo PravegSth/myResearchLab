@@ -1,0 +1,25 @@
+allow or deny shell access from specific ip:
+vi /etc/ssh/sshd_config -> go to shell config file
+go to the bottom of the file
+type ### My Rules ###
+under My Rules, type
+AllowUsers *@192.168.1.15 -> users can only access shell by this ip
+:wq
+/etc/init.d/sshd restart -> restart the shell
+
+in the above rule, add one more ip
+AllowUsers *@192.168.1.15 praveg@192.168.1.* -> that means that through user praveg we can access shell with any other ip with same range but ends with any other number.(i.e. 192.168.1.any number)
+(Eg. praveg@* -> through user praveg we can access shell with any ip range.)
+
+AllowUsers praveg jaivik -> this means we can only login as praveg and jaivik, no other users
+
+Another way,
+vi /etc/hosts.allow
+go to bottom, delete #, type
+sshd : 192.168.1.15 : allow
+sshd : ALL : deny
+(here, we made rule that any user can access shell with 192.168.1.15 and all the other ip will be denied)
+
+vi /etc/hosts.deny
+go to bottom, delete #, type
+sshd : 192.168.1.15,192.168.1.16 -> here we denied these two ip to connect

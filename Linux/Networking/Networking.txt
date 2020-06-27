@@ -1,0 +1,34 @@
+cd /etc/sysconfig/network-scripts/
+ls
+here you will find interfaces. eg. ifconfig-enp0s8. then you can edit those interfaces using vi or you can just use nmcli for easily create static or dynamic connections in network card by providing ipaddress and gateway.
+To provide dns server, type following
+vi /etc/resolv.conf
+then in this file, type following to give dns server:
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+then restart the network service
+
+
+nmcli
+nmcli con show -> it will show all available connections
+nmcli con show --active -> it will show all the active connections
+nmcli con show "enp0s8" | less -> it will show all the information of enp0s8
+nmcli dev status -> show all the device connected to the network and their status
+nmcli dev show "enp0s8" -> show the information of device enp0s8
+
+creating connection
+nmcli con add con-name "default" type ethernet ifname enp0s8 -> creat a connection named default of type ethernet and it will be created on enp0s8 network card. (it will take connection from dhcp.)
+nmcli con up "default" -> to activate connection
+nmcli con show "default" -> show the info of default connection we added
+
+to create static connection
+nmcli con add con-name "static" ifname enp0s8 autoconnect no type ethernet ip4 192.168.7.180/24 gw4 192.168.7.1 
+-> it will create connection named static on enp0s8, it will not autoconnected when restarting the network server and we gave it ip and gateway. (Make sure to add dns server in resolv.conf)
+
+to modify connection
+nmcli con mod "static" connection.autoconnect yes -> it will modify the autoconnect option of connection named static.
+nmcli con mod "static" ipv4.dns 8.8.8.8 -> it will modify the dns server
+nmcli con mod "static" ipv4.addresses "192.168.7.181" ipv4.gateway "192.168.7.1" -> modify ip address and gateway
+nmcli con mod "static" +ipv4.addresses "192.168.7.182" -> it will add secondary ip
+to apply these modifications, you need to first activate the "static" connection, then if you type 
+nmcli dev show enp0s8 -> you will see the changes here
