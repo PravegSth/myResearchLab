@@ -1,0 +1,110 @@
+Inside blog, create a folder named templates. Inside templates, create a folder named blog.
+The blog directory inside the templates directory is the place where we have templates.html files.
+Creat the home.html and about.html inside that blog directory.
+
+In the home.html,
+In the <body> type <h1>Blog home</h1>
+
+In the about.html, type About page inside <body>
+
+Now, we have to add our blog app to our list of installed apps so that the django knows to look there for templates.
+
+Inside our blog app, we have app.py where we have a class named BlogConfig.
+Open the settings.py of django_project, go to INSTALLED_APPS, on the beginning of list do
+'blog.apps.BlogConfig', OR you can just give the name of app i.e. 'blog',
+
+So, everytime we create a new djanog app, we need to add it on the INSTALLED_APPS, so that the django can properly look for the specific templates and databases of those specific applications.
+
+Open views.py of blog app, there must be
+from django.shortcuts import render
+
+now, in the def home(request):, instead of return HttpResponse, do
+	return render(request, 'blog/home.html')
+
+do the same for def about(request):
+
+We can remove the import HttpResponse from our views.py since we're not using it anymore.
+
+Let's pass some variable.
+In the, views.py of blog app, do
+posts = [
+   {
+	'author': 'CoreyMS',
+	'title': 'Blog Post 1',
+	'content': 'First post content',
+	'date_posted': 'August 27, 2018'
+   },
+   {
+	'author': 'Jane Doe',
+	'title': 'Blog Post 2',
+	'content': 'Second post content',
+	'date_posted': 'August 28, 2018'
+   },
+]
+
+now, 
+def home(request):
+	context = {
+	   'posts': posts
+}
+return render(request, 'blog/home.html', context)
+=> Here we pass the dictionary, then any key of that dictionary will be accessible to our template.
+
+now, in the home.html
+<head>
+	{% if title %}
+		<title>Django Blog - {{ title }}</title>
+	{% else %}
+		<title>Django Blog</title>
+	{% endif %}
+</head>
+<body>
+	{% for post in posts %}
+		<h1>{{ post.title }}</h1>
+		<p>By {{ post.author }} on {{ post.date_posted }}</p>
+		<p>{{ post.content }}</p>
+	{% endfor %}
+</body>
+
+[NOTE: inside the for loop {{ forloop.counter }} will display the number eg. if there are 3 items, it will display 1,2,3]
+
+in the views.py, 
+def about(request):
+	return render(request, 'blog/about.html', {'title': 'About'}
+
+Create new template named base.html
+Copy all the html code in the base.html. In the body do
+<body>
+	{% block content %}{% endblock %}
+</body>
+
+In the home template,
+{% extends "blog/base.html" %}
+{% block content %}
+	{% for post in posts %}
+		/////
+	{% endfor %}
+{% endblock content %}
+
+Do the same for about template.
+
+[[ Time to add Bootstrap BABY ]]
+Also copy paste from the snippets to add nav bars.
+
+In the blog app, create static folder. inside static, create blog folder and paste main.css inside this css file. 
+In the base.html, we have to add the main.css. At the top of the base.html, do
+{% load static %}
+
+under the bootstrap CSS, do
+<link rel="stylesheet" type="text/css" href="{% static 'blog/main.css' %}">
+
+now, in the nav bar, for home and about we have used href="/" and href="/about". This is hard coded, we have make it,
+href="{% url 'blog-home' %}">Home 
+href="{% url 'blog-about' %}">About
+[NOTE: blog-home and blog-about are names of the path that gave in the urls.py of the blog app]
+
+[NOTE: We can also include a template in another template, for example, we have a nav.html that has <h1>home</h1> <h1>About</h2>. In our home.html, above the {% block content %} we can do {% include "nav.html" %}. It will print home and About above the block content.]
+
+
+
+[NOTE: Let's say if you want to store all the templates in one place for example you want to create templates folder in the root directory or Base directory i.e. where the manage.py file is and store all the templates in that templates directory. Now to let django know where to look for the templates, go to settings.py, scroll down to templates, you will see 'DIRS': [], so overwrote ot as 'DIRS': [os.path.join(BASE_DIR, "templates")], ]

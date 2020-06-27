@@ -1,0 +1,98 @@
+List: You can store any number of value including all vairable type
+friends = ["Kevin", "Karen", "Jim", 25, 8.9]
+print(friends) -> ["Kevin", "Karen", "Jim", 25, 8.9]
+
+print(friends[0]) -> Kevin
+
+print(friends[-1]) -> 8.9
+
+print(friends[1:4]) -> ["Karen", "Jim" , 25]
+
+print(friends[-2:] -> [25, 8.9]
+
+print(friends[::-1] -> [8.9, 25, "Jim", "Karen", "Kevin"]
+
+print(friends[-1:1:-1] -> [8.9, 25, "Jim"]
+
+Getting index number of items of list:
+print(friends.index("Jim")) -> 2
+print(friends.index(8.9)) -> 4
+
+We can modify list:
+friends[0] = "Praveg"
+now the first item is Praveg.
+
+List methods:
+#Let us have this 2 lists for each of the example
+friends = ["Jim", "Kevin"]
+num = [4, 8]
+
+extend()
+friends.extend(num) => we added the values of num list into the friends list
+print(friends) -> ["Jim", "Kevin", 4, 8]
+
+append()
+friends.append("John") => We added John in the last index of friends
+print(friends) -> ["Jim", "Kevin", "John"]
+
+insert()
+friends.insert(1,"Brock") => We added Brock in 1 index
+print(friends) -> ["Jim", "Brock", "Kevin"]
+
+remove()
+friends.remove("Jim") => We removed Jim
+print(friends) -> ["Kevin"]
+
+del 
+del friends[1] => We delted the 1 index value i.e. Kevin
+print(friends) -> ["Jim"]
+
+clear()
+friends.clear() => We removed everything from the list
+print(friends) -> []
+
+pop()
+friends.pop() => It pops out or removes the last items of the list i.e. Kevin
+print(friends) -> ["Jim"]
+friends.pop() => It pops out last item again i.e. Jim
+print(friends) -> []
+You can also save the poped out item in another variable. For example, when we poped out Kevin, if we write,
+removed = friends.pop()
+print(removed) -> Kevin
+
+count()
+print(friends.count("Kevin")) -> 1 because there is just one Kevin in the friends list
+
+sort()
+let's create a new lists for this method,
+friends = ["Zlatan", "Messi", "Ronaldo", "Pele"]
+num = [4, 9, 3, 2, 1]
+friends.sort() => sort the list in ascending order
+print(friends) -> ["Messi", "Pele", "Ronaldo", "Zlatan"]
+num.sort()
+print(num) -> [1, 2, 3, 4, 9]
+
+reverse()
+let's create a new lists for this method,
+friends = ["Zlatan", "Messi", "Ronaldo", "Pele"]
+num = [4, 9, 3, 2, 1]
+friends.reverse()
+print(friends) -> ["Pele", "Ronaldo", "Messi", "Zlatan"]
+num.reverse()
+print(num) -> [1, 2, 3, 9, 4]
+
+(NOTE: If you want sort the items in descending order, you can first sort it in the ascending order using sort() and then reverse it using the reverse().   )
+
+copy()
+friends = ["Zlatan", "Messi", "Ronaldo", "Pele"]
+friends2 = friends.copy()
+print(friends2) -> ["Zlatan", "Messi", "Ronaldo", "Pele"]
+
+
+join() of String.
+friends = ["Joe", "Rachel", "Chandler", "Ross"]
+cast = ', '.join(friends)
+print(cast) -> Joe, Rachel, Chandler, Ross
+
+cast = ' - '.join(friends)
+print(cast) -> Joe - Rachel - Chandler - Ross

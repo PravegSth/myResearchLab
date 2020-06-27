@@ -1,0 +1,45 @@
+Delete the tests.py.
+Create new folder named tests inside budget. Make it a package by creating __init__.py in it.
+Create test_urls.py, test_views.py, test_models.py, test_forms.py inside test.
+
+test_urls.py, do
+from django.test import SimpleTestCase
+
+(django looks for the file that starts with test, class that starts with test and also the function that starts with test.)
+
+class TestUrls(SimpleTestCase):
+	def test_list_url_is_resolved(self):
+		assert 1 == 2 => Just for testing
+
+To test this, go to cmd, type python manage.py test budget. It will give failure bcoz 1 == 2 is false.
+
+Okay, now let's do the real testing. 
+In the test_urls.py, do
+
+from django.test import SimpleTestCase
+from django.urls import reverse, resolve
+from budget.views import project_list, project_detial, ProjectCreateView
+
+Class TestUrl(SimpleTestCase):
+	def test_list_url_is_resolved(self):
+		url = reverse('list') => list is the name of the path
+		print(resolve(url))
+
+If we run test in cmd, it will print
+ResolverMatch(func=budget.views.project_list, args=(), kwargs={}, url_name=list, app_names=[], namespaces=[])
+=> Here, the function that is running is project_list which is defined insdie budget.views.
+
+Now, in the test function, replace print(resolve(url)) with,
+self.assertEquals(resolve(url).func, project_list)
+=> It should pass the test because project_list is the function that will run for the 'list' path.
+
+Now, let's add one more test for 'add' path.
+def test_add_url_is_resolved(self):
+	url = reverse('add')
+	self.assertEquals(resolve(url).func.view_class, ProjectCreateView)
+	=> here we used func.view_class because ProjectCreateView is class based view.
+
+let's add one more for 'detail' path.
+def test_detail_url_is_resolved(self):
+	url = reverse('detail', args=['some-slug']) => because detial path also takes a parameter
+	self.assertEquals(resolve(url).func, project_detail)

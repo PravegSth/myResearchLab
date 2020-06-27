@@ -1,0 +1,37 @@
+from django.tests import TestCase
+
+from django.test import TestCase
+from myapp.models import Animal
+
+class AnimalTestCase(TestCase):
+    def setUp(self):
+        Animal.objects.create(name="lion", sound="roar")
+        Animal.objects.create(name="cat", sound="meow")
+
+    def test_animals_can_speak(self):
+        """Animals that can speak are correctly identified"""
+        lion = Animal.objects.get(name="lion")
+        cat = Animal.objects.get(name="cat")
+        self.assertEqual(lion.speak(), 'The lion says "roar"')
+        self.assertEqual(cat.speak(), 'The cat says "meow"')
+
+# Run all the tests in the animals.tests module
+Windows: python manage.py test animals.tests
+Mac: ./manage.py test animals.tests
+
+If you created another test file for eg. modelTests.py, do
+python manage.py test animals.modelTests
+
+# Run all the tests found within the 'animals' package
+$ ./manage.py test animals
+
+# Run just one test case
+$ ./manage.py test animals.tests.AnimalTestCase
+
+# Run just one test method
+$ ./manage.py test animals.tests.AnimalTestCase.test_animals_can_speak
+
+
+While testing the models in django, If we create an instance for the model, it will not be created in the django models. We cannot get the real instance of the model in the test.
+Tests that require a database (namely, model tests) will not use your “real” (production) database. Separate, blank databases are created for the tests.
+The test --keepdb option preserves the test database between test runs. It skips the create and destroy actions which can greatly decrease the time to run tests.

@@ -1,0 +1,79 @@
+calc.py
+
+def add(x, y):
+	return x + y
+
+def sub(x, y):
+	return x - y
+
+
+create test_calc.py
+import unittest
+import calc
+
+class TestCalc(unittest.TestCase):
+	def test_add(self): => function name has to be started with "test_"
+		result = calc.add(10, 5)
+		self.assertEqual(result, 15)
+
+To run this test, go to command line
+cd to the file location
+python test_calc.py => It will not work
+python -m unittest test_calc.py => It will work and show if the test is ok or not
+		
+To be able to use python test_calc.py instead of that long command, we have to add __name__ == __main__ condition in our test_calc.py
+
+import unittest
+import calc
+
+class TestCalc(unittest.TestCase):
+	def test_add(self): => function name has to be started with "test_"
+		result = calc.add(10, 5)
+		self.assertEqual(result, 15)
+
+if __name__ == '__main__':
+	unittest.main()
+
+now, python test_calc.py works from command line, but now we can also run the file from the IDE itself as well.
+We can add more test within the same test_add(self) like,
+	def test_add(self):
+		self.assertEqual(calc.add(10,5), 15)
+		self.assertEqual(calc.add(-1,1), 0)
+		self.assertEqual(calc.add(-1,-1), -2)
+
+In the above, despite we have 3 tests, but since they are all for the test_add(self), it will excuted as 1 test. there will be no error for the above tests, but we give false value for eg. in the first test, if we give 14 instead of 15, then the test will give the failure error.
+We can add another test_ function for testing the sub() of calc.py
+	def test_add(self):
+		self.assertEqual(calc.add(10,5), 15)
+		self.assertEqual(calc.add(-1,1), 0)
+		self.assertEqual(calc.add(-1,-1), -2)
+
+	def test_sub(self):
+		self.assertEqual(calc.sub(10,5), 5)
+		self.assertEqual(calc.sub(-1,1), -2)
+		self.assertEqual(calc.sub(-1,-1), 0)
+
+now, when we run it, it will run 2 tests.
+
+Now, let's say we have a divide() in the calc.py that also checks for exception,
+def divide(x, y)
+	if y == 0:
+		raise ValueError('Can not divide by zero!')
+	return x / y
+
+in the test_calc.py
+	def test_divide(self):
+		self.assertEqual(calc.divide(10, 5), 2)
+		
+		with self.assertRaises(ValueError):
+			calc.divide(10, 0) -> pass the test coz 10/0 will raise the error
+			calc.divide(10, 2) -> fail the test coz 10/2 will not raise the error
+
+You can also test the class object methods. Watch the video.
+if you define setUp() It will run at the beginning of each test methods.
+if you define tearDown() It will run at the end of each test methods.
+if you define setUpClass(cls) It will run at the beginning just once
+if you deinfe tearDownClass(cls) It will run at the end just once
+
+
+

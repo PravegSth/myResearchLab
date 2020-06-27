@@ -1,0 +1,22 @@
+import random
+
+value = random.random()
+print(value) => It will give random number between 0 and 1 eg. 0.2344 0.4556 etc
+value = random.uniform(1, 10) => gives random floating values between 1 to 10 eg. 6.3455 2.455 etc
+value = random.randint(1, 6) => gives random int value between 1 and 6 inclusive.
+
+greetings = ["Hello", "Hi", "Hey", "Howdy", "Hola"]
+value = random.choice(greetings)
+print(value) => gives random value from greetings list.
+
+colors = ['Red', 'Black', 'Green']
+value = random.choices(colors, k=10)
+print(value) -> returns the list of 10 random values from list colors because we set k = 10.
+
+deck = list(range(1, 53)) => gives the list of 1 to 52
+random.shuffle(deck) => here, we shuffled the deck so the numbers can be on any order
+print(deck) -> gives the shuffled list of deck
+
+deck = list(range(1, 53))
+hand = random.sample(deck, k=5) => selects 5 unique values from deck. If we used random.choices() that could select 5 same values that's why we used sample().
+

@@ -1,0 +1,155 @@
+First, we need to create registration form so that user can sign up. Instead of creating the forms from scratch we'll use the module flask-wtf i.e. wt froms.
+pip install flask-wtf
+
+In our project Flask_blog, create a file named forms.py and type
+from flask_wtf import FlaskForm
+from wtforms import StringField, PasswordField, SubmitField, BooleanField
+from wtforms.validators import DataRequired, Length, Email, EqualTo
+
+class RegistrationForm(FlaskForm):
+	username = StringField('Username', validators=[DataRequired(), Length(min=2, max=20)])
+	=> here we crated username field that cannot be empty and it's lenght must be 2 to 20 character long.
+	email = StringField('Email', validators=[DataRequired(), Email()])
+	password = PasswordField('Password', validators=[DataRequired()])
+	confirm_password = PasswordField('Confirm Password',
+					  validators=[DataRequired(), EqualTo('password')])
+	submit = SubmitField('Sign Up')
+
+class LoginForm(FlaskForm):
+	email = StringField('Email', validators=[DataRequired(), Email()])
+	password = PasswordField('Password', validators=[DataRequired()])
+	remember = BooleanField('Remember Me') => To stay login using cookies
+	submit = SubmitField('Login')
+
+#We will also use the secret key for the security. To create the secret key, go to flaskblog.py, under the app = Flask(__name__) type
+app.config['SECRET_KEY'] = '75317531'
+
+okay, now in the flasklog.py let's import those two forms,
+from forms import RegistrationForm, LoginForm
+
+let's create registration and login route. after about route,
+@app.route("/register")
+def register():
+	form = RegistrationForm()
+	return render_template('register.html', title='Register', form=form)
+
+@app.route("/login")
+def login():
+	form = LoginForm()
+	return render_template('login.html', title='Login', form=form)
+
+now, in the templates, let's create register.html and login.html
+
+register.html
+{% extends "layout.html" %}
+{% block content %}
+	<div class="content-section"> => this class is in main.css
+		<form method="POST" action="">
+			{{ form.hidden_tag() }} => this is the part of secret key token. don't worry about it too much.
+			<fieldset class="form-group">
+				<legend class="border-bottom mb-4"> Join Today </legend>
+				<div class="form-group">
+					{{ from.username.label(class="form-control-label") }}
+					{{ from.username(class="form-control form-control-lg") }}
+				</div>
+				<div class="form-group">
+					{{ from.email.label(class="form-control-label") }}
+					{{ from.email(class="form-control form-control-lg") }}
+				</div>
+				<div class="form-group">
+					{{ from.password.label(class="form-control-label") }}
+					{{ from.password(class="form-control form-control-lg") }}
+				</div>
+				<div class="form-group">
+					{{ from.confirm_password.label(class="form-control-label") }}
+					{{ from.confirm_password(class="form-control form-control-lg") }}
+				</div>
+			</fieldset>
+			<div class="form-group">
+				{{ form.submit(class="btn btn-outline-info") }}
+			</div>
+		</form>
+	</div>
+	<div class="border-top pt-3">
+		<small class="text-muted">
+			Already Have An Account? <a class="ml-2" href="{{ url_for('login') }}">Sign In</a>
+			[NOTE: here, in the url_for('login') login is the function name for the login route.]
+		</small>
+	</div>
+{% endblock content %}
+
+okay now if we run the register route, and submit all the values, all the values are being submitted to the same route bacause the action is "" using POST method. But when we click the submit we will get error, because right now the route is not accepting any methods. To accept the methods, in the route of register, add methods
+In the flaskblog.py,
+@app.route("/register", methods=['GET', 'POST']) => here we are accepting and GET and POST methods for register route. now we won't get any error when we submit the values.
+
+Okay, but we don't know if the form properly validated the values or not. And if the validation is okay then we will generate a flash message that the account has been created and redirect to the home page. To do that, in the flaskblog.py
+from flask import flash, redirect
+
+@app.route("/register", methods=['GET', 'POST'])
+def register():
+	form = RegistrationForm()
+	if form.validate_on_submit():
+		flash(f'Account created for {form.username.data}!', 'success') => success is the category for the alert msg
+		return redirect(url_for('home'))
+	return render_template('register.html', title='Register', form=form)
+
+now we have to make the changes in the template to show the flash message.
+in the layout.html
+above the {% block content %}{% endblock %} type
+{% with messages = get_flashed_messages(with_categories=true) %}
+	{% if messages %}
+		{% for category, message in messages %}
+			<div class="alert alert-{{ category }}">
+				{{ message }}
+			</div>
+		{% endfor %}
+	{% endif %}
+{% endwith %}
+
+now, if you give the valid values in the forms, the page will redirect to home page and the flash message will appear.
+
+if you give invalid values, it will return the register page but it won't say what's the error. To know all the errors, go to register.html
+in each form value, after
+{{ form.username.label(class="form-control-label") }} type
+{% if form.username.errors %}
+	{{ form.username(class="form-control form-control-lg is-invalid") }}
+	<div class="invalid-feedback">
+		{% for error in form.username.errors %}
+			<span> {{ error }} </span>
+		{% endfor %}
+	</div>
+{% else %}
+	{{ form.username(class="form-control form-control-lg") }}
+{% endif %}
+
+so, if there is invalid values in username field, it will now print the errors else it will just give the valid values. Do it for each fields.
+
+now let's copy all the contents of register.html to login.html
+change Join Today to Log in in <legend>
+delte the username and confirm password fields. after password filed we have to add the remember me field.
+<div class="form-check">
+	{{ form.remember(class="form-check-input") }}
+	{{ form.remember.label(class="form-check-label") }}
+</div>
+
+Also, after submit button, let's add forget password field
+<small class="text-muted ml-2">
+	<a href="#"> Forgot Password? </a>
+</small>
+
+Replace Already have an account to Need An Account? and change the url_for into register route.
+
+in the flaskblog.py
+add method for the login route and also validate by typing
+@app.route("/login", methods=['GET', 'POST'])
+def login():
+	form = LoginForm()
+	if form.validate_on_submit():
+		if form.email.data == 'admin@blog.com' and form.password.data == 'password':
+			flash('You have been logged in!', 'success')
+			return redirect(url_for('home'))
+		else:
+			flash('Login Unsuccessful. Please check username and password', 'danger')
+	return render_template('login.html', title='Login', form=form)
+
+Just for the testing purpose, since we don't have database yet, if the email and password is equal to that in the if condition, it will flash the message of success else the message of danger.

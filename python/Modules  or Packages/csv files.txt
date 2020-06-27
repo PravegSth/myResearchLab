@@ -1,0 +1,65 @@
+comma seperated values.
+
+we have a file named "names.csv" with following values:
+f_name,l_name,address
+Praveg,Shrestha,Boston
+Jay,Shrestha,New_Jersey
+
+import csv
+
+with open('names.csv', 'r') as csv_file:
+	csv_reader = csv.reader(csv_file)
+	#next(csv_reader) => Here, we can skip the first value of the file i.e. f_name,l_name,add
+	for line in csv_reader:
+		print(line) => gives the list of all the values
+
+
+with open('names.csv', 'r') as csv_file:
+	csv_reader = csv.reader(csv_file)
+	
+	with open('new_names.csv', 'w') as new_file:
+	csv_writer = csv.writer(new_file, delimeter='-')
+
+		for line in csv_reader:
+			csv_writer.writerow(line) => It will create new_names.csv with contents seperated by '-'. If you want to add tab between values, then you can give delimeter = '\t'.
+
+To read the contents of new_names.csv,
+with open('new_names.csv', 'r') as csv_file:
+	csv_reader = csv.reader(csv_file, delimeter='-') => here we need to give deliemter = '-' because the values in new_names.csv are not seperated by commas but '-'.
+	for line in csv_reader:
+		print(line)
+
+
+Now, let's learn about DictReader and DictWriter.
+with open('names.csv', 'r') as csv_file:
+	csv_reader = csv.DictReader(csv_file)
+	for line in csv_reader:
+		print(line) => It will show in terms of key value format
+		print(line['address']) => It will print only the address values
+
+
+now, DictWriter
+with open('names.csv', 'r') as csv_file:
+	csv_reader = csv.DictReader(csv_file)
+
+	with open('new_names.csv', 'w') as new_file:
+		fields = ['first_name', 'last_name', 'address']
+
+		csv_writer = csv.DictWriter(new_file, fieldnames=fields, delimeter='\t')
+		csv_writer.writeheader() => It will print those fieldnames on first line
+		for line in csv_reader:
+			csv_writer.writerow(line)
+
+if you want to write only first_name and last_name, you can delete address from fields and then in the loop you can delete the address part from csv_reader as below:
+with open('names.csv', 'r') as csv_file:
+	csv_reader = csv.DictReader(csv_file)
+
+	with open('new_names.csv', 'w') as new_file:
+		fields = ['first_name', 'last_name']
+
+		csv_writer = csv.DictWriter(new_file, fieldnames=fields, delimeter='\t')
+		csv_writer.writeheader() => It will print those fieldnames on first line
+		for line in csv_reader:
+			del line['address']
+			csv_writer.writerow(line)
+

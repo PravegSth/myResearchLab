@@ -1,0 +1,41 @@
+We use blueprint to split our application. For now, its hard to find a specific route because there are too many routes, so spliting the application make it easy to find specific functionality.
+To create a blueprint, we need to create a new package that is named after it's functionality. For eg. to create a blueprint for users and authentication, we'll create a new package called users.
+Inside flaskblog, Let's create directories; users, posts and main. Create __init.py__ inside each of those directories.
+Create routes.py on each of those directories.
+Create forms.py on users and posts directories.
+Inside user, create utils.py
+
+Go inside user and open routes.py and do
+from flask import Blueprint
+
+users = Blueprint('users', __name__)
+
+now, from our original routes.py move all the routes that has to do with users into routes.py inside users package.
+(register, login, logout, account, user_posts, reset_request, reset_token routes) change @app.route into @users.route
+
+open utils.py 
+move save_picture, send_reset_email, in utils.py
+
+
+Open routes.py of posts package and do
+from flask import Blueprint
+
+posts = Blueprint('posts', __name__)
+
+now, from our original routes.py move all the remaining routes except home and about route in routes.py of posts. Change @app.route into @posts.route
+
+go to routes.py of main package.
+from flask import Blueprint
+
+main = Blueprint('main', __name__)
+
+move home and about into this routes.py and change @app to @main
+
+Now, we have only imports in the original routes.py.
+
+
+Open forms.py of users. Move Resitratoin, Loing, UpdatAccount, RequestReset and ResetPassword forms into it.
+
+Open forms.py of posts. Move PostForm into it fom old forms.py
+
+Now, move the appropritate imports into appropriate new files.

@@ -1,0 +1,25 @@
+frame and iframe.
+
+driver.get("https://seleniumhq.github.io/selenium/docs/api/java/index.html")
+
+#In this webpage, we have three frames. When we click on some link on the first frame, it displays output on the second frame, when we click on some link on the second frame, it displays output on the third frame.
+All the frames are under the same frameset. So there are three frame src in the web page.
+
+#First frame is <frame src="overview-frame.html" name="packageListFrame title="All Packages">
+driver.switch_to.frame("packageListFrame") => we selected first frame using it's name
+driver.find_element_by_link_text("org.openqa.selenium").click() => click one link of first frame
+time.sleep(3)
+
+#Now, we cannot go to the second frame yet cause we are on the first frame, to go to second frame, first we need to go back to the main page and go to second frame. Then again, we have to go back to the main page and go to the third frame.
+
+driver.switch_to.default_content() => We went to the main page
+
+driver.switch_to.frame("packageFrame") => We went to the second frame
+driver.find_element_by_link_text("WebDriver").click() => click on some link of the second frame
+time.sleep(3)
+
+driver.switch_to.default_content()
+time.sleep(3)
+
+driver.switch_to.frame("classFrame") => Third frame
+driver.find_element_by_xpath("xpath of some menu named deprecated coz no id or name").click()

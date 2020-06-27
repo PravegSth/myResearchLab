@@ -1,0 +1,11 @@
+Context manager - with ... as
+try except finally
+generators - yield
+iterator - iter
+decorator - @
+ORM
+hash table
+for i in xrange(1,11)
+xrange puts one value at a time, range puts the entire value in the memory at once so xrange behaves more like a generator
+a, b = b, a + b
+super() in class

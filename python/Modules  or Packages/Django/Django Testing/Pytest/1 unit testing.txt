@@ -1,0 +1,107 @@
+Create django project named testing.
+
+Create an app named products. in models.py of product
+class Product(models.Model):
+	name=models.CharField(max_length=100)
+	description = models.TextField()
+	price = models.DecimalField(max_digits=5, decimal_places=2)
+	quantity = models.IntegerField()
+	published_on = models.DateField()
+
+	@property
+	def is_in_stock(self):
+		return self.quantity > 0
+
+migrate.
+
+
+go to views.py and do
+from .models import Product
+from django.shortcuts import get_object_or_404
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def product_detail(request, pk):
+	product = get_object_or_404(Product, pk=pk)
+	return render(request, 'product_detail.html', {'product': product})
+
+Create templates folder in product and create product_detial.html inside it and do
+<h1>{{ product.name }}</h1>
+
+add the app in installed apps.	
+
+go to urls.py of project and do
+from products import views
+
+path('<int:pk>', views.product_detail, name='detial'),
+
+
+Pytest:
+pip install pytest
+pip install pytest-django
+pip install pytest-cov => to test the coverage of our product
+pip install mixer => to mock the database more convinently
+
+
+Create pytest.ini in your base directory i.e. where manage.py is. In this file where are going to tell the pytest where our setting files are located. type
+
+[pytest]
+DJANGO_SETTINGS_MODULE = testing.settings
+=> For the testing purpose, we can make another settings.py file because if the testing contains sending emails or something that could mess up. but for now it's okay.
+
+In the product app, create tests folder. Inside test, create test_urls.py and do
+from django.urls import reverse, resolve
+
+class TestUrls:
+	def test_detail_url(self):
+		path = reverse('detail', kwargs={'pk': 1})
+		assert resolve(path).view_name == 'detail'
+
+now in the cmd, do
+py.test OR python py.test => It will automatically run the tests in the tests folder of product.
+
+Create test_models.py and do
+from mixer.backend.django import mixer
+import pytest
+
+@pytest.mark.django_db
+class TestModels:
+	def test_product_is_in_stock(self):
+		product = mixer.blend('products.Product', quantity=1)
+		=> It justs mimics that in the Product model, we have something with quantity 1
+		assert product.is_in_stock == True
+
+
+	def test_product_is_not_in_stock(self):
+		product = mixer.blend('products.Product', quantity=0)
+		assert product.is_in_stock == False
+
+
+creat test_views.py and do
+from django.test import RequestFactory
+from django.urls import reverse
+from django.contrib.auth.models import User, AnonymousUser
+from product.views import product_detail
+from mixer.backend.django import mixer
+import pytest
+
+@pytest.mark.django_db
+class TestViews:
+	def test_product_detail_authenticated(self):
+		mixer.blend('products.Product')	
+		path = reverse('detail', kwargs={'pk': 1})
+		request = RequestFactory().get(path)
+		request.user = mixer.blend('User')
+
+		response = product_detail(request, pk=1)
+		assert response.status_code == 200
+
+
+	def test_product_detail_unauthenticated(self):
+		mixer.blend('products.Product')	
+		path = reverse('detail', kwargs={'pk': 1})
+		request = RequestFactory().get(path)
+		request.user = AnonymousUser()
+
+		response = product_detail(request, pk=1)
+		assert 'accounts/login' in response.url => because it will redirect to accounts/login/blahblahblah since we are not logged in

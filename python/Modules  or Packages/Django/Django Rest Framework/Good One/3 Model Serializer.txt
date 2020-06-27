@@ -1,0 +1,16 @@
+In the serializers.py, we are going to change the ArticleSerializer class. so do
+class ArticleSerializer(serializers.ModelSerializer):
+	class Meta:
+		model = Article
+		fields = ['id', 'title', 'author']
+
+So, it will do the same thing as we did last time with that long code.
+if you do
+serializer = ArticleSerializer()
+print(repr(serializer))
+=> ArticleSerializer():
+	title = CharField(max_length=100)
+	author = CharField(max_length=100)
+	email = EmailField(max_length=100)
+	date = DateTimeField()
+#So it is representing the same fields as the Article model.

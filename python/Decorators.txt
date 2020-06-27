@@ -1,0 +1,56 @@
+Decorator is realted to closures, so you can also check out that lesson.
+
+def decorator_function(original_function):
+	def wrapper_function():
+		print("This should run before original function")
+		return original_function()
+	return wrapper_function
+
+def display():
+	print('display function ran')
+
+decorated_display = decorator_function(display)
+
+decorated_display()
+=> Here, we passed display function as an argument on decorator_function. There is a wrapper_function inside the decorator_function that executes the function that is passed in the decorator_function. Then we return that wrapper_function, so the final output is first it prints the print message in the wrapper_function and then it will run any function that we passed in the decorator_function will be run.
+
+Using the decorator we can do the same thing in less code as follows:
+def decorator_function(original_function):
+	def wrapper_function():
+		print("This should run before original function")
+		return original_function()
+	return wrapper_function
+
+@decorator_function
+def display():
+	print('display function ran')
+
+display()
+-> This should run before original function
+   display function ran
+
+if we remove @decorator_function then the output will be,
+-> display function ran
+
+
+def decorator_function(original_function):
+	def wrapper_function():
+		print("This should run before {}".format(original_function.__name__))
+		return original_function()
+	return wrapper_function
+
+@decorator_function
+def display():
+	print('display function ran')
+
+@decorator_function
+def display_info(name, age):
+	print('display_info ran with arguments ({}, {})'.format(name, age))
+
+display_info('John', 25)
+display()
+-> This should run before display_info
+   display_info ran with arguments (John, 25)
+   This should run before display
+   display function ran
+

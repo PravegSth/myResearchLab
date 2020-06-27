@@ -1,0 +1,24 @@
+pip install -U selenium
+[if you already have a package installed, -U will upgrade the package for you.]
+
+Go to selenium website, go to downloads, you will find driver for different browser. For the google, click on Chromdriver and download it.
+
+Create a file named Multibrowser.py and do
+from selenium import webdriver
+from selenium.webdriver.common.keys import Keys
+import time
+
+driver = webdriver.Chrome(executable_path="C:\Downloads\chromedriver_win64\chromedriver.exe")
+=> give the path of chromedriver.exe file
+
+driver.get("http://newtours.demoaut.com/")
+print(driver.title) => gives the title of page
+print(driver.current_url) => gives the url of the page
+print(driver.page_source) => gives HTML code of the page
+
+driver.find_elemet_by_xpath("//*[@id='Tabbed']/a/button").click() => It will click the button with <a> which is within the id Tabbed.
+
+time.sleep(5) => To wait 5 seconds before closing the browser
+driver.close() => close the browser
+[We clicked the button, so it will open two pages. driver.close() will only close the first or parent browser or page.]
+dirver.quit() => close all the open browser

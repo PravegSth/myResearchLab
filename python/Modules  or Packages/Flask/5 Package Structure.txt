@@ -1,0 +1,58 @@
+Now we'll structure our appliation as package rather than running it as a Module.
+In the last session, we created database models of classes in the main file i.e. flaskblog.py. If we make another pythong file for those models let's say models.py and move all those models creation code into models.py, we need the db which is the instance of SQLAlchemy in our models.py. 
+For that we need to import db from flaskblog.py to models.py by
+from flaskblog import db
+
+After that, we have to import those two models in our flaskblog.py to be able to use them. so in the flaskblog.py
+from models import User, Post
+
+Now, when we import a module, python will run that module. So when we run our flaskblog.py it will run all the modules first that we have imported in it. so it will run the models.py, In model.py we have imported the flaskblog for db, but in the flaskblog.py db will only be created after python runs all the modules it has imported, so technically db has not been created yet and models.py is trying to import db. So we'll get big fucking error.
+
+One way we can fix this problem (But it looks so weird)
+In the models.py, instead of doing from flaskblog import db,
+from __main__ import db
+
+In the flaskblog.py, import the models after the initalization of db.
+db = SQLAlchemy(app)
+from models import User, Post
+
+Now, the python file will run. But there's also a problem. Now we cannot play with the database by importing db in the command line. Because, when we import db from flaskblog, it will run the flaskblog.py, then it will also run models.py because flaskblog.py imports models from model.py. In the models.py we have written from __main__ import db, but now __main__ is not flaskblog so models.py cannot import db, so we get error.
+
+The solutoin is use applicatoin as package. We create package usgin __init__.py file.
+
+Create a new folder named flaskblog in the project i.e. Flask_blog.
+Inside flaskblog folder, create a new file __init__.py
+Now, except the flaskblog.py move everything else inside the flaskblog folder i.e. move forms.py, models.py, static and templates inside flaskblog folder.
+So flaskblog folder is the package.
+[NOTE: create the models.py and move the database creation codes in that and do
+from datetime import datetime
+from flaskblog import db]
+
+Now cut all the imports add app configuration i.e.(all the imports and upto db=SQLAlchemy(app)) from flaskblog.py to __init__.py of flaskblog folder.
+
+Now create routes.py insdie flaskblog folder/package and cut all the route function from flaskblog.py to routes.py
+SO, in the flaskblog.py, only code left is
+if __name__ == '__main__':
+	app.run(debug=True)
+
+so, now the only purpose of our flaskblog.py is to run the app. So let's rename it into run.py
+now, since we are ruunig app from our run.py we need to import app, so in run.py
+from flaskblog import app
+
+When you are working with package, import is done from __init__.py so the app will be import from __init__.py which is inside flaskblog package. 
+In our __init__.py we have
+from flask import Flask, render_template, url_for, flash, redirect
+here, we just need Flask class from flask and all the other functions i.e. render_template, url_for, flash, redirect are needed in the routes.py. So we'll only keep Flask in the __init__.py and import other functions in routes.py. Also move the forms imports into the routes.py. Also in the routes.py
+from models import User, Post
+
+Now, since we are using the packages, in the routes.py, instead of importing from forms and models do,
+from flaskblog.forms import RegistrationForm, LoginForm
+from flaskblog.models import User, Post
+from flaskblog import app -> sice we are usin @app decorators
+
+Now, we need to import the routes in the __init__.py so that we can find those routes when we run our application. We cannot import the routes at the top of the __init__.py because the routes.py also imports the app from the __init__.py. Therefore we must import the routes in the __init__.py after creating the app variable. So, below db = SQLAlchemy(app) do,
+from flaskblog import routes
+
+
+
+

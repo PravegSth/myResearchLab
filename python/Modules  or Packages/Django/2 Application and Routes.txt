@@ -1,0 +1,51 @@
+Here, we'll be adding blog app to our django site.
+In django, in a single website, we can have multiple apps. For eg., we can have blog section which will be it's own app, we can have store section and it will be it's own app and so on.
+
+in the cmd,
+cd to django_project
+python manage.py startapp blog => It will create a blog package
+
+Go to pycharm, and open views.py which is inside blog and do
+from django.http import HttpResponse
+
+def home(request):
+	return HttpResponse('<h1>Blog Home</h1>')
+
+Inside blog, create a file named urls.py and do
+from django.urls import path
+from . import views => from current directory we imported views
+
+urlpatterns = [
+	path('', views.home, name='blog-home'), => path from home will be empty i.e. ''
+]
+
+Open the urls.py of django_project packgae and do
+from django.urls import path, include
+
+add this on the urlpatterns,
+	path('blog/', include('blog.urls')),
+
+=> here, we search for blog path, first it looks at urls.py of django_project. It will find blog in the path, and now it has to say where the user need to go to see what contents this blog path has. It will chop the blog and send to the blog.urls to find the contents. Since it has chop the blog there is not other strings left i.e. there is an empty string. So it will search for empty string in the blog.urls. In the blog.urls we have '' path which returns the views.home, that's how we get the contens of views.home 
+
+Now, if we run the webserver and go to the home page, it shows page not found error.
+if we add /blog in the url, it will display Blog Home which we returned form view.py
+
+
+Let's add about page, in the views.py of blog, do
+def about(request):
+	return HttpResponse('<h1>Blog About</h1>')
+
+In the urls.py of blog, add follwing to the urlpatterns
+path('about/', views.about, name='blog-about'),
+
+Now, in the webbrowser, if we type localhost:8000/blog/about, we'll get
+Blog About
+
+
+Okay, so now to go to the home page of blog, we have to type localhost:8000/blog. If we want to get to the home page of blog simply by typing localhost:8000, we can make change to the urls.py of django_project.
+In the urls.py, instead of
+path('blog/', include('blog.urls')),
+make it
+path('', include('blog.urls')),
+
+now, the home page of our django_project will be the home page of blog.

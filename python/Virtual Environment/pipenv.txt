@@ -1,0 +1,80 @@
+combining pip packgaes with virtualenv.
+
+pip install pipenv -> to install pipenv
+
+mkdir my_project
+cd my_project
+
+pipenv install requests -> it will first create the virtual environment automatically and installs the requests package in it.
+
+pipenv shell -> to activate the virtual environment
+pipenv run -> to run python commnad in the virtual environment without activating it.
+
+exit -> to deactivate the virtual environment
+
+for eg.
+pipenv run python -> we run python command so it will open python ide. we can use exit() to exit python ide.
+pipenv run python hello.py -> to run the code of hello.py in virtual environment without activating it.
+
+In the pipenv, we have pipfile and pipfile.lock
+pipfile is like a requirements.txt i.e. the list of packages with versions
+pipfile.lock shoud not be edited.
+
+you can also use requirements.txt to install the list of packages that you have in requirements.txt
+pipenv install -r requirements.txt -> pipfile will updated with new packages
+
+pipenv lock -r -> displays the list of packages like in the pip freeze so that you can save it in the requirements.txt to install those packages.
+
+
+to install a packgae in dev environment means to only install it while you are developing the application but you won't need that package while shipping that applicatoin in the production.
+to install a package in dev environment:
+pipenv install pytest --dev -> it adds pytest on dev packages
+
+pipenv uninstall requests -> to uninstall the requests package
+
+
+to change the python version. let's say now the python version of our virtual environment is 3.8 if we want to change the version with python 3.6.
+One way:
+We can open the pipfile and change the version number into 3.6 and save it. then in your terminal type:
+pipenv --python 3.6
+=> now the virtual environment will be using python 3.6
+
+Another way:
+delete the environment completely and recreate it from the scratch.
+open pipfile, change the version 3.6
+pipenv --rm -> removes the virtual environment, but we still have pipfile
+pipenv install
+
+
+if you want to see the path of your virtual environment, type
+pipenv --venv
+OR
+pipenv run python
+import sys
+sys.executables
+
+
+feature of pipenv:
+to check if there is any known system vulnerabilites with the packages that we have installed type
+pipenv check -> it will show either passed or some bugs and resolved data.
+for eg., django <2.1.2> resolved (2.1 installed)
+=> here, it found some issue with djange version 2.1 and it resolve and installed version 2.1, but you can install 2.1.2, now go to your pipfile, change the django version to 2.1.2, save it. come to terminal and type
+pipenv install -> it will update django 2.1.2
+pipenv check -> now it must show passed
+
+pipenv graph -> it will show the packages and their dependencies. for eg.
+Django==2.1.2
+ - pytz
+here it means pytz is the dependeny of Django. i.e. Django depends on pytz to run.
+
+When you test all your code and when you are ready to push all your code to from development to production, you have to use pipfile.lock not the pipfile. because pipfile.lock has all the correct versions of packages and dependencies but pipfile may have updated versions. when you are ready to push you code to production, then you can create or update the pipfile.lock usig
+pipenv lock -> create or update the pipfile.lcok
+pipenv install --ignore-pipfile -> it will create the environment with what we have in pipfile.lock and ignoring the pipfile.
+
+
+Environment variable.
+in your project directory, create a new file named .env and type
+SECRET_KEY="MYSECRETKEY"
+now all the project files working in this same environment can access to this environment variable. To access this variable, you have to import os module.
+import os
+os.environ['SECRET_KEY'] -> MYSECRETKEY

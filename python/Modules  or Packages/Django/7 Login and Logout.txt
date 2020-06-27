@@ -1,0 +1,57 @@
+go to urls.py of django_project and do
+from django.contrib.auth import views as auth_views
+
+in the urlpatterns, add
+path('login/', auth_views.LoginView.as_view(template_name='users/login.html'), name='login'),
+path('logout/', auth_views.LogoutView.as_view(template_name='users/logout.html'), name='logout'),
+
+Inside templates/users, create login.html and copy paste the register.html
+Change Join Today and Submit into Login
+Change Already have an account to Need an Account? and make it Sign Up. and href it to href = "{% url 'register' %}"
+
+go to settings.py and go to bottom and do,
+LOGIN_REDIRECT_URL = 'blog-home' => to define where to redirect after user logs in
+
+In the views.py of users, in the def register, change the flash message in to Your account has been created. and redirect to ('login') instead of 'blog-home'
+
+Create logout.html in the users template, copy paste the register template.
+delete {% crispy form %} and delete everthing from block except <div class="border ....> .... </div>
+above that div, add <h2>You have been logged out</h2>.
+Delete the Already have an account. delte class from <a> and Change Login into Log In Again
+
+Goto base.html, in the navbar where we have Login and Register. for the Login change href="{% url 'login' %}"
+for the Register change href="{% url 'register' %}"
+Above the <a> for Login, do,
+{% if user.is_authenticated %}
+	<a class .....> Logout </a>
+{% else %}
+Login ////
+Register ////
+{% endif %}
+
+
+Restricted routes.
+go to views.py of users and do
+def profile(request):
+	return render(request, 'users/profile.html')
+
+Create the profile.html in the users template. copy paste the login.html.
+Delete everything of block content and do <h1>{{ user.username }}</h1>
+[NOTE: We don't have to pass that user for user.username, django will automatically get the user of authenticated user.]
+
+go to urls.py of project, and add
+path('profile/', user_views.profile, name='profile'),
+
+goto base.html and above the Logout navbar, add Profile
+
+
+Goto views.py of user, and do,
+from django.contrib.auth.decorators import login_required
+
+above the def profile(), do
+@login_required
+
+go to settings.py, go to bottom and do
+LOGIN_URL = 'login'
+
+now, if we try to go to profile without logging in, it will take us to login route because it's the LOGIN_URL.

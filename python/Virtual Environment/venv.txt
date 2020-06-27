@@ -1,0 +1,44 @@
+venv is the built-in module in python 3.3 or higher
+
+cmd
+cd Desktop (You can go where you want to create virtual environment)
+pip list -> all the packages you have on your global environment
+
+python -m venv project_env
+=> We created the virtual environment named project_env
+-m venve will search you sys.path to look for that moduel and execute it
+
+dir -> you will see project_env 
+
+To activte the virtual environment
+project_env\Scripts\activate.bat
+if it is not activating, try the same command just remove .bat i.e.
+project_env\Scripts\activate (It is for powershell and git bash)
+(You will the see the name i.e. project_env in front of the command line)
+
+where python -> show you the path of the virtual environment not the path of your real python environment because right now the virtual environment is activated.
+
+if you install any packages, that will be installed for this virtual environment only. Let's install requests library and pytz library.
+pip install requests
+pip install pytz
+
+pip freeze -> It will show you the packages and version. Copy all of it and paste in the new file let's say requirements.txt
+
+deactivate -> to deactivate the virtual environment
+
+rmdir project_env /s -> to delete the virtual environment. /s means delete it even if it's not empty.
+
+Basic Tips:
+Create virtual environment inside your project. i.e. let's say all your project files are inside the directory named "My_Project". create the virtual environment inside this directory. But never create python files insdie the virtual environment. i.e. let's say the name of your virtual environment is venv, don't create files inside venv.
+When you create venv, you don't get the packages that are in your globar environment. But if you want to create venv with access to all the packages in your globar environment, you can add --system-site-packages
+
+python -m venv venv --system-site-packages
+
+venv\Scripts\activate.bat -> to activate venv
+
+pip list -> you will all the globar packages as well
+
+pip install SQLAlchemy -> it will only install SQLAlchemy on your venv
+
+pip list --local -> it will only show the packages that you have installed in your venv i.e. SQLAlchemy for now
+pip freeze --local -> it will also show the packages only you have in your venv

@@ -1,0 +1,6 @@
+While getting the element, if the element does not have id or name or value, select the element, go to inspect, right click and copy xPath or copy full xPath and then you can do,
+
+element1 = driver.find_element_by_xpath("paste_the_xpath")
+
+xPath = //*[@id="g-mainbar"]/div[1]/div/div/div/div/div/div[2]/h3[2]
+full xPath = /html/body/div[2]/section[3]/div/div[1]/main/div[1]/div/div/div/div/div/div[2]/h3[2]
