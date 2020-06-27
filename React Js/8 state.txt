@@ -1,0 +1,78 @@
+props get passed to the component while state is managed within the component
+props are functoin parameters while state are variables declared in the function body
+props are immutable while state can be changed
+props - Functional Components			useState Hook - Functional Components
+this.props - Class Components			this.state - Class Components
+
+In components folder, create Message.js, and do
+import React, { Component } from 'react'
+
+class Message extends Component {
+	render() {
+		return (
+			<h1>Welcome visitor</h1>
+		)
+	}
+}
+export default Message
+
+Inside App.js,
+<Messgae />
+
+In the browser, it will display Welcome visitor. We want to have a button and when we click on the button, it should change the text Thankyou for subscribing.
+If we use props, then props are immutable, so we cannot change Welcome visitor into Thankyou for subscribing. So we will use state.
+
+In Message.js, do
+class Message extends Component {
+constructor(props) {
+	super(props)
+	this.state = {
+		message: 'Welcome visitor'
+	}
+}
+
+changeMessage() {
+	this.setState({
+		message: 'Thank you for subscribing'
+	})
+}
+
+render() {
+	return (
+		<div>
+			<h1>{this.state.message}</h1>
+			<button onClick={() => this.changeMessage()}>Subscribe</button>
+		</div>
+	)
+}
+}
+
+Now, first the browser display Welcome Visitor, and when we click on the button, it will change into Thank you for subscribing.
+[NOTE: when we are changing the value of state, we should always use setState() and we should never change the value of state directly. For eg., on the above example, we cant do, changeMessage() { this.state.message = 'Thank you for subscribing'}, we must use setState().]
+
+On the above example, we hard coded the message. But we had to pass the message as a prop and show it as state, 
+then in the App.js, we would do <Message msg="Welcome visitor" />
+and in the Message.js, we would do
+class Message extends Component {
+constructor(props) {
+	super(props)
+	this.state = {
+		message: props.msg
+	}
+}
+
+changeMessage() {
+	this.setState({
+		message: this.props.msg + ' Thank you for subscribing'
+	})
+}
+
+render() {
+	return (
+		<div>
+			<h1>{this.state.message}</h1>
+			<button onClick={() => this.changeMessage()}>Subscribe</button>
+		</div>
+	)
+}
+}

@@ -1,0 +1,20 @@
+React is javascript library not a framework. It is responsible for rich user interfaces.
+
+First download node.js, Create a folder where you want to make react app. Let's say you create a folder named React. Go to your terminal, cd to React and type following command,
+npx create-react-app hello-world
+=> It will create the react app named "hello-world" inside you React folder.
+
+cd hello-world
+npm start => It will open the react app to the browser with the port 3000.
+
+Now, you can open the React folder in your Pycharm or any IDE. You can also use the terminal of Pycharm instead of command prompt.
+
+So, we used npx creat-react-app <project_name> command. npx is "npm package runner" that automatically gets installed while we install node.js
+
+We can use npm command itself to create the react app as well. First we will install create-react-app package globally using npm, by typing following in the terminal,
+npm install create-react-app -g
+
+then you can use following command to create the react app,
+create-react-app <project_name>
+
+The npx method is quite preferable.

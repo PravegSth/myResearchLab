@@ -1,0 +1,22 @@
+Components is the part of user interface.
+Components: Header, Footer, SideNav(Left/Right), MainContent
+	  And Root(App) Component to control each component
+
+Components might also contain other components.
+
+Component Types:
+1. Functional Component
+JavaScript Functions
+
+function welcome(props) {
+	return <h1>Hello, {props.name}</h1>;
+}
+
+2. Class Component
+Class extending Component class
+
+class Welcome extends React.Component {
+	render() {
+		return <h1>Hello, {this.props.name}</h1>;
+	}
+}

@@ -1,0 +1,17 @@
+<body>
+<form name="buckyFomr">
+	Username: <input type="text" name="username">
+	Password: <input type="password" name="password">
+	<input type="submit" value="Submit">
+</form>
+
+<script>
+	var x = document.forms[0].elements[0].name;  => It gives "username"
+	var y = document.forms[0].elements[1].name;  => It gives "password"	
+
+	/* Another way. We can use the form name */
+	var x = document.buckysForm.element[0].name; => It gives "username"
+	var y = document.buckysForm.username.name; => It gives "username" [We used name of element and displayed name]
+
+</script>
+</body>

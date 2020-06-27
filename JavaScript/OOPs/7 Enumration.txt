@@ -1,0 +1,32 @@
+function Circle(radius) {
+	this.radius = radius;
+	this.draw = function() {
+		console.log('draw');
+	}
+}
+
+const circle = new Circle(10);
+
+Getting all the keys and values:
+for (let key in circle) {
+	console.log(key, circle[key]);
+}
+-> radius 10
+   draw f () {
+	console.log('draw');
+	}
+
+To get only the properties and not the function,
+for (let key in circle) {
+	if (typeof circle[key] !== 'function')
+		console.log(key, circle[key]);
+}
+-> radius 10
+
+To know what keys are there in the object,
+const keys = Object.keys(circle);
+console.log(keys); -> ["radius", "draw"]
+
+To know if certain property or function is in the object,
+if ('radius' in circle)
+	console.log('Circle has a radius');

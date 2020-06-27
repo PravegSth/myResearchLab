@@ -1,0 +1,30 @@
+Inside component, create FunctionClick.js and do
+function FunctionClick() {
+
+	function clickHandler() {
+		console.log('Button clicked')
+	}
+	return (
+		<div>
+		<button onClick={clickHandler}>Click</button>
+		</div>
+	)
+}
+
+add this in App.js.
+Now, when we click on the message it will prints the msg, Button clicked.
+
+Even handling through class component,
+In the component, create ClassClick.js and do
+class ClassClick extends Component {
+	
+	clickHandler() {
+		console.log('Clicked the button')
+	}
+	
+	render() {
+		<div>
+		  <button onClick={this.clickHandler}>click me</button>
+		</div>
+	}
+}

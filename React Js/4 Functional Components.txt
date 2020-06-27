@@ -1,0 +1,51 @@
+Functional Components:
+These are JavaScript Function. It can have properties or parameters and it returns HTML.
+
+Inside src folder, create a folder named "components" and inside that folder, create a file named "Greet.js" and do,
+import React from 'react'
+
+function Greet() {
+	return <h1>Hello Praveg</h1>
+}
+
+export default Greet
+
+Go to App.js and do,
+import Greet from './components/Greet'
+
+delete all the code inside <div className="App"> </div> and do,
+<div className="App"> 
+<Greet />
+</div>
+
+=> Now when you start the app, it will display "Hello Praveg" on the browser.
+
+In the Greet.js, let's rewrite the function as arrow function,
+const Greet = () => <h1>Hello Praveg</h1>     OR   const Greet = () => { return <h1>Hello Praveg</h1> }
+
+Also, note that, in the Greet.js, we used
+export default Greet;
+
+when we export default, we can use any name to import that function or variable. In the App.js, we did
+import Greet from './components/Greet'
+but we can use any name like,
+import MyGreet from './componenets/Greet'
+
+then inside <div>,
+<div className="App">
+	<MyGreet />
+</div>
+
+This is default export, but we can also use name export. So to do that, inside Greet.js, do
+import React from 'react'
+
+export const Greet = () => <h1>Hello Praveg</h1>
+
+inside App.js, do
+import { Greet } from './components/Greet'
+
+insdie <div>,
+<div className="App">
+	<Greet />
+</div>
+[NOTE, when using name export, we have to use the same name of variable of function.]

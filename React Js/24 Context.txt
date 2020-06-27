@@ -1,0 +1,60 @@
+When we have nested components, to pass some props on that nested component, we have to pass it through each of it's parent component. Let's say if there is a component "Child" which is under "Parent" which is under "GrandParent". Now, to pass a prop named "username" to Child, first GrandParent has to pass it to Parent and then Praent will pass it to Child. If there are too many Parent component let's say 10 Parent component, then we have to pass the prop thourgh all the 10 Parent component to Child component.
+
+Cotext provides a way to pass data through the component tree without having to pass props down manually at every level.
+
+So let's create GrandParent.js, Parent.js & Child.js, We want to pass the props 'username' from App.js to Child.js
+App.js
+<GrandParent />
+
+GrandParent.js
+render() {
+	return <Parent />
+}
+
+Parent.js
+render() {
+	return <Child />
+}
+
+Child.js
+render() {
+	return <h2>I'm child</h2>
+}
+
+Create userContext.js
+import React form 'react'
+
+const UserContext = React.createContext()
+const UserProvider = UserContext.Provider
+const UserConsumer = UserContext.Consumer
+
+export { UserProvider, UserConsumer }
+
+
+App.js,
+import { UserProvider } from './components/userContext'
+
+<UserProvider value="Praveg"> 
+	<GrandParent /> 
+</UserProvider>
+=> The value "Praveg" now can be consumed by GrandParent or any nested component insdie GrandParent.
+
+Child.js,
+import { UserConsumer } from './userContext'
+
+render() {
+	return (
+		<UserConsumer>
+			{ (username) => {
+			      return <div> Hello {username} </div>
+			   }
+			}
+		</UserConsumer>
+	)
+}
+
+We can pass the defaul value with context as well. In the userContext.js, do
+const UserContext = React.createConext('TechVitals')
+=> Now, TechVitals will be the default value
+
+In the App.js, delete the <UserProvider> tag. In the Child.js, we do have <UserConsumer> tag, so it will consume the value "TechVitals".

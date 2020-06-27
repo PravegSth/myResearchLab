@@ -1,0 +1,40 @@
+slice():
+var array11 = [0,1,2,3,4,5,6,7,8,9];
+var sliced = array11.slice(2);   => It starts from 2 index 
+document.write(sliced) => 2,3,4,5,6,7,8,9
+
+var sliced = array11.slice(2, 5);  => include 2 index but exclude 5 index
+document.write(sliced) => 2,3,4
+
+var sliced = array11.slice(-3) => 7,8,9
+var sliced = array11.slice(-3, -1) => 7,8
+
+
+splice(): [To add or delete elements from the array]
+var array12 = ['Corey', 'Jack', 'Jill', 'John', 'Jane'];
+var deleted = array12.splice(2, 1)  => we started at 2 index and we deleted 1 element i.e. we deleted 'Jill'
+so,
+array12 = ['Corey', 'Jack', 'John', 'Jane']   & deleted = 'Jill'
+
+var deleted = array12.splice(2, 2)
+so,
+array12 = ['Corey', 'Jack', 'Jane']   & deleted = 'Jill', John
+
+Now, we'll add elements using splice(),
+var array12 = ['Corey', 'Jack', 'Jill', 'John', 'Jane'];
+var add = array12.splice(2,0,'Joey');  => We started at 2 index, we deleted 0 elements, and we added Joey at 2 index
+so,
+array12 = ['Corey', 'Jack', 'Joye', 'Jill', 'John', 'Jane']
+
+Another example:
+var array12 = ['Corey', 'Jack', 'Jill', 'John', 'Jane'];
+var add = array12.splice(2,0,['Sue', 'Tim', 'Pete']);
+so,
+array12 = ['Corey', 'Jack', 'Sue', 'Tim', 'Pete', 'Jill', 'John', 'Jane']
+
+Now, let's replace or override the element using splice(),
+var array12 = ['Corey', 'Jack', 'Jill', 'John', 'Jane'];
+var replace = array12.splice(2,1,'Joey');  => Here we started at 2 index, deleted one element and added another element
+so,
+array12 = ['Corey', 'Jack', 'Joey', 'John', 'Jane']   & replace = 'Jill'
+

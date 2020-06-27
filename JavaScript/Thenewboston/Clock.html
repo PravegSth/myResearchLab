@@ -1,0 +1,16 @@
+<head>
+<script>
+function clock(){
+	var d = new Date();
+	document.getElementById("H").innerHTML = d.getHours()+":";
+	document.getElementById("M").innerHTML = d.getMinutes()+":";
+	document.getElementById("S").innerHTML = d.getSeconds();
+}
+setInterval("clock()", 1000);
+</script>
+</head>
+<body>
+<span id="H"></span><span id="M"></span><span id="S"></span>
+
+</script>
+</body>

@@ -1,0 +1,16 @@
+<head>
+<script>
+	fucntion validator(){
+		if(document.buckysForm.thebox.checked)
+			alert("Yup its checked!");
+		else
+			alert("No, its not checked!");
+	}
+</script>
+</head>
+<body>
+<form name="buckysForm">
+	<input type="checkbox" name="thebox">
+	<input type="button" value="Press me" onClick="validator()">
+</form>
+</body>

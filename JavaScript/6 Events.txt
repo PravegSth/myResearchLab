@@ -1,0 +1,36 @@
+var submitBtn = document.getElementById('submit),
+    container = document.querySelector(".container");
+
+submitBtn.addEventListener("click", function(event) {
+	console.log('Hey, I\'ve been clicked!');
+});
+
+index.html
+<div class="container">
+	<button id="submit" onclick="console.log('Button clicked');">Click me</button>
+</div>
+
+When we click on the button, it will display,
+Button clicked => from onclick
+Hey, I've been clicked => from script.js
+
+another example(mouseenter):
+container.addEventListener("mouseenter", mouseEnterContainer);
+function mouseEnterContainer() {
+	console.log("Hey, there was a mouseenter event triggered!");
+}
+=> now when you click inside div, it will print the msg.
+if you just want to print it once then you can do,
+
+container.addEventListener("mouseenter", mouseEnterContainer):
+function mouseEnterContainer() {
+	console.log("Hey, there was a mouseenter event triggered!");
+	container.removeEventListener("mouseenter", mouseEnterContainer);
+}
+
+
+Another example(keyup):
+document.addEventListener("keyup", function(event){
+	console.log(event.keyCode);
+});
+=> It will provide the code of every key you press

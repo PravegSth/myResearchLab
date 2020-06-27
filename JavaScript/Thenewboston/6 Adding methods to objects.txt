@@ -1,0 +1,41 @@
+<head>
+<script>
+function person(name, age){
+	this.name = name;
+	this.age = age;
+	this.yearsToRetire = yearsLeft;
+}
+
+function yearsLeft(){
+	var numYears = 65 - this.age;
+	return numYears;
+}
+
+var natalie = new person("Natalie Portman", 28);
+</script>
+</head>
+<body>
+<script>
+	document.write(natalie.yearsToRetire());  => It will display 37 i.e. 65-28
+</script>
+</body>
+
+On the above example, we created seperate function and included that function in our class. But we can also create function within our class instead of creating seperate function outside. Eg.,
+<head>
+<script>
+function person(name, age){
+	this.name = name;
+	this.age = age;
+	this.yearsToRetire = function(){
+		return 65 - this.age;
+	}
+}
+
+var natalie = new person("Natalie Portman", 28);
+</script>
+</head>
+<body>
+<script>
+	document.write(natalie.yearsToRetire());
+</script>
+</body>

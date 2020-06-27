@@ -1,0 +1,54 @@
+Let's create EventBind.js
+import React, { Component } from 'react'
+
+class EventBind extends Component {
+    constructor(props) {
+        super(props)
+
+        this.state = {
+            message: 'Hello'
+        }
+    }
+
+    clickHandler() {
+        this.setState({
+            message: 'Goodbye'
+        })
+    }
+
+    render(){
+        return (
+            <div>
+                <h1>{this.state.message}</h1>
+                <button onClick={this.clickHandler}>Click</button>
+            </div>
+        )
+    }
+
+}
+
+export default EventBind
+
+When we click on the button, it will say "cannot read property 'setState' of undefined" because 'this' is undefined. 
+So do,
+<button onClick={this.clickHandler.bind(this)}>Click</button>
+
+2nd way using arrow function,
+<button onClick={() => this.clickHandler()}>Click</button>
+
+3rd and most common way (binding insdie constructor),
+inside constructor(props), under defining this.state, do
+this.clickHandler = this.clickHandler.bind(this)
+
+inside render(),
+<button onClick={this.clickHandler}>Click</button>
+
+4th way, make the clickHander an arrow function,
+clickHandler = () => {
+	this.setState({
+		message: 'Goodbye'
+	})
+}
+
+inside render(),
+<button onClick={this.clickHandler}>Click</button>

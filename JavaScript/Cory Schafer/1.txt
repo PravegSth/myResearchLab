@@ -1,0 +1,48 @@
+Array.isArray():
+
+var string1 = "Test";
+var object1 = { 'name': 'test' };
+var array1 = [0,1,2,3,4,5];
+
+var testSrtin = Array.isArray(string1);	=> false
+var testObj = Array.isArray(object1);	=> false  
+var testArray = Array.isArray(array1);	=> true
+
+
+length:
+var array2 = [0,1,2,3,4,5,6,7,8,9];
+var arayLen = array2.length; 	=> 10
+
+sum = 0;
+for(var i = 0; i<array2.length; i++){
+	sum += array2[i]; 	=> 45
+}	
+
+
+indexOf() / lastIndexOf():
+var array31 = [1,2,3,1,2,3,1,2,3];
+
+var indexOfThree = array31.indexOf(3);		=> 2 [It returns the first index where it find 3 i.e 2]
+var indexOfThree = array31.indexOf(3, 4): 	=> 5 [here we searched for 3 and we set the starting index to search to 4 so it starts at 4th index, so the next 3 is in the 5th index]
+
+var indexOfThree = array31.lastIndexOf(3);	=> 8 [It returns the last index where it find 3 i.e. 8]
+var indexOfThree = array31.lastIndexOf(3, 6): 	=> 5 [It will start at 6th index and looks backward for the last index]
+
+If you search the indexOf() or lastIndexOf() for a value that doesn't exist, then it returns -1.
+var indexOfFour = array31.indexOf(4) => -1
+var indexOfFour = array31.lastIndexOf(4) => -1
+
+
+push() / pop():
+var array4 = [1,2,3];
+array4.push('One');  => It adds 'One' to the end of the array4
+array4.pop(); => It removes the last element from the array, so it removes 'One' from array4
+
+
+shift() / unshift():
+var array5 = [1,2,3];
+array5.unshift('One'); => It adds 'One' to the beginning of the array4
+array5.shift('One'); => It removes the first element from the array, so it removes 'One' from array4
+
+
+

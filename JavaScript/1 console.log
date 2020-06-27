@@ -1,0 +1,24 @@
+// for comment
+
+we use <script></script> for javascript.
+Put <script></script> at the end of <body> after all the body contents.
+
+<html>
+<head><title>...</titl>
+<body>
+
+.... body contents ....
+
+<script>
+console.log('Hello World'); => Print Hello World in the console
+</script>
+</body> </html>
+
+If you open this html page in web browser. Go to inspect -> console. You will see Hello World.
+
+Here, we included the javascript code in the html file, but if we lots of javascript code, then it's not a good idea to include all of them in our html file. We should put our javascript code in a seperate file.
+
+So, create a new file name index.js and put console.log('Hello World'); in here.
+In the html file, do
+<script src="index.js"></script>
+=> Here we added our javascript code from a seperate file.

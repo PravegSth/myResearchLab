@@ -1,0 +1,23 @@
+So far, every react components are mounted in <div id="root"> or they fall under <div id="root">. Using portals, we can create components inside different DOM element instead of element with id root.
+
+Go to index.html, under <div id="root"></div>, add another div tag with different id,
+<div id="portal-root"></div>
+
+Create PortalDemo.js,
+function PortalDemo() {
+	return (
+		<h1> Portal Demo </h1>
+	)
+}
+=> Here, the <h1> Portal Demo </h1> falls under <div id="root">, to make it fall under <div id="portal-root">, do
+
+import React from 'react'
+import ReactDOM from 'react-dom'
+
+function PortalDemo() {
+	return ReactDOM.createPortal(
+		<h1> Portal Demo </h1>,
+		document.getElementById('portal-root')
+	)
+}
+=> Now, the <h1> tag will be under <div id="portal-root">

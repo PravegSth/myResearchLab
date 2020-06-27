@@ -1,0 +1,17 @@
+<body>
+
+<script type="text/javascript">
+	document.write("Hello World"); => It prints on the web page
+	// This is a comment   => Single Line Comment is applied by //
+	/*
+	   This is a multiline comment
+	   Got it. */
+</script>
+</body>
+
+
+<script>
+	document.write("Hello World" + "<br />" + "I am Praveg"); => We added <br /> tag.
+	document.write("<h1>" + "Keep Learning" + "</h1>"); => We added <h1> tag
+
+</script>

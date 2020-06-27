@@ -1,0 +1,61 @@
+Types of Conditional Rendering in react:
+1. if/else
+2. Element variables
+3. Ternary conditional operator
+4. Short circuit operator
+
+if/else:
+Create UserGreeting.js
+create the class UserGreeting,
+
+constructor(props) {
+	super(props)
+
+	this.state = {
+		isLoggedIn: false
+	}
+}
+
+render() {
+if (this.state.isLoggedIn) {
+	return (
+		<div> Welcome Praveg </div>
+	)
+}
+else {
+	return (
+		<div> Welcome Guest </div>
+	)
+}
+}
+=> Since isLoggedIn is false, it will dispaly Welcome Guest. 
+[NOTE: We can not write if/else condition inside return() or in JSX. JSX only accepts <html> code.]
+
+
+Element variables:
+render() {
+	let message
+	if (this.state.isLoggedIn) {
+		message = <div>Welcome Praveg</div>
+	}
+	else {
+		message = <div>Welcome Guest</div>
+	}
+
+	return <div>{message}</div>
+}
+
+
+Ternary conditional operator: [We can use ternary opertaor inside JSX]
+render() {
+	return (
+		this.state.isLoggedIn ? <div>Welcome Praveg</di> : <div>Welcome Guest
+	)
+}
+
+
+Short circuit operator:   [If you want to return Something or Nothing]
+render() {
+	return this.state.isLoggedIn && <div>Welcome Praveg</div>
+}
+=> Here, if the isLoggedIn is true, it will display Welcome Praveg otherwise it will display nothing in the browser.

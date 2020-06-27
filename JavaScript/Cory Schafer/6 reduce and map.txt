@@ -1,0 +1,34 @@
+reduce():
+var numbers = [1,2,3,4,5]; 
+function getSum(previous, current, index, array) {     [first two paramenter are required, last two optional.]
+	return previous+current;
+}
+
+var reduced = numbers.reduce(getSum);
+document.write(reduced); => 1+2+3+4+5 = 15
+
+var reduced2 = numbers.reduce(getSum, 10);
+document.write(reduced2); => 10+1+2+3+4+5 = 25
+
+
+
+map():  It runs every array elements through a given function and modifies the array based on that function
+var array18 = [10, 20, 30, 40, 50];
+function addTax(element) {
+	return '$' + (element * 1.06).toFixed(2);      [toFixed(2) will keep 2 decimal]
+}
+
+var mapped = array18.map(addTax);
+document.write(mapped.join(', ')); => $10.60, $21.20, $31.80, $42.40, $53.00
+
+
+Another example,
+var array18 = ['praveg', 'jay', 'laxmi'];
+function toUpper(element) {
+	return element.toUpperCase();
+}
+
+var mapped = array18.map(toUpper);
+
+document.write(mapped.join(', '));  
+=> PRAVEG, JAY, LAXMI

@@ -1,0 +1,20 @@
+We have 4 component lifecycle methods:
+1. Mounting
+When an instance of a component is being created and inserted into the DOM.
+methods:
+consructor, static getDerivedStateFromProps, render, componentDidMount
+
+2. Updating
+When an component is being re-rendered as a result of changes to either its props or state
+methods:
+static getDerivedStateFromProps, shouldComponentUpdate, render, getSnapshotBeforeUpdate, componentDidUpdate
+
+3. Unmounting
+When a component is being removed from the DOM
+methods:
+componentWillUnmount
+
+4. Error Handling
+When there is an error during rendering, in a lifecycle method, or in the constructor of any child component.
+methods:
+static getDerivedStateFromError, componentDidCatch

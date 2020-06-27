@@ -1,0 +1,53 @@
+Create ChildComponent.js
+function ChildComponent(props) {
+	return (
+		<div>
+			<button onClick={props.greetHandler}>Greet Parent</button>
+		</div>
+	)
+}
+
+
+create ParentComponent.js
+import ChildComponent from './ChildComponent'
+
+class ParentComponent extends Component {
+	constructro(props) {
+		super(props)
+
+		this.state = {
+			parentName: 'Parent'
+		}
+
+		this.greetParent = this.greetParent.bind(this)
+	}
+
+	greetParent() {
+		alert(`Hello ${this.state.parentName}`)
+	}
+
+	render() {
+		return (
+		 <div>
+			<ChildComponent greetHandler={this.greetParent} />	
+		 </div>
+		)
+	}
+}
+
+App.js,
+<ParentComponent />
+
+Here, we called the method that is in ParentComponent by passing that method as a props in the ChildComponent. When we click the button it will alert "Hello Parent"
+
+Now, let's say if the greetParent() function also takes an argument,
+greetParent(childName) {
+	alert(`Hello ${this.state.parentName} from ${childName}`)
+}
+
+in the ChildComponent,
+div>
+	<button onClick={() => props.greetHandler('child')}>Greet Parent</button>
+</div>
+
+Now, when we click the button, it will alert "Hello Parent from child"

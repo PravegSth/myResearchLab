@@ -1,0 +1,42 @@
+gives u access DOM (Document object models)/webpages and allow to manipulate the contents.
+
+So let's say we have a index.html with some <img> and <p> tags. We have imported script.js file.
+
+In the script.js,
+console.log(document.body); 
+=> It will gives the <body> in console, and if you click in that, it will give information about all the property it has like bgColor, clientHeight, events etc.
+
+console.log(document.images);
+=> HTMLCollection, it will gives info about all the <img> tags in our index.html
+
+In the index.html, we have
+<ul class="mylist">
+	<li id="item-1"> Item 1 </li>
+	<li id="item-2"> Item 2 </li>
+	<li id="item-3"> Item 3 </li>
+</ul>
+<ul class="mylist">
+	<li id="item-4"> Item 4 </li>
+	<li id="item-5"> Item 5 </li>
+	<li id="item-6"> Item 6 </li>
+</ul>
+
+In the script.js
+var firstItem = document.getElementById("item-1");
+console.log(firstItem); -> <li id="item-1">
+
+var myList = document.getElementsByClassName("mylist"); -> <ul class="mylist">, <ul class="mylist">
+
+paragraphs = document.getElementsByTagName("p"); -> <p>
+
+images = document.querySelctorAll("img"); -> all the images
+
+
+firstItem.style.color = "red"; => it will change the color of item-1 into red
+myList[1].style.display = "none" => It will hide the second <ul class>
+
+for (var i=0; i<paragraphs.length; i++)
+{
+	paragraphs[i].style.color = "green"; => It will change color of all the paragraphs
+}
+

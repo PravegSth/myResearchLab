@@ -1,0 +1,36 @@
+Primitve types:
+let x = 10;
+let y = x;
+x = 20;
+console.log(x); -> 20
+console.log(y); -> 10
+
+Reference types:
+let x = { value: 10 };
+let y = x;
+x.value = 20;
+console.log(x); -> {value: 20}
+console.log(y): -> {value: 20}
+
+Therefore, Primitive are copied by values and Objects are copied by their references.
+
+Another example:
+Primitive:
+let obj = 10;
+
+function increase(obj) {
+	obj++;
+}
+
+increase(obj);
+console.log(obj); -> 10
+
+Reference:
+let obj = { value: 10 };
+
+function increase(obj) {
+	obj.value++;
+}
+
+increase(obj);
+console.log(obj); -> 11

@@ -1,0 +1,66 @@
+Let's create a counter:
+Counts.js,
+import React, { Component } from 'react'
+
+class Count extends Component {
+    constructor(props) {
+        super(props)
+        this.state = {
+            count: 0
+        }
+    }
+
+    increment() {
+        this.setState({
+            count: this.state.count + 1
+        })
+    }
+
+    render(){
+        return (
+            <div>
+                <h1>{this.state.count}</h1>
+                <button onClick={() => this.increment()}>Increase</button>
+            </div>
+        )
+    }
+}
+
+export default Count
+
+Inside App.js,
+<Count />
+
+Now, each time you click the button, count will increase by 1.
+
+Let's modify our code. Let's create a different function for onClick, and from that function let's call the increment function 5 times.
+so inside Counter.js,
+incrementFive() {
+	this.increment()
+	this.increment()
+	this.increment()
+	this.increment()
+	this.increment()
+}
+
+in the button, do
+<button onClick={() => this.incrementFive()}> Increment </button>
+
+=> Now, when we click the button, it should run the incrementFive() function. That function calls the increment() function five times. So, the count value must be 5 when we first click the button.
+But, the count value will be 1. That is because react will run all 5 setState() at once, so setState() will work just once.
+So, when you need to update the state based on the previous state, we need to pass function as an argument in the setState() instead of object. so, do
+
+increment() {
+	this.setState((prevState) => ({
+		count: prevState.count + 1
+	}))
+}
+
+Here, the first parameter holds the value of previous state so prevState holds the value of previous state we can give any parameter name to that, but it holds the value of previous state. The second parameter is props. If you want to pass some prop, lets say you want pass how much increment you want then you can do it with props. so, you do <Count addValue={5} />
+Inside Count.js,
+increment() {
+	this.setState((prevState, props) => ({
+		count: prevState.count + props.addValue
+	}))
+}
+Here, instead of increasing the count by 1, you can pass the addValue props from App.js and you can decide how much you want to increase the count.

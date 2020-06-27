@@ -1,0 +1,57 @@
+var dudes = new Array("Bucky", "Dan", "Randy");
+var chicks = new Array("Lisa", "Erin", "Hannah");
+
+document.write(dudes.length) => 3
+
+// To concatinate the arrays
+var people = dudes.concat(chicks);
+document.write(people) => ["Bucky", "Dan", "Randy", "Lisa", "Erin", "Hannah"]
+
+join():
+var movies = ["Avatar", "Avenger", "Superman"];
+var string1 = movies.join();
+string1 => Avatar, Avenger, Superman
+
+var string2 = movies.join(" - ");
+string2 => Avatar - Avenger - Superman
+
+pop():
+var movies = ["Avatar", "Avenger", "Superman"];
+movies.pop();  => It removes the last element from array, so Superman will be removed
+movies.pop();  => It removes Avenger
+
+shift():
+movies.shift(); => It removes the first element, so Avatar will be removed
+
+reverse():
+var movies = ["Avatar", "Avenger", "Superman"];
+movies.reverse();  => ["Superman", "Avenger", "Avater"]
+
+push():
+movies.push("Batman");  => It adds Batman at the end of the array
+
+unshift():
+movies.unshift("Spiderman"); => It adds Spiderman at the beginning of the array
+
+sort():
+movies.sort(); => Sorts the array in alphabetical order
+
+
+Adding Array elements using a loop:
+<body>
+<script>
+var crap = new Array(3);
+
+for(i=0; i<3; i++){
+	crap[i] = prompt("Add something to Array:", "");
+}
+
+document.write(crap[0] + crap[1] + crap[2]);
+</script>
+</body>
+
+To make the loop dynamic, use length i.e.
+for(i=0; i<crap.length; i++) {
+	crap[i] = prompt("Add something to Array:", "");
+}
+=> Now, the loop will only execute as long as i is less than the lenght of the array.

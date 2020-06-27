@@ -1,0 +1,22 @@
+4 Pillars of OOP:
+1. Encapsulatoin
+Group related properties/variables and functions together.
+let employee = {
+	base_salary: 30000,
+	over_time: 10,
+	rate: 20,
+	getWage: function() {
+		return this.base_salary + (this.over_time * this.rate);
+	}
+};
+employee.getWage();
+=> Here, base_salary, over_time and rate are properties & getWage is the function or method.
+
+2. Abstraction
+Hiding the complex properties and methods from the user and show only the essential.
+
+3. Inheritance
+Eleminate the redundant code.
+
+4. Polymorphism
+Many Forms.

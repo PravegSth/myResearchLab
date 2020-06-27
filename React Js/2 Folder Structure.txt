@@ -1,0 +1,15 @@
+Inside the react app, in our case inside hello-world, We have 3 folders and 4 files.
+
+One of the file is package.json.
+This file contains dependencies and scripts required for the project.
+
+In node_modules folder, all the dependencies are installed.
+
+Inside public folder, there is index.html which will be the only html file in our application. We will not change any code in it, we want react to control the UI. Here we have <div id="root"></div> which we will access from react javascript. When we start the project using npm start, index.html will be served in the browser. index.js will render the App component to the <div id="root"> element which will ultimately displayed on the browser.
+
+src is the folder that we will be working most during the development.
+Inside src, we have index.js, here we specify root component which is App component, here we control the element with the id of 'root' which was <div id="root"></div>.
+App.js is the default home page of react app.
+App.css has some css styling.
+App.test.js is simple test file.
+index.css has some styles for body tag.

@@ -1,0 +1,91 @@
+We have:
+1. Regular CSS stylesheets
+2. Inline styling
+3. CSS Modules
+4. CSS in JS Libraries (Styled Components)
+
+Regular CSS stylesheets:
+Create myStyels.css in components, and do
+.primary {
+	color: orange;
+}
+
+.font-xl {
+	font-size: 72px;
+}
+
+Create Stylesheet.js
+import './myStyles.css'
+
+function Stylesheet() {
+	return(
+	  <div>
+		<h1 className="primary">CSS</h1>  => It will be orange color
+	  </div>
+	)
+}
+
+We can also use props, in the App.js, do
+<Stylesheet primary={true} />
+
+In Stylesheet.js, do
+var Stylesheet = ({primary}) => {
+    let className = primary ? 'primary' : ''
+    return (
+        <div>
+        <h1 className={className}> This is CSS </h1>
+        </div>
+    )
+}
+
+Now if you also want to add font-xl class, then you have to use template literal using back tick i.e. ``
+var Stylesheet = ({primary}) => {
+    let className = primary ? 'primary' : ''
+    return (
+        <div>
+        <h1 className={`${className} font-xl`}> This is CSS </h1>
+        </div>
+    )
+}
+
+
+Inline styling:
+Create Inline.js,
+import React from 'react'
+
+const heading = {
+	fontSize: '72px',
+	color: 'blue'
+}
+
+function Inline() {
+	return (
+	  <div>
+		<h1 style={heading}> Inline </h1>
+	  </div>
+	)
+}
+
+[NOTE: In inline css in react, css keys are written in camel case and values are written as string.]
+
+
+CSS Modules:
+You have to create two files. For eg., if you create appStyles.css then you also have to create appStyles.module.css
+So let's create appStyles.css and appStyles.module.css in src folder.
+In appStyles.css, do
+.error {
+	color: red
+}
+
+In appStyles.module.css, do
+.success {
+	color: green
+}
+
+In App.js,
+import './appStyles.css'
+import styles from './appStyles.module.css'
+
+<div className="App">
+	<h1 className='error'>Error</h1>		=> Getting error class from appStyles.css
+	<h1 className={styles.success}>Success</h1>	=> Getting success class from appStyles.module.css

@@ -1,0 +1,54 @@
+To get the private property in the instance using function:
+function Circle(radius) {
+	this.radius = radius;
+	let color = 'red';
+	this.getColor = function() {
+		return color;
+	}
+}
+
+c = new Circle(20);
+c.getColor(); -> red
+But I don't want to get it as a function, I want to get it as,
+c.color;
+
+For this, we use getter (get)
+function Circle(radius) {
+	this.radius = radius;
+	let color = 'red';
+	Object.defineProperty(this, 'color', {
+		get: function() {
+			return color;
+		}
+	});
+}
+
+c = new Circle(20);
+c.color; -> red
+
+[NOTE: We used Object.defineProperty() because we returned single private property. If we want to return multiple private property, we use Object.defineProperties()]
+
+we used getter to get value of color. But it is read only. If we want to be able to change the value of it, then we have to use setter (set).
+
+function Circle(radius) {
+	this.radius = radius;
+	let location = { x: 1, y: 2 };
+	Object.defineProperty(this, 'location', {
+		get: function() {
+			return location;
+		},
+		set: function(value) {
+			if (!value.x || !value.y)
+				throw new Error("Invalid location");
+
+			location = value;
+		}
+	});
+}
+
+c = new Circle(20);
+console.log(c.radius);
+console.log(c.location);
+c.location = { x: 3, y: 5};
+console.log(c.location);
+c.locatoin = 3; => Invalid location

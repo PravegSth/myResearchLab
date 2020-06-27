@@ -1,0 +1,5 @@
+To handle get or post requests, we have to deal with HTTP. We can use HTTP libraries. There are many HTTP libraries that we can use but we'll be usiog axios. fetch is also a good one, but lets use axios.
+To install the axios library, use following command on terminal,
+npm install axios
+
+See Codeevolution tutorial pls

@@ -1,0 +1,96 @@
+Higher Order Components(HOC) is used to share the common functionality between multiple components.
+Let's say, In one component, we want to have counter handler, that will count each time we click the button. In another component, we want to count each time we hover over a text. Here, in both component, we will create count state, then we do setState for changing it's value. So the functionality is same. Here we can share the functionality so that we dont have repeat the same code in both component.
+
+HOC is a pattern where a function takes a component as an argument and returns a new component.
+Syntax:
+const NewComponent = higherOrderComponent(OriginalComponent)
+
+Create withCounter.js,
+import React from 'react'
+
+const UpdatedComponent = (OriginalComponent) => {
+	class NewComponent extends React.Component {
+		render() {
+		    return <OriginalComponent name="Praveg" />
+		}
+	}
+	return NewComponent
+}
+
+export default UpdatedComponent
+
+
+We have Count.js which will count each time we click the button. So let's import the UpdatedComponent in Count.js
+Count.js,
+import UpdatedComponent from './withCounter'
+
+On the bottom, change the export into following
+export default UpdatedComponent(ClickCounter)
+
+
+We also have HoverCount.js which count each time when we hover over the text. In that file also, do the same.
+import UpdatedComponent from './withCounter'
+
+On the bottom, change the export into following
+export default UpdatedComponent(HoverCount)
+
+
+In the UpdatedComponent, we are also passing the props 'name' with value 'Praveg' so we can share this props in Count.js and HoverCount.js by using {this.props.name}
+
+But, actually we want to share the counter functionality. So let's have the state and setState for count in our NewComponent.
+import React from 'react'
+
+const UpdatedComponent = (OriginalComponent) => {
+	class NewComponent extends React.Component {
+		constructor(props) {
+			super(props)
+			this.state = {
+			    count: 0
+			}
+		}
+
+		increment = () => {
+			this.setState((prevState) => ({
+            		    count: prevState.count + 1
+		        }))
+		}
+
+		render() {
+		    return <OriginalComponent count={this.state.count} increment={this.increment} />
+		}
+	}
+	return NewComponent
+}
+
+export default UpdatedComponent
+
+We have passed the count and increment function from here, so we can delete the constructor and increment function fro Count.js and HoverCount.js
+
+Now, Count.js
+render() {
+	const {count, increment} = this.props   [destructoring the this.props object]
+	return (
+	   <button onClick={increment}> Clicked {count} times </button>
+	)
+}
+
+Now, from the App.js, we are calling Count.js and HoverCount.js. If we pass any props from App.js to these two components lets say name="Praveg", then the props will actually be passed to the UpdatedComponent which is in withCounter.js, so to use the props sent from App.js in the Count.js or HoverCount.js, we have to pass it from the UpdatedComponent.
+
+In the UpdateComponent, do
+render() {
+		    return <OriginalComponent count={this.state.count} increment={this.increment}  {...this.props} />
+	 }
+=> Here we used {...this.props}, now any props sent by App.js will be accessible in the OriginalComponent. So in the Count.js or HoverCount.js, we can access the name prop using {this.props.name}
+
+
+We can also pass props in UpdatedComponent from Count.js or HoverCount.js. Let's say For the Count.js, we want to increase the count by 5 times, and for HoverCount.js, we want to increase the count by 10 times. In the UpdatedComponent, do
+const UpdatedComponent = (OriginalComponent, incrementNumber) => {
+
+And in the setState(), do
+return { count: prevState.count + incrementNumber }
+
+So in the Count.js, while exporting, do
+export default UpdatedComponent(Count, 5)
+
+In the HoverCount.js, do
+export default UpdatedComponent(HoverCount, 10)

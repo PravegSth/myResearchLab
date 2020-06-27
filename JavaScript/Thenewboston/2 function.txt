@@ -1,0 +1,28 @@
+<body>
+
+<script>
+	function funky(){
+		alert("Ouch!!!");
+	}
+
+funky();
+
+</script>
+</body>
+
+=> Since we have called that funky(), as soon as we open the webpage, it will call the funky() and opens the alert box saying Ouch.
+
+
+<body>
+
+<script>
+	function funky(){
+		alert("Ouch!!!");
+	}
+</script>
+
+<from>
+<input type="button" value="touch me" onclick="funky()">
+=> Now when we click the button, the funky() will be called.
+</form>
+</body>

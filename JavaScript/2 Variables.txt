@@ -1,0 +1,98 @@
+In the past we used 'var' keyword to declare variable, but there are some issues with var. So now we use 'let' keyword to declare variable in javascript.
+
+let name;
+console.log(name); => It will print undefined
+
+let name = 'Praveg';
+console.log(name); => It will print Praveg
+
+
+let interestRate = 0.3;
+interestRate = 1; => Here we changed the value of variable
+console.log(interestRate); => 1
+
+We can make a constant variable so that it's value won't change.
+const interestRate = 0.3;
+interestRate = 1; => It will give an error coz we're trying to change the value of constant variable.
+
+
+Types of variables; Primitive Types & Reference Types
+Primitive variables:
+let name = 'Praveg'; // String literal
+let age = 30; // Number literal
+let isApproved = false: // Boolean literal
+let firstName;    OR    let firstName = undefined; 
+let selectColor = null;
+
+[NOTE: In Javascript, there is no interger, float, double and so on. All of them are "number" variable. i.e. let age = 30 (number), let age = 30.456 (number)]
+
+Javascipt is a dynmaic language. Example,
+let name = "Praveg";
+console.log(typeof(name)); => string
+name = 25;
+console.log(typeof(name)); => number
+=> Here, at first name was a string, but later we changed it into a number.
+
+
+Reference Types;
+Object, Array, Function
+
+let selectedColor = null;
+console.log(typeof(selectedColor)) => object
+
+Object: (Dictionary)
+Instead of having let name = "Praveg", age = 30; We can one object.
+let person = {
+	name: 'Praveg',
+	age: 30	
+};
+
+console.log(person); => {name: "Praveg", age: 30}
+console.log(person.name); => "Praveg"
+
+person.name = "John"; => Doted Notation
+person['name'] = "John"; => Bracket Notation
+console.log(person.name); => "John"
+console.log(person['name']); => "John"
+
+Another way:
+person = new Object();
+person.name = "Praveg";
+person.age = 30;
+
+Array: (List)
+let selectedColors = [];
+let selectedColors = ['red', 'blue'];
+console.log(selectedColors[0]); => red
+
+selectedColors[2] = 'green' => We added an item in the array
+selectedColors.push("orange") => We added an item in the last 
+
+selectedColors.pop() => removes the last item
+selectedColors.shift() => removes the first item
+
+selectedColors.unshift(5) => add 5 in the first item
+
+console.log(selectedColors.lenght); => 3
+
+
+Functions:
+function greet() {
+	console.log("Hello World");
+}
+
+greet(); => Hello World
+
+function greet(name) {
+	console.log("Hello " + name);
+}
+
+greet("Praveg");
+[NOTE: name is the parameter, "Praveg" is an argument.]
+
+We can also declare function as below:
+var square = function(number) {
+	return number * number;
+}
+
+console.log(square(2)) -> 4

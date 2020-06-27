@@ -1,0 +1,80 @@
+sort():
+array13 = [1,2,3,4,10,20,30,40];
+array13.sort();  => It will not sort as we want because it gives following result,
+array13 = [1,10,2,20,3,30,4,40]
+
+so, we need to create a compare function and return the value,
+
+array13 = [4,3,2,1,10,20,30,40];
+function sortNum(a, b) {
+	return a-b;
+}
+
+array13.sort(sortNum);
+document.write(array13) => [1,2,3,4,10,20,30,40]
+
+[NOTE: I know you are confused as fuck, but just memorize it, that's how tutorial sorted the array in the video.]
+
+If you want to sort in descending order, make one change in the fuction like this,
+function sortNum(a, b) {
+	return b-a;   => Now, when sort() calls this function, we'll get descending order
+}
+
+Now, to sort the alphabets.
+var array12 = ['Jack', 'Jill', 'Corey', 'Pete', 'anne'];
+function sortAlpha(a, b) {
+	var aLower = a.toLowerCase();
+	bar bLower = b.toLowerCase();
+	if(aLower < bLower) return -1;
+	if(aLower > bLower) return 1;
+	return 0;
+}
+
+array12.sort(sortAlpha)
+document.write(array12) => ['anne', 'Corey', 'Jack', 'Jill', 'Pete']
+
+
+Now, let's sort the Array of Object:
+array13 = [
+	{
+		first: 'Joe';
+		last: 'Smith';
+	},
+	{
+		first: 'Anne';
+		last: 'Smith';
+	},
+	{
+		first: 'Tom';
+		last: 'Doe';
+	},
+	{
+		first: 'Anne';
+		last: 'Doe';
+	}
+];
+now, we want to sort it based on the first name. so we want to print,
+Anne Doe, Anne Smith, Joe Smith, Tom Doe
+If the first name are same, then we want to sort those based on last name
+so, let's create the compare function,
+
+function sortNames(a, b) {
+	var aFirst = a.first.toLowerCase();
+	var bFirst = b.first.toLowerCase();
+	var aLast = a.last.toLowerCase();
+	var bLast = b.last.toLowerCase();
+	if(aFirst == bFirst){
+		if(aLast < bLast) return -1;
+		if(aLast > bLast) return 1;
+		return 0;	
+	}
+	if(aFirst < bFirst) return -1;
+	if(aFirst > bFirst) return 1;
+	return 0;
+}
+
+array13.sort(sortNames);
+
+for(var i=0; i<array13.length; i++){
+	document.write(i+1 + ': ' + array13[i].first + ' ' + array13[i].last + '<hr>');
+}

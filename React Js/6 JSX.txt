@@ -1,0 +1,46 @@
+JSX (JavaScript XML) is an extenstion to the JS language syntax. We can write XML-like code for elements and components. JSX tags have a tag name, attributes and children.
+
+We don't actually need JSX to write React applications, but JSX makes our react code simpler and elegant.
+
+Lets create a JSX version of component, Inside components folder, create Hello.js, and do
+import React from 'react'
+
+const Hello = () => {
+	return (
+		<div>
+		<h1>Hello Praveg</h1>		[All the html code we write inside return() is JSX]
+		</div>
+	)
+}
+export default Hello
+
+
+in App.js, do
+import Hello from './components/Hello'
+
+<div>
+	<Hello />
+</div>
+
+Now, let's create the same component without JSX,
+Inside Hello.js, do
+const Hello = () => {
+	return React.createElement('div', null, React.createElement('h1', null, 'Hello Praveg'))
+
+	=> In React.createElement, 1st parameter is the <tag> name as a string, 2nd parameter is any additional properties, 3rd parameter is the content that we want inside the <tag>.Here, since we want to include <h1> tag inside <div>, we need to have React.createElement for <h1> tag as well, so in the third parameter we create another React.createElement for <h1> tag.
+
+	let's say we want to have id and class property in <div>,
+	return React.createElement('div', {id: 'hello', className: 'dummy'}, React.createElement('h1', null, 'Hello Praveg'))
+
+	[NOTE: In React, class keyword is reserved for creating classes, so we use className to define css class.]
+
+}
+
+You can see the difference, using JSX was way more simpler and elegant. JSX uses html syntax format and it automatically calls the React.createElement() function. That's why we have to import React each time we create components.
+
+Difference in keyword between HTML and JSX:
+HTML		JSX
+class		className
+for		htmlFor
+onclick		onClick
+tabindex	tabIndex

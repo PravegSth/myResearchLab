@@ -1,0 +1,17 @@
+Hide the details and show the essentials.
+
+function Circle(radius) {
+	this.radius = radius;
+	let color = 'red'; => We made the color private property of Circle
+	this.useColor = color;
+}
+
+c = new Circle(20);
+console.log(c.radius); -> 20
+console.log(c.color); -> undefined (Because color is a private member or local member)
+console.log(c.useColor) -> red
+
+c.color = 'pink';
+console.log(c.color); -> pink
+console.log(c.useColor) -> red
+

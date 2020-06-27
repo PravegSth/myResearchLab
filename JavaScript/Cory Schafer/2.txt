@@ -1,0 +1,75 @@
+toString():
+var array6 = ['This',1,'Time'];
+var string6 = array6.toString();
+doucment.write(string6) => This,1,Time
+
+join():
+var string6 = array6.join('-')
+document.write(string6) => This-1-Time
+
+forEach():
+var array7 = [1,2,3,4,5,6,7,8,9];
+function timesTen(element, index, array) {
+	array[index] = element * 10;
+}
+=> Here, element takes current element, index takes current and array takes the whole array that call this function. You can give any parameter name, but the order is elementOfArray, indexOfElement, theMainArray
+
+array7.forEach(timesTen);
+document.write(array7.join(', ')); => 10, 20, 30, 40, 50, 60, 70, 80, 90
+
+Another example:
+var array7 = [
+	{
+		name: 'Corey';
+		age: 28;
+	},
+	{
+		name: 'John';
+		age: 52;
+	},
+	{
+		name: 'Steve';
+		age: 36;
+	}
+];
+
+function listPeople(element, index, array) {
+	document.write("Person" + (index+1));
+	document.write("<br>Name: " + element.name);
+	document.write("<br>Age: " + element.age + "<br><hr>");
+}
+
+array7.forEach(listPeople);
+=> It will print the following:
+Person 1
+Name: Corey
+Age: 28
+
+Person 2
+Name: John
+Age: 52
+
+Person 3
+Name: Steve
+Age: 36
+
+
+reverse():
+var array8 = [0,1,2,3,4,5,6,7,8,9];
+array8.reverse();
+document.write(array8.toString()); => 9,8,7,6,5,4,3,2,1,0
+
+
+concat():
+var array1 = ['a','b','c'];
+var array2 = ['d','e','f'];
+
+var arrayConcat = array1.concat(array2);
+document.write(arrayConcat) => ['a','b','c','d','e','f']
+
+Another example:
+var arrayFirst = ['a','b','c'];
+var arraySecond = arrayFirst.concat(1,2,3,['d','e','f']);
+document.write(arraySecond) => ['a','b','c',1,2,3,['d','e','f']]
+
+

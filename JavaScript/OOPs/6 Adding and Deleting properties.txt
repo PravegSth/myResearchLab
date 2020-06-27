@@ -1,0 +1,18 @@
+function Circle(radius) {
+	this.radius = radius;
+	this.draw = function() {
+		console.log('draw');
+	}
+}
+const circle = new Circle(1);
+
+Adding a property:
+circle.location = "center-location"; => Here we added a property of circle which is an instance of Circle.
+
+We can also do
+circle['location'] = "center-location";
+
+Deleting a property:
+delete circle.location; OR
+delete circle['location'];
+

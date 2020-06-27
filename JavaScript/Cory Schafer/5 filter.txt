@@ -1,0 +1,44 @@
+filter():
+var array14 = [86, 28, 19, 4, 21, 25, 13, 52]
+function numOver(element, index, theArray) {
+	return element > 20;
+}
+
+var flteredArray = array14.filter(numOver)
+document.write(filteredArray) => [86, 28, 21, 25, 52]
+=> We got those elements that are greater than 20
+
+To get elements greater than 20,
+function numOver(element, index, theArray) {
+	return element < 20;
+}
+var flteredArray = array14.filter(numOver)
+document.write(filteredArray) => [19, 4, 13]
+
+
+Filtering the Object:
+array14 = [
+	{
+		name: 'Corey',
+		age: 28
+	},
+	{
+		name: 'John',
+		age: 52
+	},
+	{
+		name: 'Steve',
+		age: 36
+	}
+]
+
+let's make a function to pass only those objects with age over 30.
+function filterAge(element) {
+	return element.age > 30;
+}
+
+var filteredArray = array14.filter(filterAge);
+
+for(var i=0; i<filteredArray.length; i++) {
+	document.write(filteredArray[i].name + ', ' + filteredArray[i].age + '<br>');
+}

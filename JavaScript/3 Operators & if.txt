@@ -1,0 +1,36 @@
+let x = 6;
+let y = "6";
+
+x == y -> ture [coz it only verifies the value]
+x === y -> false [coz it also verifies the data type along with the value]
+
+and is &&
+or is ||
+not is !
+
+
+if else statement:
+var x = 5;
+
+if (x==5) {
+	console.log('True');
+}
+else if (x<5){
+	console.log('Less than five');
+}
+else {
+	console.log('False');
+}
+
+
+var age = 30;
+if (age > 20) {
+	console.log("Not a teen anymore!");
+}
+else {
+	conosle.log("Teen!");
+}
+
+We can do the same thing on one line using ternary operator like this,
+age > 20 ? console.log("Not a teen anymore!") : console.log("Teen!");
+

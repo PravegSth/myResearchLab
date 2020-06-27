@@ -1,0 +1,16 @@
+function doSomething(){
+	document.write("Tuna");
+}
+
+setInterval("doSomething()", 1000);
+=> It will run doSomething() every 1000 milisecond i.e. 1 second, So every second it will print Tuna on the webpage.
+
+Let's create a clock,
+function printTime(){
+	var now = new Date();  => Date() gives date and time
+	var hours = now.getHours();
+	var mins = now.getMinutes();
+	var seconds = now.getSeconds();
+	document.write(hours+":"+mins+":"+seconds+"<br/>");
+}
+setInterval("printTime()", 1000);

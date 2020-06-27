@@ -1,0 +1,34 @@
+We rarely use forwarding refs.
+Forwarding Refs is Automatically passing the Refs on the child component.
+Let's create FRInput.js,
+const FRInput = React.forwardRef((props, ref) => {
+	return (
+		<div>
+			<input type="text" ref={ref} />
+		</div>
+	)
+})
+
+create FRParentInput.js,
+class FRParentInput extends Component {
+	constructor(props) {
+		super(props)
+		this.inputRef = React.createRef()
+	}
+
+	clickHandler = () => {
+		this.inputRef.current.focus()
+	}	
+
+	render() {
+		return (
+		   <div>
+			<FRInput ref={this.inputRef} />
+			<button onClick={this.clickHandler}> Focus Input </button>
+		   </div>
+		)
+	}
+}
+
+Apps.js,
+<FRParentInput />

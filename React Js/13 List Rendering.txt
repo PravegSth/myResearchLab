@@ -1,0 +1,76 @@
+We can use map() for list rendering.
+
+create NameList.js
+function NameList() {
+	const names = ["Bruce", "Clark", "Diana"]
+	const ListOfName = names.map(name => <h2>{name}</h2>)
+	return <div>{ListOfName}</div>
+}
+
+App.js,
+<NameList />
+
+On the above example, we created the list of strings. Let's create the list of objects.
+function NameList() {
+	const persons = [
+		{
+			id: 1,
+			name: 'Bruce',
+			age: 30,
+			skill: 'React'
+		},
+		{
+			id: 2,
+			name: 'Clark',
+			age: 25,
+			skill: 'Angular'
+		},
+		{
+			id: 2,
+			name: 'Diana',
+			age: 38,
+			skill: 'Node'
+		}
+	]
+	const ListOfPerson = persons.map(person => <h2>I am {person.name}. I am {person.age} years old and I know {person.skill}</h2>)
+	return <div>{ListOfPerson}</div>
+}
+
+=>It is also recommended that while rendering list of items, we should also provide key to uniqely identify the elements. key must be unique for each element. so we cand do,
+const ListOfPerson = persons.map(person => <h2 key={person.id}>I am {person.name}. I am {person.age} years old and I know {person.skill}</h2>)
+	return <div>{ListOfPerson}</div>
+}
+
+=> Here, In the map function, there is a lot of JSX code. So the recommended way is to refactor the JSX code in a seperate component. So create Person.js and do
+function Person({person}) {  => here we are receiving the person prop that we'll send from NameList.js
+	return (
+	  <div>
+		<h2>I am {person.name}. I am {person.age} years old and I know {person.skill}</h2>
+	  </div>
+	)
+}
+
+In the NameList.js,
+change the code in cosnt ListOfPerson,
+const ListOfPerson = persons.map(person => <Person person={person} />)
+return <div>{ListOfPerson}</div>
+
+We can also send the key to uniquely define each element.
+const ListOfPerson = persons.map(person => <Person key={person.id} person={person} />)
+return <div>{ListOfPerson}</div>
+
+
+Index as key:
+While listing the object items, we used id as the key, but while listing the string items like
+const names = ["Bruce", "Clark", "Diana"]
+We don't have id for the above elements. So we can use their index as an id, since index of each element is unique.
+function NameList() {
+	const names = ["Bruce", "Clark", "Diana"]
+	const ListOfName = names.map((name, index) => <h2 key = {index}>{name}</h2>)
+	return <div>{ListOfName}</div>
+}
+
+Using index as key is very critical. You should only use index as key when all the following conditions are true:
+1. The item in your list do not have a unique id
+2. The list is a static list and will not change
+3. The list will never be reordered or filtered.

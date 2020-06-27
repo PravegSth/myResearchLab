@@ -1,0 +1,90 @@
+Create Form.js,
+class Form extends Component {
+	constructor(props) {
+	   super(props)
+
+	   this.state = {
+		username: ''
+	  }
+	}
+
+	handleUsernameChange = (event) => {
+		this.setState({
+			username: event.target.value		[event.target.value receives the value of that field]
+		})
+	}
+	
+	render() {
+	  return (
+		<form>
+		  <div>
+	   		<label>Username</label>
+			<input type="text" value={this.state.username} onChange={this.handleUsernameChange} />
+			=> Here if we don't provide onChange, then we cannot type anything in the form, because it's value is contolled by the state 'username' which is empty string. 
+		  </div>
+		</form>
+	  )
+	}
+}
+
+In App.js,
+<div className = "App">
+	<Form />
+</div>
+
+In the form, let's add Description and Country along with submit button.
+class Form extends Component {
+    constructor(props) {
+        super(props)
+        this.state = {
+            username: '',
+            desc: '',
+            country: "UK"
+        }
+    }
+
+    handleUsernameChange = (event) => {
+        this.setState({
+            username: event.target.value
+        })
+    }
+
+    handleDescChange = (event) => {
+        this.setState({
+        desc: event.target.value
+        })
+    }
+
+    handleCountChange = (event) => {
+        this.setState({
+            country: event.target.value
+        })
+    }
+
+    handleSubmit = (event) => {
+        alert(`${this.state.username} ${this.state.country}`)
+        event.preventDefault()
+	=> When we hit submit button, the page will refresh and all the input will lost. So event.preventDefault() will not let the page refresh, so there will still be those inputs that we type.
+    }
+
+    render(){
+        return (
+            <div>
+                <form onSubmit={this.handleSubmit}>
+                    <label for="username">Username</label>
+                    <input type="text" name="username" value={this.state.username} onChange={this.handleUsernameChange} /> <br />
+                    <label for="description">Description</label>
+                    <input type = "textarea" name="description" value={this.state.desc} onChange={this.handleDescChange} /> <br />
+                    <label for="country">Country</label>
+                    <select name="country" value={this.state.country} onChange={this.handleCountChange}>
+                        <option>Nepal</option>
+                        <option>China</option>
+                        <option>USA</option>
+                        <option>UK</option>
+                    </select>
+                   <p> <input type="submit" value="Submit" /> </p>
+                </form>
+            </div>
+        )
+    }
+}

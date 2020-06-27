@@ -1,0 +1,24 @@
+Inside components, create Welcome.js, and do
+import React, { Component } from 'react'   => Componenet is the class from react
+
+class Welcome extends Component {
+	render() {
+		return <h1>Class Component</h1>
+	}
+}
+export default Welcome
+
+Go to App.js, and do
+import Welcome from './components/Welcome'
+
+<div className="App">
+<Greet />   => It will get elements from Greet i.e. functional component
+<Welcome />  => It will get elements from Welcome i.e. class component
+</div>
+
+
+If you can create a particular component with both functional and class component, always go for functional component. In functional component, you don't have to deal with 'this' keyword, you don't have to deal with states of component.
+	class component has more feature. Here, components maintain their own private data known as state, it contains complex UI login. It provides lifecycle hooks.
+
+[NOTE: Hooks has been updated. 
+Now, we can use state and other React features without writing a class, so we can have state and lifecycle hook in functional component as well.]

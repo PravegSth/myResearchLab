@@ -1,0 +1,13 @@
+<body>
+<script>
+var f="praveg";
+var l="sth";
+if ((f=="praveg") && (l=="sth")){
+	document.write("Good Job");
+}
+else{
+	document.write("Fuck you");
+}
+
+</script>
+</body>

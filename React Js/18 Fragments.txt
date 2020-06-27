@@ -1,0 +1,44 @@
+create FragmentDemo.js, and do
+function FragmentDemo() {
+	return (
+		<div>
+			<h1> Fragment Demo </h1>
+			<p> This is Fragment Demo </p>
+		</div>
+	)
+}
+
+=> Here we wrapped the texts inside <div> </div>. So in the browser, we'll have one extra <div> tag. So we can use fragment to remove that extra <div> tag. so do this,
+function FragmentDemo() {
+	return (
+		<React.Fragment>
+			<h1> Fragment Demo </h1>
+			<p> This is Fragment Demo </p>
+		</React.Fragment>
+	)
+}
+
+We can also pass 'key' parameter on <React.Fragment> tag. When we use map() to render the list of item, we have to pass key, so we can pass that key with the <React.Fragment> tag.
+return (
+	<React.Fragment>
+	  {
+		items.map( item => (
+		   <React.Fragment key={item.id}>
+			<h1>Title</h1>
+			<p>{item.title}</p>
+		   </React.Fragment>
+		))
+	  }	
+)
+
+
+We can replace <React.Fragment> with <> </>. So we can do,
+function FragmentDemo() {
+	return (
+		<>
+			<h1> Fragment Demo </h1>
+			<p> This is Fragment Demo </p>
+		</>
+	)
+}
+But when we use <>, we cannot pass key parameter.

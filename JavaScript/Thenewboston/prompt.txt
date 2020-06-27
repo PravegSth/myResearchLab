@@ -1,0 +1,9 @@
+<body>
+<script>
+var name = prompt("Enter your name: ", "");
+document.write("Hello " + name);
+</script>
+</body>
+=> It will open the prompt box asking for name, after you enter your name, it will display Hello with your name.
+If you want to add default value, then you can do,
+var name = prompt("Enter your name: ", "unknown"); => It will take unknown as default value

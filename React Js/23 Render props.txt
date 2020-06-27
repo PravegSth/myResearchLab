@@ -1,0 +1,71 @@
+Render props is also used for sharing common functionality just like HOC(Higher Order Components). Render prop is a technique for sharing code between React components using a prop whose value is a function.
+
+Creae User.js,
+class User extends Component {
+	render() {
+	  return (
+		<div>
+		   {this.props.name}
+		</div>
+	  )
+	}
+}
+
+App.js,
+<User name="Praveg" />
+
+Instead of passing the string "Praveg" let's pass the function that returns the string "Praveg".
+App.js,
+<User name={ () => "Praveg"} />
+
+now, in the User.js, instead of {this.props.name}, we'll do {this.props.name()}
+
+We can add parameters to the function as well,
+App.js,
+<User name={ (isLoggedIn) => isLoggedIn ? "Praveg" : "Guest" } />
+=> Now, if isLoogedIn is True, it will pass Praveg else it will pass Guest.
+
+User.js,
+{this.props.name(true)} => It will give Praveg
+{this.props.name(false)} => It will give False
+
+We can change the name of the props from 'name' to 'render'
+
+Now, we'll share the functionality of counting using render props pattern.
+Create Counter.js,
+class Counter extends Component {
+	render() {
+	
+	make constructor for count and increment coutn function 
+	
+	return (
+		<div>
+			{this.props.render(this.state.count, this.increment)}
+		</div>
+	)
+	}
+}
+
+App.js,
+<Counter 
+  render={ (count, increment) => (
+     <Count count={count} increment={increment} />
+  )}
+/>
+<Counter 
+  render={ (count, increment) => (
+     <HoverCount count={count} increment={increment} />
+  )}
+/>
+
+Count.js, delete the state and setState for count
+render() {
+	const { count, increment } = this.props
+	return <button onClick={increment}>Clicked {count} times</button>
+}
+
+HoverCount.js, delete the state and setState for count
+render() {
+	const { count, increment } = this.props
+	return <h2 onMouseOver={increment}>Hovered {count} times</h2>
+}

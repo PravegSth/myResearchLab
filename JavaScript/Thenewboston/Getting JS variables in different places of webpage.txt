@@ -1,0 +1,17 @@
+Getting javaScript variable whereever you like in the webpage:
+main.js,
+var me = "Praveg";
+var you = "Bucky";
+
+html file,
+You can import the javaScript file either in the <head> tag or in the <body> tag.
+<body>
+<script src="main.js">
+Hello, I am
+<script> document.write(me) </script>
+And you are
+<script> document.write(you) </script>
+</body> 
+=> This is print Hello, I am Praveg And you are Bucky
+
+[NOTE: If we import the javaScript file at the end of the <body> tag, then it cannot print those variables.]

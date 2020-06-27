@@ -1,0 +1,29 @@
+onClick:
+<body>
+	<form>
+		<input type="button" value="Touch me" onClick="alert('You touched me');" >
+	</form>
+</body>
+=> after the onClick, you can give the javaScript code. We have gien alert. When you click on "Touch me" button, it will give you alert. You can add multiple javaScript code on that. eg.
+<input type="button" value="Touch me" onClick="alert('You touched me'); alert('Again');" >
+=> Now, after one alert, it will give you another alert.
+
+onMouseOver:
+<a href="http://youtube.com" onMouseOver="alert('You Hover over me');"> Youtube </a>
+=> When you hover over thet Youtube link, it will display the alert.
+
+onMouseOut:
+<a href="http://youtube.com" onMouseOut="alert('Hey come back');"> Youtube </a>
+=> When you touch it nothing happends, but as soon as you move your mouse away from it, it will display alert.
+
+onLoad:
+<body onLoad="alert('You werbsite is loaded');">
+Hey World
+</body>
+=> The alert will be displayed as soon as our website is loaded.
+
+onUnload:
+<body onUnload="alert('Goodbye');">
+Hey World
+</body>
+=> The alert will be displayed as soon as you close your website. [It's not working on my browser though]

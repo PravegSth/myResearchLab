@@ -1,0 +1,42 @@
+constructor(props)
+=> special function that will get called whenever a new component is create. Used for initializing state, binding the event handlers. It should not do side effects eg. we should not send HTTP requests from constructor.
+
+static getDerivedStateFromProps(props, state)
+=> rarely used.
+
+render()
+=> It is the required method in class component. Here, we read props and state and return JSX.
+
+componentDidMount()
+=> It is involed immediately after a component and all its children components have been rendered to the DOM. It is the perfect place to do side effects eg. interact with the DOM or perform any ajax calls to load data.
+
+
+Create LifecycleA.js in component, and do
+class LifecycleA extends Component {
+	constructor(props) {
+		super(props) {
+		 this.state = {
+  			name: 'Praveg'
+		 }
+		}
+	}
+
+	state getDerivedStateFromProps(props, state) {
+		=> this method will return either a new state or null
+		return null
+	}
+
+	componentDidMount() {
+		console.log('componentDidMount')
+	}
+
+	render() {
+	   return <div> Liecycle A </div>
+	}
+}
+
+NOTE: Ther order of method execution:
+constructor 
+getDerivedStateFromProps
+render
+componentDidMount

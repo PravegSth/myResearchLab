@@ -1,0 +1,36 @@
+for loop:
+
+for (var x = 1; x <= 10; x++)
+{
+	console.log(x); => prints from 1 to 10
+}
+
+
+var names = ["George", "Margaret", "Sean"];
+for (var y = 0; y < names.length; y++)
+{
+	console.log(names[y]); => prints all the names
+}
+
+
+do while loop:
+do while loop runs atleast once even if the condition is not meet.
+
+var names = ["George", "Margaret", "Sean"];
+var x = 0;
+
+do {
+	console.log(names[x]);
+	x++;
+} while (x < names.length);
+
+
+while loop:
+
+x = 0;
+
+while (x < 5) 
+{
+	console.log(x); => prints from 0 to 4
+	x++;
+}

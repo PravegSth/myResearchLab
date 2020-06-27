@@ -1,0 +1,37 @@
+In javascript, there is no concept of class. We create the instance of the object using 2 methods;
+1. Factory Function
+function createCircle(radius) {
+	return {
+		radius: radius,
+		draw: function() {
+			console.log('draw');
+		}
+	};
+}
+const circle = createCircle(1);
+
+2. Constructor Function
+function Circle(radius) {
+	this.radius = radius;
+	this.draw = function() {
+		console.log('draw');
+	}
+}
+const circle = new Circle(1);
+
+=> Developers prefer the Constructor Function method to create instance, but you should know about both ways.
+
+
+function Person(fname, lname){
+	this.fname = fname;
+	this.lname = lname;
+	this.greeting = function(){
+		console.log("Hello Mr. " + this.fname + ' ' + this.lname);
+	}
+}
+
+let person1 = new Person("Praveg", "Shrestha");
+person1.greeting();
+
+let person2 = new Person("Jaivik", "Shrestha");
+person2.greeting();

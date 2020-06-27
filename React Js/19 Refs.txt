@@ -1,0 +1,67 @@
+Refs allow us to access the DOM element directly. For eg., we want to focus our cursor in the input field.
+Create RefsDemo.js,
+class RefsDemo extends Component {
+	constructor(props) {
+		super(props)
+		this.inputRef = React.createRef()
+	}
+	
+	componentDidMount() {
+		this.inputRef.current.focus()
+	}
+	
+	render() {
+		return (
+			<div>
+				<input type="text" ref={this.inputRef} />
+			</div>
+		)
+	}
+}
+
+here,
+this.inputRef.current.value = the value of that input field
+
+
+Refs with Class components:
+create Input.js,
+class Input extends Component {
+	constructor(props) {
+		super(prosp)
+		this.inputRef = React.createRef()
+	}
+
+	focusInput() {
+		this.inputRef.current.focus()
+	}
+	
+	render() {
+		return (
+			<div> <input type="text" ref={this.inputRef} /> </div>
+		)
+	}
+}
+
+Create FocusInput.js [It will be parent component of Input.js]
+class FocusInput extends Component {
+	constructor(props) {
+		super(props)
+		this.componentRef = React.createRef()
+	}
+
+	clickHandler = () => {
+		this.componentRef.current.focusInput()
+	}
+
+	render() {
+		return (		
+			<div>
+			     <Input ref={this.componentRef} />
+			     <button onClick={this.clickHandler}> Focus Input </button>
+			</div>
+		)
+	}
+}
+
+Apps.js
+<FocusInput />

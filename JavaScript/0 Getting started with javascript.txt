@@ -1,0 +1,21 @@
+We can run javascript on any web browser, but we want to be able to see the output of javascript in the text editor as well instead of opening web broswer everytime.
+
+Open google, search for node.js and download it.
+
+For Javascript, we'll be using Sublime Text editor. Sublime text has a build system for different languages. i.e. If we want to code in python, we have python build system; if we want to code in java, we have java build system. Likewise for the javascript, we must have a javascript build system. That's why we downloaded node.js so that we can create a javascript build system in sublime text.
+
+Every built system is described on JSON file with .sublime-build extension. To create new one go to Tools > Build System > New Build System… If you are mac OS user, copy and paste this bit of code:
+{
+  "cmd": ["/usr/local/bin/node", "$file"],
+  "selector": "source.js"
+}
+
+Windows user:
+{
+  "cmd": ["C:/Program Files/nodejs/node.exe", "$file"],
+  "selector": "source.js"
+}
+
+Save this file as a JavaScript.sublime-build in “User” directory inside Sublime Text settings folder.
+
+Now, Tools > Build System => You will see JavaScript. Select it and now you can run the javascript code in Sublime text with the output.

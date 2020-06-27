@@ -1,0 +1,55 @@
+We created Greet.js which returns Hello Praveg. Let's modify it so that it takes the name parameter and returs Hello to that particular name.
+
+In the App.js, inside <div>, do
+<Greet name="Bruce" heroName="Batman" />
+<Greet name="Clark" heroName="Superman" />
+<Greet name="Diana" heroName="Wonder Woman" />
+
+inside Greet.js, do
+const Greet = (props) => {
+	return <h1>Hello {props.name} a.k.a {props.heroName}</h1>
+}
+[NOTE: you can use any name in place of props, but the convention is to use props]
+
+Now, in the browser it will print,
+Hello Bruce a.k.a Batman
+Hello Clark a.k.a Superman
+Hello Diana a.k.a Wonder Woman
+
+
+If you don't know what property is being passed, you can simply use {props.children}. children is the built-in keyword. If some argument is being passed, then it renders it's value otherwise it renders nothing. so inside Greet.js, you can do this
+const Greet = (props) => {
+	return (
+		<div>
+			<h1>Hello {props.name} a.k.a {props.heroName}</h1>	
+			{props.children}
+		</div>
+	)
+}
+
+[NOTE: Since we are returning multiple lines, we put () in return. When you are returning multiple lines, we also need a wrapper that wraps all the codes, that's why we put <div> and wrapped all the codes inside <div>]
+
+in App.js inside <div>,
+<Greet name="Clark" heroName="Batman">
+<p> Fast Mr. Crow </p>    => {props.children} basically represents anything written between <Greet> </Greet>.
+</Greet>
+
+
+Now, let's pass the property in class component. In class component, we use this.props.property_Name.
+In the App.js inside <div>,
+<Welcome name="Bruce" heroName="Batman" />
+<Welcome name="Clark" heroName="Superman" />
+<Welcome name="Diana" heroName="Wonder woman" />
+
+in the Welcome.js,
+class Welcome extends Component {
+	render() {
+		return <h1>Welcome {this.props.name} a.k.a {this.props.heroName}</h1>
+	}
+}
+
+If you want to pass number as props, you need to enclise it with {}. For eg., if you want to pass 5 as a prop in Welcome.js, then you do
+<Welcome number={5} />
+
+
+props are immutable i.e. we cannot change the value of props. Eg., we passed <Greet name="Clark">. So the prop "name" will be Clark. In the Greet.js, we cannot do props.name = "Mark" coz props are immutable.

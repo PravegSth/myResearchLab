@@ -1,0 +1,11 @@
+Associative Array is Replacing Array index with words.
+<script>
+
+var bucky = new Array();
+bucky["color"] = "blue";
+bucky["food"] = "chips";
+
+document.write("bucky's favorite food is " + bucky["food"]);
+=> bucky's favorite food is chips
+
+</script>
