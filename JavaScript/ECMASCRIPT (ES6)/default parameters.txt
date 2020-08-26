@@ -1,0 +1,8 @@
+function greet(name = "Hero") {
+	console.log("Hi" + name);
+}
+
+=> Here, the default paramenter for name is "Hero". While calling this function, if we give some argument then it takes our argument as the value for name, but if we don't give any argument, then the name will be "Hero" by default.
+
+greet("Praveg") => Hi Praveg
+greet() => Hi Hero

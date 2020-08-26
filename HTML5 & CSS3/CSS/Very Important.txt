@@ -1,0 +1,20 @@
+When you use any tag like <span> or anything else, if you give width, it will not be appiled on the tag. To apply width in the tag, you must give display style to it.
+Eg.
+main.css,
+span{
+	width: 200px;
+	background: red;
+}
+
+html,
+<span> Hello </span>
+=> Here, we expect that the background color for the Hello must be red covering the 200px width. But it will not cover 200px, it will only cover the width of the text Hello, so we must give display attribute in the css. If you want other element after <span> to be displayed on the next line, then give display: block else give display: inline-block
+
+span{
+	width: 200px;
+	background: red;
+	display: inline-block;
+}
+
+<span>Hello</span>
+=> now it will cover 200px width and color it red.

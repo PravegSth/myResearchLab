@@ -1,0 +1,19 @@
+Template string is similar to regular string, but has some cool features. template string is not written within ' ' or " ", it is written within ` ` which is below esc key.
+
+var temp = `Hello, My name is praveg.`;
+console.log(temp);  => Hello, My name is praveg.
+
+template strings are displayed in the same format as we type them.
+var temp = `Hello,
+	    My name is praveg.`;
+console.log(temp); => Hello,
+		      My name is praveg.
+
+It is also like a fstring in python. For eg.,
+function Greet(name, age){
+	console.log("My name is " + name + "and my age is " + age);
+	=> Here we had to seperate the text and the variable using +, but usgin template string we don't have to
+
+	conolse.log(`My name is ${name} and my age is ${age}`);
+}
+

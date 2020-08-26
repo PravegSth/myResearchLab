@@ -1,0 +1,46 @@
+We use @media queries in css to make webiste responsive. We write the css code inside the @media query.
+You might put this code in the html head section to make media query work.
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+body{
+	color: red;
+}
+
+.title {
+	color: green;
+}
+
+@media (max-width: 500px) {
+	body{
+		color: blue;
+	}
+}
+=> here, until the max width of webpage is 500px, the color of text will be blue, but when the width is more than 500px, the color will be red.
+
+@media (orientation: landscape) {
+	.title{
+		color: yellow;
+	}
+}
+=> When the wepage is landscape i.e. width is more than height, the title color will be yellow, otherwise green.
+
+@media (orientation: portrait) {
+	.title {
+		color: orange;
+	}
+}
+=> When the webpage is in portrait mode, the title color will be orange.
+
+@media (orientation: landscape) and (max-width: 500px) {
+	.title{
+		color: yellow;
+	}
+}
+=> When the webpage is landscape and the max-width is 500px, only then title color will be yellow.
+
+@media (orientation: landscape), (max-width: 500px) {
+	.title{
+		color: yellow;
+	}
+}
+=> When the webpage is landscape OR the max-width is 500px, then title color will be yellow.

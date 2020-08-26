@@ -1,0 +1,57 @@
+Download the postgres for Windows or you can download postgres app for Mac if you are in mac.
+Install the database on your computer.
+
+Create a shortcut in desktop for "SQL Shell(psql)" and "pgAdmin" which got installed from the installation.
+pgAdmin is the GUI client for postgres and SQL Shell(psql) is Terminal for the commands for postgres.
+
+Open psql,
+It will first ask for Server, If you are connecting to remote server, you give the url or ip of that server here, but now we just want to use our localserver, so press Enter.
+"postgres" is the default database, so press Enter again to use the postgres database.
+Default port for postgres is 5432, so again press Enter.
+Default username is postgres, press Enter.
+Type password which you created while installing.
+
+(In MAC or Linux, you have to add the path for the postgres to use the psql command. Then you can type psql to in the terminal to open psql shell in the MAC or Linux.)
+
+In the shell,
+\l => It will show the list of databases
+
+To create database named test,
+CREATE DATABASE test;
+
+Now we can connect to test database.
+
+[In Windows, it asks you for server, database etc., but in mac or linux, you have to manually type like follows:
+psql -h localhost -p 5432 -U username test 
+OR, you can first type psql to go to psql shell and type \c test. It will connect you to test database, if you type \c postgres, it will switch to postgres database]
+
+
+To delete database,
+DROP DATABASE test;
+
+To create table,
+CREATE TABLE table_name (
+	Column_name data_type constraints_if_any
+);
+
+CREATE TABLE person (
+	id INT,
+	first_name VARCHAR(50),
+	last_name VARCHAR(50),
+	gender VARCHAR(6),
+	date_of_birth DATE
+);
+
+\d => It will show description of the database including tables
+\d person => It will show description of person table
+
+Let's add some constraints.
+CREATE TABLE person (
+	id BIGSERIAL NOT NULL PRIMARY KEY,
+	first_name VARCHAR(50) NOT NULL,
+	last_name VARCHAR(50) NOT NULL,
+	gender VARCHAR(6) NOT NULL,
+	date_of_birth DATE NOT NULL
+);
+
+BIGSERIAL is for auto increment integers.

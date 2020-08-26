@@ -1,0 +1,77 @@
+In views.py, do
+
+from .models import *
+
+def store(request):
+	products = Product.objects.all()
+	context = {'products': products}
+	return render(request, 'store/store.html', context)
+
+In store.html, in the proper tags, do
+{% for product in products %}
+	<div class="col-lg-4">
+		<img class="thumbnail" src="{% static 'images/placeholder.png' %}">
+		<div class="box-element product">
+		<h6>{{ products.name }}</h6>
+		<hr>
+		<button class="btn btn-outlne-secondary add-btn">Add to Cart</button>
+		<a class="btn btn-outline-success" href="#">View</a>
+		<h4 style="display: inline-block; float: right"> ${{product.price|floatformat:2}}</h4>
+		</div>
+	</div>
+{% endfor %}
+
+
+We haven't given image field in Product model, but we will add the image field now. But we also need to install Pillow for that. 
+image = models.ImageField(null=True, blank=True)
+
+then,
+pip install pillow
+python manage.py makemigrations
+python manage.py migrate
+Go to models.py, in Product model, add
+
+go to settings.py
+After STATICFILES_DIR, add
+MEDIA_ROOT = os.path.join(BASE_DIR, 'static/images')
+[NOTE: putting the media files in statci folder is bad practice, you can change your media root to some other url eg. MEDIA_ROOT = os.path.join(BASE_DIR, 'media/images')]
+[But, for now let's put it in static because tutorial is doing so]
+Now, when we upload the image, it will be uploated in static/images folder. Let's upload the images using admin panel.
+
+Under MEDIA_ROOT, add
+MEDIA_URL = '/images/'
+=> This is to let browser know where the images are.
+
+Go to urls.py of store, do
+from django.conf.urls.static import static
+from django.conf import settings
+
+After ulrpatterns, add
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+Now, if you type following in browser, browser will open that image,
+localhost:8000/images/<image_name>
+eg.
+localhost:8000/images/book.jpg
+=> It will open the book.jpg which is inside static/images/book.jpg
+
+Now, let's add image url in our template. Go to store.html i.e. the home page, 
+replace the <img .....> with
+<img class="thumbnail" src="{{product.image.url}}">
+
+Ok, now the browser will look for the image url for each product. If for some product, we haven't uploaded the image then it will going to give us the error. Because since there is no image, browser will not find any url. 
+We can fix that by creating a function in Product model.
+In the Product model, add
+@property
+def imageURL(self):
+	try:
+		url = self.image.url
+	except:
+		url = ''
+	return url
+
+=> Here, if there is no image for the product, it will return empty string as the url of the product.
+
+Now, in the template, replace {{ product.image.url }} into {{ product.imageURL }},
+<img class="thumbnail" src="{{ product.imageURL }}">
+Now, instead of giving error, it will just show empty image for that particualr product.

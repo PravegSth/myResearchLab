@@ -1,0 +1,90 @@
+When you download git in Windows, choose the one with unix tools. After downloading, it will give us a git bash which is a cmd-like terminal.
+
+git --version 	=> gives you the version of git
+
+For example purpose, 
+-> Create a folder myapp.
+-> Change directory to myapp in git bash.
+-> Create two files in myapp lets say index.html & app.js
+-> Write a simple html code in index.html
+
+-> git init => It will initialize local repository in myapp by creating .git folder
+-> git config --global user.name 'Praveg Sth'
+-> git config --global user.email 'pravegnsth@gmail.com'
+=> Here we setup our username and email
+
+-> git add index.html => To add the index.html in the staging area i.e. the area before adding in the actual repo
+-> git status => It will say index.html can now be commited, and app.js is untracked
+-> git rm --cached index.html => to remove the index.html 
+-> git status => Now both files will be untracked
+
+-> git add *.html => To add all the html file
+
+-> git add . => To add all the files we have in myapp
+-> git status => Two files can be commited now
+After adding the files, if we change some code in index.html and again type git status, it will say index.html is modified. So we have to add it again in the staging area.
+-> git add .
+-> git status => Now two files are ready to commit
+-> git commit => It will open the vim editor. You can press I to insert and type some message then press :wq
+=> Now it will say those 2 files has been commited
+-> git status => Nothing to commit, because we have already commit all our changes. If we again change some code in file and check the status, then we have to add it and commit again. For eg., if you type something is app.js then,
+-> git add .
+
+On the above when we try to commit, it opened vim editor, but we can skip that.
+-> git commit -m 'Changed app.js'
+
+
+-> touch .gitignore
+-> touch log.txt
+=> Type something in log.txt
+=> In the .gitignore file, type log.txt. Now git will ignore this file. So when you type git add and check status, it will not show the log.txt
+=> If you don't want a folder to be added, then in the .gitignore file, type /folder_name. For eg., if you don't want dir1 to be added, then type /dir1 in the .gitignore file.
+
+Branches:
+master branch is the main branch. If you are working on some project, you can create another branch.
+-> git branch login   [creating login branch]
+-> git checkout login [to switch to login branch]
+-> touch login.html   [creating login.html]
+-> Add the text 'login form creatd' in index.html
+-> git add .
+-> git commit -m 'login form'
+
+-> git checkout master
+=> Now when we switch to the master branch, the login.html will be hidden and the 'login form' text from index.html will also get erased. That is because for the git, we are still working on login branch and we have not completed that login project. To let the git know that we have completed the project and we are ready to make those changes on the master branch,
+-> git merge login
+=> It will again open vim, then give some message and quit the editor
+=> Now login.html will appear and also the text 'login form created' will appear in index.html
+
+
+Remote repository:
+Go to github.com and sign in or sign up.
+Create new repository lets say myappsample
+choose public or private
+Click Create repository.
+
+In the git bash,
+-> git remote add origin url_of_your_git_repository, eg.
+-> git remote add origin https://github.com/pravegsth/myappsample.git  
+=> Here we added our remote repository
+
+-> git remote
+=> It will show origin
+-> git push -u origin master
+=> You have to login and then It will push or copy all the files/folders in your remote repository.
+
+You can add README.md file to let other people understand about your project.
+-> touch README.md
+-> Type following in README.md
+#MyApp
+This is my app
+-> git add .
+-> git commit -m 'Added readme'
+-> git push
+=> Since we have added our remote repository, we can just type 'git push' and it will push or copy the new or modified file/folder in our remote repository.
+
+If you want to download all the files/folders from remote repository to your computer. Then first change the directory to where you want to download and type following command:
+-> git clone url_of_your_repository
+
+If multiple developers are working on it and if someone made a change, then change the directory to the original folder i.e. myapp and then type following command:
+-> git pull
+=> It will update your local repository with any new changes.

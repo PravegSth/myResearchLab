@@ -107,4 +107,4 @@ href="{% url 'blog-about' %}">About
 
 
 
-[NOTE: Let's say if you want to store all the templates in one place for example you want to create templates folder in the root directory or Base directory i.e. where the manage.py file is and store all the templates in that templates directory. Now to let django know where to look for the templates, go to settings.py, scroll down to templates, you will see 'DIRS': [], so overwrote ot as 'DIRS': [os.path.join(BASE_DIR, "templates")], ]
+[NOTE: Let's say if you want to store all the templates in one place for example you want to create templates folder in the root directory or Base directory i.e. where the manage.py file is and store all the templates in that templates directory. Now to let django know where to look for the templates, go to settings.py, scroll down to templates, you will see 'DIRS': [], so overwrote it as 'DIRS': [os.path.join(BASE_DIR, "templates")], ]

@@ -1,0 +1,17 @@
+<body>
+ <h2> Menu </h2>
+ <ul>
+  <li> Bacon & Cheese </li>
+  <li> Hamburger </li>
+  <li> Steak </li>
+  <li> Salad </li>
+ </ul>
+</body>
+
+main.css,
+ul{
+	list-style-type: disc/circle/square/ OR decimal => it will give 1,2,3 even if it is ul.
+	#If you want to use image as a list, you can do
+	list-style-image: url(tick.png);
+	line-height: 600%;  => It will set the line spacing between the list items. 
+}

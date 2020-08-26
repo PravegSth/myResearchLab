@@ -107,5 +107,5 @@ from .models import Post
 
 admin.site.register(Post)
 
-Now, we'll see the Posts model in the admin panel. There we can create new post of update of delte the posts.
+Now, we'll see the Posts model in the admin panel. There we can create new post or update or delete the posts.
 We can also change the author of the posts.

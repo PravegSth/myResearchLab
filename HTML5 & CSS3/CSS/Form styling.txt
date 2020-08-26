@@ -1,0 +1,40 @@
+<head>
+<style>
+label{
+	width: 100px;
+	display: inline-block;
+	margin-right: 20px;
+	text-align: left;
+	/*  border-style: solid;  */
+}
+
+div{
+	margin-top: 50px;
+	text-align: center;
+}
+
+.fields{
+	width: 200px;
+}
+
+#area{
+	position: relative;
+	top: 10px;
+}
+</style>
+</head>
+<body>
+<form>
+<div>
+<p><label for="name"> Username </label> <input class="fields" type="text" name="name" id="name"></p>
+<p><label for="desc"> Description </label> <textarea class="fields" id="area" name="desc" id="desc"> </textarea></p>
+<p><label for="Country"> Country </label> <select class="fields" style="margin-top: 15px;" id="Country">
+<option> Nepal </option>
+<option> China </option>
+<option> USA </option>
+<option> UK </option>
+ </select></p>
+<p><label><input type="submit" value="Submit"></label> <span class="fields" style="display: inline-block;"></span></p></div>
+
+</form>
+</body>

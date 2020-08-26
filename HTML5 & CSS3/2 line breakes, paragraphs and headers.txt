@@ -1,0 +1,19 @@
+<body>
+THis is paragraph 1. <br/>  => To break the line
+THis is paragraph 2. <br/>
+Another Story.
+</body>
+
+We can also use <p> tag for different paragraphs. It will automatically breaks line between paragraphs.
+<p> Paragraph 1. </p>
+<p> Paragraph 2. </p>
+<p> Another Story. </p>
+
+Also, we can do
+<p> Paragraph 1 </p>
+<hr/> => This will draw a horizontal line between paragraph 1 & paragraph 2.
+<p> Paragraph 2 </p>
+
+Headers. <h1> to <h6>
+<h1> Biggest header </h1>
+<h4> Smallest header </h6>

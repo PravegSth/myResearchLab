@@ -1,0 +1,9 @@
+<video width="640" height="360" controls>
+  <source src="concert.mp4" type="video/mp4" />
+  If you can see this message, you need to update your browser.
+</video>
+
+=> We set the 640 width pixel and 360 height pixel for video. controls will allow us to play and pause the video.
+
+<video width="640" height="360" controls autoplay loop>
+=> autoplay will play the video automatically. loop will keep the video playing even if it is finised.

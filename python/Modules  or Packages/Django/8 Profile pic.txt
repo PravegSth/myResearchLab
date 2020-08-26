@@ -37,7 +37,7 @@ Sow now, we have profile_pics folder in the django_project but it's not a good l
 
 Open settings.py and go to the bottom. under static_url, do
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media') => Location for uploaded files will be the "project's base directory/media". We said that we want to save the uploaded profile pictures in a directory named profile_pics, now that profile_pics will be insdie this media directory.
-MEDIA URL = '/media/' => So in the browser, we'll access the image file by /media/profile_pics/pic_name
+MEDIA_URL = '/media/' => So in the browser, we'll access the image file by /media/profile_pics/pic_name
 
 MEDIA_ROOT will be the full path where we would like django to save the uploaded files. These files will be saved on file system and not on the database.
 MEDIA_URL is how we're going to access the image on the browser.

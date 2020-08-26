@@ -1,0 +1,55 @@
+In the ecommerce website, we'll need Customer model. We can link it to User model as One TO One relationship because One user can be one customer and one customer can be one user.
+class Customer(models.Model):
+	user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
+	name = models.CharField(max_length=200, null=True)
+	email = models.CharField(max_length=200, null=True)
+
+	def __str__(self):
+		return self.name
+
+We have Products, so let's create Product model
+class Product(models.Model):
+	name = models.CharField(max_length=200, null=True)
+	price = models.FloatField()
+	digital = models.BooleanField(default=False, null=True, blank=False)
+	#image
+
+	def __str__(self):
+		return self.name
+
+Now, We need Order model. This is basically the cart. Here, we have to link it with Customer model because one customer can have multiple orders i.e. One to many relationship i.e. ForeignKey. We'll define date, we'll check for complete. complete will be boolean value, it complete is False, that means the cart is still open for adding more items, if complete is True, then the cart is now close and is ready for processing.
+class Order(models.Model):
+	customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True, blank=True)
+	date_ordered = models.DateTimeField(auto_now_add=True)
+	complete = models.BooleanField(default=False)
+	transaction_id = models.CharField(max_length=100, null=True)
+
+	def __str__(self):
+		return str(self.id)
+
+=> here, if the customer is deleted, the customer field is going to be null instead of deleting the order.
+
+Now, we need OrderItem model i.e. individual items to be added in the cart or Order. Here, one product can be added multiple times, i.e. customer might need same product in more quantitity so there will be one to many relationship with Product and OrderItem. All the order item are going to be added in the Order i.e. cart so One Order can have multiple Order items, so there will be one to many relationship with Order and OrderItem.
+class OrderItem(models.Model):
+	product = models.ForeignKey(Product, on_delete=models.SET_NULL, null=True)
+	order = models.ForeignKey(Order, on_delete=models.SET_NULL, null=True)
+	quantity = models.IntegerField(default=0, null=True, blank=True)
+	date_added = models.DateTimeField(auto_now_add=True)
+
+Now, we need ShippingAddress model for the address details of the customer.
+class ShippingAddress(models.Model):
+	customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True)
+	order = models.ForeignKey(Order, on_delete=models.SET_NULL, null=True)
+	address = models.CharField(max_length=200, null=False)
+	city = models.CharField(max_legnth=200, null=False)
+	state = models.CharField(max_length=200, null=False)
+	zipcode = models.CharField(max_length=200, null=False)
+	date_added = models.DateTimeField(auto_now_add=True)
+
+	def __str__(self):
+		return self.address
+
+Now, migrate these models.
+In admin.py, register all these models.
+
+Now, you can go to admin panel, and add Products in the Product model.

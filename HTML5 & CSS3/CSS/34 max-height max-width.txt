@@ -1,0 +1,16 @@
+img{
+	max-height: 200px;
+	max-width: 200px;
+}
+
+=> Here, if the image is more than 200px tall and more than 200px wide, the image will automtically set it's heightand width to 200px. If the image is not more than 200px tall and 200px wide, then the real size of the image will be displayed.
+
+
+img{
+	min-height: 150px;
+	min-width: 200px;
+}
+=> Here, if the image is less than 150px tall and less than 200px wide, then the css will automatically make the image mininum 150px tall and mininum 200px wide. If the image is not less than 150px and 200px wide, then the real size of image will be displayed.
+
+
+max-height, max-width, min-height, min-width can be used for any elements.

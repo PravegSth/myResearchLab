@@ -1,0 +1,39 @@
+<table border = 1>
+  <caption> Best selling games world wide </caption>
+  <tr>
+  	<th> Rank </th>
+	<th> Title </th>
+	<th> Release Year </th>
+	<th> Copies sold </th>
+  </tr>
+  <tr>
+	<td> 1 </td>
+	<td> Tetris </td>
+	<td> 1987 </td>
+	<td> 143 million </td>
+  </tr>
+  <tr>
+	<td> 2 </td>
+	<td> Mario </td>
+	<td> 1999 </td>
+	<td> 503 billion </td>
+  </tr>
+  <tr>
+	<td> 3 </td>
+	<td> Wii Sports </td>
+	<td> 2001 </td>
+	<td> 16 million </td>
+  </tr>
+</table>
+
+rowspan and colspan can be added in <td> to span the rows and columns.
+
+Styling tables:
+When add border in the <table> tag, it creates the border but it looks like 2 line border.
+table{
+	border-collapse:collapse;  => It will make the border look like just one line border
+}
+
+th, td{
+	padding: 5px;
+}

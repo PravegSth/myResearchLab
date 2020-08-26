@@ -1,0 +1,92 @@
+from requests_html import HTML
+
+with open("simple.html") as html_file:
+	source = html_file.read()
+	html = HTML(html=source)
+
+print(html.html) => prints everything within html tag including all the html tags.
+print(html.text) => prints everything without any tag
+
+match = html.find('title')
+print(match[0].html) => prints the first <title> tag with <title> tag
+print(match[0].text) => prints the first <title> tag without <title> tag
+
+match = html.find('title', first=True)
+print(match.text) => prints the first <title> tag without <title> tag since we have given first=True
+
+match = html.find('#footer', first=True) => gives the content of tag with id='footer'
+print(match.text)
+
+
+
+article = html.find('div.article', first=True) => gives the content of first div tage with class article
+headline = article.find('h2', first=True).text => gives first h2 content out of the article
+summary = article.find('p', first=True).text   => gives first p contect out of the article
+
+print(headline)
+print(summary)
+
+
+
+articles = html.find('div.article')  => here we selected all the div with class article
+
+for article in articles
+	headline = article.find('h2', first=True).text
+	summary = article.find('p', first=True).text
+	print(headline)
+	print(summary)
+	print()  => just for the blank space
+
+
+Let's scrape the real website,
+
+from requests_html import HTML, HTMLSession
+
+session = HTMLSession()
+r = session.get('https://coreyms.com/')
+
+print(r.html) => gives the url as a HTML tag
+
+article = r.html.find('article', first=True) => gives the firs article tag from the website
+print(article.html) => gives everything with all the tags within first <article> tag.
+// Using BeautifulSoup we can preetify or preetyprint the contents that gives neat result, but requests_html cannot preetify the contents. //
+
+headline = article.find('.entry-title-link', first=True).text  => gives the text of first tag with class entry-title-link
+print(headline)
+
+summary = article.find('.entry-content p', first=True).text  => p tag within the parent tag with class entry-content
+print(summary)
+
+vid_src = article.find('iframe', first=True)
+print(vid_src.attrs) => gives the source as the python dictionary
+
+vid_src = article.find('iframe', first=True).attrs['src'] => gives the value of src attribute or key
+vid_id = vid_src.split('/')[4].split('?')[0] => gives the video id of youtube
+
+yt_link = f'https://youtube.com/watch?v={vid_id}'
+
+Here, to get all the  headline, summary and yt_link, we can remove first=True from article and run the article through loop. 
+But, for some posts, there might not be a video. SO, when the script looks for the vid_src and if it is not there, it will throw an error. So we can put it inside try except block.
+
+try:
+	vid_src = article.find('iframe', first=True).attrs['src']
+	vid_id = vid_src.split('/')[4].split('?')[0]
+	yt_link = f'https://youtube.com/watch?v={vid_id}'
+
+except Exception as e:
+	yt_link = None
+
+
+To save it on csv file,
+import csv
+
+above session = HTMLSession(), do
+csv_file = open('cms_scrape.csv', 'w')
+csv_writer = csv.writer(csv_file)
+csv_writer.writerow(['headline', 'summary', 'video'])
+
+bottom of the loop, do
+csv_writer.writerow([headline, summary, yt_link])
+
+on the bottom of the file, do
+csv_file.close()

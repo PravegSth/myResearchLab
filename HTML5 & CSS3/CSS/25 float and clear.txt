@@ -1,0 +1,73 @@
+<body>
+ <img src="profile.jpg" alt="My profile" width="200" height="200" class="pic" />
+ <p>
+    Quick brown fox jumps over the lazy dog. Quick brown fox jumps over the lazy dog.Quick brown fox jumps over the lazy     dog.Quick brown fox jumps over the lazy dog.Quick brown fox jumps over the lazy dog.Quick brown fox jumps over the     lazy dog.Quick brown fox jumps over the lazy dog.Quick brown fox jumps over the lazy dog.Quick brown fox jumps over     the lazy dog.
+ </p>
+
+ <p>
+    Quick brown fox jumps over the lazy dog. Quick brown fox jumps over the lazy dog.Quick brown fox jumps over the lazy     dog.Quick brown fox jumps over the lazy dog.Quick brown fox jumps over the lazy dog.Quick brown fox jumps over the     lazy dog.Quick brown fox jumps over the lazy dog.Quick brown fox jumps over the lazy dog.Quick brown fox jumps over     the lazy dog.
+ </p>
+</body>
+This will first display the image, then under the image we will have those two paragraphs.
+
+main.css,
+.pic{
+	float: left;
+}
+
+Now, the image is floating in left, that means now it will not add new line on the image, so image will be on the left side and the paragrpahs will be on the right side of the image instead of being on the next line after the image.
+So, now the paragraphs are wrapping the image.
+
+Let's say, you just want the first paragraph to wrap the image, but not the second paragraph. So we can clear the second paragraph from the floating object.
+Let's give the second paragraph a class="para2".
+In the main.css,
+.para2{
+	clear:left;
+}
+=> Since the image above it floating left, we have to give left for clear as well. If the floating was right, then we should give clear on the right. If you don't know where the image is floating, then we can give clear:both;
+
+
+Three column layer:
+<body>
+ <div class="left_column">
+   Div One
+ </div>
+ <div class="middle_column">
+   Div Two
+ </div>
+ <div class="right_column">
+   Div Three
+ </div>
+</body>
+
+<div> is the block element, so after <div> it will create a new line. So these three div will be under each other, but we want them to be side by side as three columns.
+
+main.css,
+.left_column{
+	background-color: blue;
+	height: 200px;
+	width: 200px;
+	color: white;
+	text-aligh: center;
+	float: left;
+}
+
+.middle_column{
+	background-color: red;
+	height: 200px;
+	width: 200px;
+	color: white;
+	text-aligh: center;
+	float: left;
+}
+
+.right_column{
+	background-color: green;
+	height: 200px;
+	width: 200px;
+	color: white;
+	text-aligh: center;
+	float: left;
+}
+
+=> We gave all the <div> to float left, that means first div will float on left, then second div will also float on left side but after the first div, and the third div will also left side but after the second div. Now, these three div will look like three columns.

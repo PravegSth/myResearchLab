@@ -1,0 +1,153 @@
+Create Heroku account.
+Install Git
+Install Heroku CLI(Command Line Iterface)
+
+Go to terminal and type:
+heroku login
+=> Login to your heroku account
+
+In the terminal, navigate to your project,
+pip install gunicorn 
+=> install gunicorn
+
+Now let's cretae requirements.txt with all our project dependency. requirements.txt file will let the heroku know that it is a django project.
+pip freeze > requirements.txt
+
+git init
+move the .ignore file in your project directory coz that's where we initialized git
+git add -A  => It will all of the changes
+git status
+git commit -m "Initial commit"
+
+#Now, we'll create Heroku app where we'll push these files
+heroku create mydjangoapp => creating heroku app named mydjangoapp
+heroku open  => it will open our heroku app
+heroku git:remote -a mydjangoapp => To create heroku repository
+git push heroku master  => It will push all our files to heroku app
+
+We migh get an error for 'collectstatic', because of the static files. While working on the development server, we used MEDIA_ROOT, but static files are handled differetly in the production server. We have to define the STATIC_ROOT
+
+go to settings.py, scroll to the bottom, above STATIC_URL, do
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+git status => it will show settings.py modified
+git add -A
+git commit -m "Updated static root"
+git push heroku master
+
+if you still get that error, do
+heroku config:set DISABLE_COLLECTSTATIC=1
+
+heroku open
+=> Now, in the browser, we'll get application error.
+
+heroku logs --tail
+=> It will gives differnt logs. At the bottom, it will show "No web processes running". because we haven't told heroku how do we want run our application.
+We need to create a proc file.
+
+In the base directory of our project, create Procfile and type,
+web: gunicorn django_project.wsgi
+=> web is the process type, gunicorn is the commnad needed to run the web process django_project.wsgi is the path where our wsgi file is, so change the django_project into your project name i.e. the folder where settings.py is.
+
+git add -A
+git commit -m "Added procfile" 
+git push heroku master
+heroku open
+
+Now, it will show some djnago errors on the debug mode. It shows Invalid HTTP_HOST header. We need to specify the Allowed_HOSTS. It will say you may need to add 'mydjangoapp.herokuapp.com' to Allowed_Hosts. So copy that hostname i.e. mydjangoapp.herokuapp.com.
+go to settings.py. Above INSTALLED_APPS, you will see ALLOWED_HOSTS = [], paste the hostname as a string.
+
+There is DEBUG = True. We can't make it false directly, coz we need it true in our local server.
+Also we have secret_key which is visible. We'll create new secret key for our production server. Then we'll create environemt variables for DEBUG and SECRET_KEY, so that others cannot see them on our file.
+Let's use python intepretor to create secret key.
+go to terminal, and do
+python
+import secrets
+secrets.token_hex(24)  => It will create a string of 24 bytes. copy it and paste while creating environment variable.
+
+Create two environment variables,
+SECRET_KEY = "Paste_the_value"
+DEBUG_VALUE = "True"
+
+go to terminal, and do
+heroku config:set SECRET_KEY="Pastee_the_value"
+heroku config:set DEBUG_VALUE="True"
+Also setup username and password environment varialbes for email in heroku
+Also setup AWS environment varaibles in heroku
+
+now, go to settings.py, comment the old secret_key and do
+SECRET_KEY = os.environ.get('SECRET_KEY')
+Leave the DEBUG = True for now, we'll make it false afterwards
+
+go to terminal,
+git add -A
+git commit -m "Updated settings"
+git push heroku master
+heroku open
+
+We'll get error, no such table. This is because we didn't push our sqlite database file because we want to use postgres database. In our .gitignore file, we have sqlite database, so that's why it didn't get commited in the git.
+
+In the heroku documentation, there is a article on how to local setup prostgre on Mac, Windows and Linux.
+
+In the terminal, type
+heroku addons
+=> If there is already a databse then fine, else you need to create database, so type 
+
+heroku addons:create heroku-postgresql:hobby-dev
+=> hobby-dev is the free plan,
+
+heroku pg
+=> It will show description of plan
+
+We need to create tables and superusers.
+pip install django-heroku
+
+open settings.py and do
+import django_heroku
+
+go to bottom and do
+django_heroku.settings(locals())
+=> Now it will automatically make alot of configurations
+
+Now, since we installed a new module, we must update our requirements.txt
+pip freeze > requirements.txt
+OR you can paste if you're on windows
+
+git add -A
+git commit -m "Added django-heroku"
+git push heroku master
+
+heroku open
+Now we'll get error again coz we don't have our tables created.
+
+We don't need to use to run makemigrations commnad coz they are already there, we just have to run migrate commnad i heroku. To run commnad on heroku shell, we use heroku run
+Go to terminal,
+heroku run python manage.py migrate
+=> Now tables are created, but all our data are lost
+
+Let's also creat superuser.
+We can also run command on heroku bash shell itself, to open heroku bash, type
+heroku run bash
+
+Now, in the heroku bash, type
+python manage.py createsuperuser
+exit
+
+heroku open
+=> Now our web app is live
+
+Now, go to settings.py, to change DEBUG,
+DEBUG = (os.environ.get('DEBUG_VALUE') == 'True')
+=> Here, DEBUG will be True (i.e. Boolean True) if the DEBUG_VALUE variable is 'True'
+
+go to terminal,
+git add -A
+git commit -m "Set Debug Value"
+git push heroku master
+
+For you info,
+heroku releases
+=> It will show all the deployments after each changes like v11, v12, v13 i.e. different versions. If you want to go back or roll back to previous verson, do
+
+heroku rollback v15
+=> It will rollback to v15

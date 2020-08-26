@@ -1,0 +1,29 @@
+Abosolute positioning means where do you want to position the element on the screen. After you position the element to absolute, it will not care if the element comes to the way of other element, it will just overwrite them or mask them.
+In absolute positioning, the element moves top/bottom/left/right in relation to the screen. i.e. for eg.
+<p>First</p>
+<p>Second</p>
+<p style="position: absolute; top: 5px; left: 10px;">Third</p>
+=> Here, Normally, the Third <p> must be printed after Second <p>, but since we have used the abosolute positioning, it breaks that normal flow and the Third will be printed with the space of 5px from the top screen and with the space of 10px from the left screen.
+<p>Fourth</p>
+
+<div id="apple"> I am apple </div>
+<div id="blueberry"> I am blueberry </div>
+
+main.css,
+#apple{
+	border: 2px solid red;
+	position: absolute;
+	width: 150px;
+	height: 175px;
+	top: 30px;   => 30px gap from the top
+	left: 15px;  => 15px gap from the left
+}
+
+#blueberry{
+	border: 2px solid red;
+	position: absolute;
+	width: 150px;
+	height: 175px;
+	top: 60px;   => 60px gap from the top
+	left: 45px;  => 45px gap from the left
+}

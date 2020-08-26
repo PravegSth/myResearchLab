@@ -4,7 +4,7 @@ my_module.age
 my_module.get_age()
 
 from my_module import *
--> here, you don't to type the name of the module to use the variable and funtion of this moduel. i.e. if you want to use "age" and "get_age()" you type,
+-> here, you don't need to type the name of the module to use the variable and funtion of this moduel. i.e. if you want to use "age" and "get_age()" you type,
 age
 get_age()
 
@@ -13,3 +13,4 @@ So, from my_module import * is bit dangerous because if we import two or more mo
 But, using import my_moduel, if we import two or more modules, we will specify the variable with it's name so that the program will know which module to use.
 
 When you import a file, if there is a print statement, then that print statement also runs on your file. (That's Fucking Stupid)
+If you don't want that print statement to run you have to use if __name__ == "__main__"

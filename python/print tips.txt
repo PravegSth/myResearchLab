@@ -39,8 +39,9 @@ You can 		call me Praveg.
 Hello
 My name is 			Praveg Shrestha
 You can	                call me Praveg.
-=> here, the string is starting in the new line i.e if leaves one blank line above it. If you don't want it to start from new line you can add \ before the string.
+=> here, the string is starting in the new line i.e it leaves one blank line above it. If you don't want it to start from new line you can add \ before the string.
 print("""\
+Hello
 My name is 			Praveg Shrestha
 You can 		call me Praveg.
 """) now, it will produce following output:
@@ -80,7 +81,7 @@ for i in range(1,11):
 
 
 for i in range(1,11):
-	print(f'{n:04}') -> 0001 0002 0003 .... 0010
+	print(f'{i:04}') -> 0001 0002 0003 .... 0010
 
 pi = 3.14159265
 print(f'Pi is equal to {pi:.2f}')

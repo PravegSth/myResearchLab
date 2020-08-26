@@ -1,0 +1,30 @@
+<div> and <span> does not make any changes to the content. They are only to use css in the html content.
+<div> is the block element while <span> in an inline element. So, after <div> </div> another line starts like in the <h1> or <p> but after <span> </span> the line will not be created like in the <b> or <i> tag.
+main.css,
+
+div{
+	border:1px solid red;
+	background-color: yellow;
+	height: 250px;
+	width: 250px;
+}
+
+span{
+	color: green;
+	text-decoration: underline;
+}
+
+<body>
+  <div>
+     <h2> Apples are good </h2>
+     <p> An <span>apple</span> a day keeps doctor away </p>
+  </div>
+</body>
+
+
+if you do,
+div{
+	height: 100%;
+	width: 100%;
+}
+=> This div block will occupy all the space of your web page. i.e. all the height of webpage and all the width of webpage.

@@ -1,0 +1,13 @@
+<header>, <nav>, <section>, <aside>, <footer>
+
+There are some tags, that doesn't do anything unless we give them styles. They are like <div> but they are more descriptive.
+When we visit any website, let's say we visite youtube, then for any youtube channel, their content might be different but the layout of each youtube channel will be similar i.e. on all the youtube channel, there is youtube logo, there is search bar, there are subscribe and bell button etc which are displayed on the head of the website. So these are headers. 
+So they are defined in <header> </header>, It makes us easy to understand that all the contents that are in <header>, those are displayed on the top area of the website.
+
+Likewise, all website have navigation bar i.e. links to various web pages. They are defined in <nav> </nav>, normally <nav> will be insdie <header>
+
+Then, in the middle section, you have all your content. That is defined in <section> </section>
+
+On the side of the website, there are some more links of navigations or adds or something. They are defined in <aside> </aside>
+
+On the bottom, there are some info like contact, copyright etc. They are defied in <footer> </footer>

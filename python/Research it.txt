@@ -9,3 +9,9 @@ for i in xrange(1,11)
 xrange puts one value at a time, range puts the entire value in the memory at once so xrange behaves more like a generator
 a, b = b, a + b
 super() in class
+
+async function
+=> normally when we create function, it synchronous i.e. we wait until the function returns something an move on to next one. But asynchronous function let us move on to next task while we wait for the earlier function so it will save a lot of time.
+When we are scraping many websites using request_html, we can use AsyncHTMLSession so that we can scrape all the website at the same time while waiting for that website to return the response.
+
+celery (in django)

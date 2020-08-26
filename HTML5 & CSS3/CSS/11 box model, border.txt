@@ -1,0 +1,20 @@
+main.css,
+
+h1{
+	background-color: yellow;
+	pading: 10px 40px;
+	border-style: solid/dotted/dashed/double/groove/ridge/inset/outset;   /* different styles of border */
+	border-width: 5px;
+	border-color: blue;
+}
+
+To style border in one line,
+{
+	border: 3px solid blue;  /* width style color */
+}
+
+Sometimes you want border on just top and bottom, not on left and right. so do,
+{
+	border-top: 4px solid green;
+	border-bottom: 8px groove orange;
+}

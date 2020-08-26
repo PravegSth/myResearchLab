@@ -1,0 +1,15 @@
+BASIC COMMANDS:
+git init 	=> to initialize the local Git Repository it will create .git hidden directory
+git add 	=> to add file(s) to index
+git status	=> check the status of working tree
+git commit	=> commit changes in index
+
+For Remote Repository
+git push	=> Push the files to the remote repository from local repository. 
+	 	   You might need passwords but you can also setup ssh keys.
+git pull	=> Pull latest changes from remote repository
+git clone	=> It will clone or download remote repository into your machine
+
+Installing Git
+For Linux: sudo yum install git
+For Windows: http://git-scm.com/download/win

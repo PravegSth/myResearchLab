@@ -1,0 +1,22 @@
+div{
+	height: 350px;
+	width: 100%;
+	background-image: url(profile.jpg);  => It print the image on the background repeatedly, if you dont want repeated images, do
+	background-repeat: no-repeat; => The background image will be just one
+	background-repeat: repeat-x; => Background image will repeat horizontally only
+	background-repeat: repeat-y; => Background image will repeat vertically only
+}
+
+background-position
+div{
+	background-image: url(profile.jpg);
+	background-repeat: no-repeat;
+	background-position: center;  => The image will apear in the center of the div block
+	background-position: center top; => The image will apear in the top center of the div block
+	#You can play with "bottom, right, left, top, center" position.
+	#If you don't want the background image to scroll, do
+	background-attachment: fixed;  => The image will not move when you scroll
+}
+
+You can also set the background-image for the <body> tag.
+

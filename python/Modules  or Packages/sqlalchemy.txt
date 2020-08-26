@@ -1,0 +1,64 @@
+sqlalchemy:
+
+from sqlalchemy import create_engine, Column, Integer, String
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+
+engine = create_engine('sqlite:///sales.db', echo=True)
+
+Base = declarative_base()
+
+class Customers(Base):
+	__tablename__ = 'customers'
+
+	id = Column(Integer, primary_key=True)
+	name = Column(String)
+	email = Column(String)
+
+Base.metadata.create_all(bind = engine) => To create table
+
+Session = sessionmaker(bind = engine)
+session = Session()
+
+#To insert values
+customer1 = Customers(id=1, name="Jay", email="jay.sth")
+session.add(customer1)
+session.commit()
+
+#To see all the values
+result = session.query(Customers).all()
+
+for row in result:
+	print("Id:", row.id, "Name:", row.name, "Email:", row.email)
+
+#To get the first value
+result = session.query(Customers).first()
+
+print("Id:", result.id, "Name:", result.name, "Email:", result.email)
+
+#To see the specific result based on field
+result = session.query(Customers).filter(Customers.name=="Praveg")
+
+for row in result:
+	print("Id:", row.id, "Name:", row.name, "Email:", row.email)
+
+#To get the field using id
+result = session.query(Customers).get(8)
+
+print(result.email) => email of user with id 8
+
+
+#To update the values
+result = session.query(Customers).get(8)
+
+result.name="Dhobi"  => Here we changed the name
+
+session.add(result)
+session.commit()
+
+
+#To delete the value
+result = session.query(Customers).get(8)
+
+session.delete(result)
+session.commit()

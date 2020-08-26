@@ -1,0 +1,17 @@
+*{
+	margin: 0px;
+	padding: 0px;
+}
+
+header, nav, section, article, aside, footer{
+	display: block;
+}
+
+.container{
+	width: 1000px;
+	margin: 10px auto;   => Centering the website
+}
+
+body{
+	width: 100%
+}

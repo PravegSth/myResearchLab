@@ -1,0 +1,27 @@
+Styline only the particular tag element which has the same class as others.
+
+<head>
+<style>
+.red{
+	color:red;
+}
+
+p.red{
+	font-style: italic;
+	background-color: blue;
+	width: 35px;
+}
+</style>
+
+<body>
+<h1 class="red"> I'm header </h1>
+<p class="red"> I'm p </p>
+<p class="red"> I'm p </p>
+<p class="red"> I'm p </p>
+</body>
+
+
+=> So, both <h1> and <p> has the same class i.e. "red". We want all the tag with class "red" to be colored red, but we just want <p> with that class to be italic and have a background color. If we style italic and background color on .red class, then <h1> will also be italic and will have background color, So to choose <p> with class red, we do,
+p.red{
+	// styles //
+}

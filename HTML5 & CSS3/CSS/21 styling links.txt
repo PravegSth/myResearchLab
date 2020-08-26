@@ -1,0 +1,24 @@
+<body>
+ <a href="http://www.google.com"> Google </a>
+</body>
+
+main.css,
+a{
+	color: green;
+	text-decoration: none;	
+}
+
+/* link pesudo classes */
+a:hover{  => When the user hover over the mouse on the linked text
+	color: red;
+	text-decoration: underline;
+}
+
+a:active{ => When we are clicking on the link
+	color: orange;
+}
+
+a.visited{ => When the link has been clicked before
+	color: pink;
+	text-decoration: none;
+}

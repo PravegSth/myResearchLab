@@ -1,0 +1,14 @@
+Linking to page
+<a href = "https://google.com"> Google </a>
+<a href = "hello.html"> Hello </a>
+
+Image
+<img src="profile.jpg" /> => Getting the image
+<img src="profile.jpg" alt="Profile Picture" /> => If the picture is not found, it will print Profile Picture
+<img src="profile.jpg" width=150 height=100 /> => Setting the height and width in terms of pixels.
+
+If the image is in the same folder as our html file, then the above code works. But if the image is on the different folder. lets say, inside the images folder, then we would to make following code:
+<img src="images/profile.jpg" />
+
+Let's say the images folder is one step back of the folder where the html file is. In that case we need to specify in the img src to go back one folder like this,
+<img src="../images/profiel.jpg" />

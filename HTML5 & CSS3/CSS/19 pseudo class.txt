@@ -1,0 +1,71 @@
+pseudo class gives more control over styling. These are built in classes. We have first-letter, first-line
+
+<body>
+ <p> You </p>
+ <p> Only </p>
+ <p> Live </p>
+ <p> Once </p>
+</body>
+
+main.css,
+p:first-letter{
+	color: blue;
+	font-weight: bold;
+	font-size: 20px;
+}
+=> It will select first letter of all the <p> tag and style that first letter as we defined.
+
+<body>
+ <p> The quick red fox jumped over the lazy brown dog. The quick red fox jumped over the lazy brown dog. The quick red fox jumped over the lazy brown dog. The quick red fox jumped over the lazy brown dog. The quick red fox jumped over the lazy brown dog. The quick red fox jumped over the lazy brown dog. The quick red fox jumped over the lazy brown dog. </p>
+</body>
+
+main.css,
+p:first-line{
+	color: blue;
+	font-weight: bold;
+	font-size: 20px;
+}
+
+Now, only the first line of the <p> will be styled as we defined here.
+
+
+More pseudo classes:
+<body>
+  <div id="parent">
+ 	<p> You </p>
+	<p> Only </p>
+	<p> Live </p>
+	<p> Once </p>
+  </div>
+</body>
+
+main.css,
+#parent p:first-child{
+	color: red;
+	text-decoration: underline;
+}
+=> It will only style the first <p> of div with id="parent" i.e <p> You </p>
+
+#parent p:last-child{
+	color: red;
+	text-decoration: underline;
+}
+=> It will style the last <p> of <div id="parent">
+
+#parent p:before{
+	content: "I am before";
+}
+=> It will add I am before before each <p> whose parent has id="parent", so it will print,
+I am before You
+I am before Only
+I am before Live
+I am before Once
+
+#parent p:after{
+	content: "I am after";
+}
+=> It will add I am after after each <p> whose parent has id="parent", so it will print,
+You I am after
+Only I am after
+Live I am after
+Once I am after

@@ -1,0 +1,17 @@
+Inside main.css,
+Let's determine fone properties for <p> tag.
+
+p{
+	font-family: Arial;  [default is Times new roman]
+	font-weight: bold; OR normal; [bold makes the text bold, normal makes the text not bold]
+	//In the font-weight we can also define how much bold do we want
+	font-weight: 100 to 900; [100 is normal, 900 is fully bold. you can use 500 or 600 etc to make little bold]
+	font-style: italic; OR normal;
+	font-size: 24px; [default is 12px;]
+}
+
+We can turn this rule into one line like this,
+p{
+	font: bold italic 14px Arial;
+}
+[NOTE: here, the order is font-weight font-style font-size font-family]

@@ -1,0 +1,8 @@
+Just to leave notes on the css file.
+main.css,
+
+/* Our Comments */
+
+p{
+	font: bold italic 14px Arial;   /* weight style size family */
+}

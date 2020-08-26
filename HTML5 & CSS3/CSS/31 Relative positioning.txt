@@ -1,0 +1,14 @@
+In absolute positioning, the element moves top/bottom/left/right in relation to the screen. i.e. for eg.
+<p>First</p>
+<p>Second</p>
+<p style="position: absolute; top: 5px; left: 10px;">Third</p>
+=> Here, Normally, the Third <p> must be printed after Second <p>, but since we have used the abosolute positioning, it breaks that normal flow and the Third will be printed with the space of 5px from the top screen and with the space of 10px from the left screen.
+<p>Fourth</p>
+
+But in the relative positioning, it will follow the normal flow and then apply all the gaps i.e. gap from top/bottom/left/right.
+
+<p>First</p>
+<p>Second</p>
+<p style="position: relative; top: 5px; left: 10px;">Third</p>
+=> Here, Third will be located after Second and from that location it will take a gap of 5px on the top and a gap of 10px on the left and then printed on the final location.
+<p>Fourth</p>

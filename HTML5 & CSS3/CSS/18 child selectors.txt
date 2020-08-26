@@ -1,0 +1,64 @@
+child selectors means elements inside another elements.
+<div>
+  <p> I have a parent div <p>
+</div>
+<p> I don't have a parent div </p>
+
+Here, the first <p> is the child of <div> because it is inside <div>. The second <p> is not the child of <div>, but you can say it is the child of <body> coz it is inside <body>.
+
+Let's say we only want to style the <p> which is inside <div>, then go to main.css and do
+div p{
+	color: red;
+}
+
+This is called child selector, first we type parent tag followed by the child tag and then we define the style for that child tag.
+
+so if there is,
+div p{
+	color: red;
+}
+
+p{
+	color: blue;
+}
+
+Those <p> that are inside <div> will be colored red and all the remaining <p> will be colored blue.
+
+<body>
+<div>
+ <p> This will be red </p>
+</div>
+
+<p> This will be blue </p>
+
+<div>
+ <p> This will be red too </p>
+<div>
+</body>
+
+So, now all the <p> that is inside <div> will be red color, but if we want <p> which are indisde different <div> to be different color, then we can use either class or id or both.
+html file,
+<body>
+<div class="red">
+ <p> This will be red </p>
+</div>
+
+<p> This will be blue </p>
+
+<div id="green">
+ <p> This will be green </p>
+<div>
+</body>
+
+main.css,
+.red p{
+	color: red;   => <p> whose parent tag has a class "red" will be colored red
+}
+
+#green p{
+	color: green; => <p> whose parent tag has an id "green" will be colored green
+}
+
+p{
+	color:blue;  => remaining <p> will be colored blue
+}

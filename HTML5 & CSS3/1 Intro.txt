@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+=> This is to define what type of document file it is. So our browser will know it is looking at html document.
+
+<html>
+<head>
+	<meta charset="utf-8"/>
+	=> This is to include some extra keywords unlike the normal texts like symbols or signs etc
+	<title> My Webpage </title>
+</head>
+<body>
+	The main section
+</body>
+</html>

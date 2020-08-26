@@ -1,0 +1,34 @@
+const pi = 3.14 
+=> Now the pi variable cannot be changed coz it's constant.
+
+
+let:
+var creates the global variable while let creates the local variable. variable created by var will be accessbile from everywhere, but variable created by let will only be accessible on the block where it is created.
+var x = 10;
+if(x > 5) {
+	var x = 5;
+	console.log(x) => 5
+}
+
+console.log(x) => 5
+
+now using let,
+var x = 10;
+if(x > 5) {
+	let x = 5;
+	console.log(x);	=> 5
+}
+
+console.log(x); => 10
+
+Another example,
+for(var x=1; x<=10; x++) {
+	console.log(x);
+}
+console.log(x) => 10 [Because the last value of x will be 10]
+
+now using let,
+for(let x=1; x<=10; x++) {
+	console.log(x);
+}
+console.log(x) => error, because x is only accessible inside for loop.

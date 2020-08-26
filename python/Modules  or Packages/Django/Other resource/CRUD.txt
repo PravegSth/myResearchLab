@@ -39,7 +39,7 @@ path('products/', include('products.urls')),
 
 In the urls.py of products app, from all the path, remove 'products/' because 'products/' is already there in the urls.py
 
-The name of urls might conflict with i.e. there could same path name for other urls. So what we can do is, Go to urls.py of products app, above urlpatterns, do
+The name of urls might conflict with each other i.e. there could be same path name for other urls. So what we can do is, Go to urls.py of products app, above urlpatterns, do
 app_name = 'products'
 => This is called namespacing
 

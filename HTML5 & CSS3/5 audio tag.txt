@@ -1,0 +1,17 @@
+Adding audio in the website.
+<audio controls>
+  <source src="thriller.mp3" type="audio/mpeg" />
+  If you can see this message, you need to update your browser.
+</audio>
+
+=> If the browser cannot play the audio, only then it will print that message under source.
+controls will allow the user to play and pause the audio. We can also define our own control using javascript but if we don't have javascript, then we can add controls in <audio>
+type="audio/mpeg" for defining that the audio is mp3 file. 
+For other audio file, there will be different type.
+
+<audio controls autoplay loop>
+  <source src="thriller.mp3" type="audio/mpeg" />
+</audio>
+=> autoplay will play the audio automatic without even user having to hit play button. loop will play the audio again after the audio is ended.
+
+If we remove controls from audio and only put autoplay and loop, we won't be able to pause or stop the audio. The audio will play itself and will keep playing since loop is also there.

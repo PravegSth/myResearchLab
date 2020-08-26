@@ -1,0 +1,37 @@
+Normal Object:
+var name = "Crystal";
+var bell = "Black";
+var ninja = {
+	name: name,
+	belt: belt;
+};
+
+console.log(ninja.name);  => Crystal
+
+Object literal:
+var name = "Crystal";
+var belt = "Black";
+var ninja = {
+	name, belt
+};
+
+console.log(ninja.name);  => Crystal
+console.log(ninja.belt); => Black
+So, here we didn't have to define the key and value, we just write the variabel name, and the variavble name became the key and the value of that variable became the value.
+
+Also, if we had to add function in our object, we would do this,
+var ninja = {
+	name: "Praveg";
+	age: "20";
+	greet: function(x){
+		return "Hi " + x;
+	}
+}
+
+but, using object literal,
+var ninja = {
+	name, age,
+	greet(x) {
+		return "Hi " + x;	
+	}
+}

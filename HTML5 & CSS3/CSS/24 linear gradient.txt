@@ -1,0 +1,18 @@
+main.css,
+.rounded_box{
+	width: 200px;
+	text-aligh: center;
+	padding: 50px 0px;
+	border-radius: 30px;
+	background-image: linear-gradient(to top, #04507b, #00a2ff);
+	=> here we set linear-gradient to go from bottom to top starting with dark blue at bottom and light blue at top
+}
+
+On the above example, Instead of to top, we can give to bottom, that will change the direction of gradient from top to bottom. Second parameter is the color to start from & the third parameter is the color to end at.
+
+We can also give multiple colors like this,
+background-image: linear-gradient(to top, #04057b, #0072b4, #018ad9, #00a2ff);
+
+We can also define, how much space the particular color would take for eg.,
+background-image: linear-gradient(to top, #04057b 50%, #0072b4, #018ad9, #00a2ff);
+=> Here, we put 50% for the first color, that means the first color would take 50% of the box, then remaining 50% would be taken by reamining 3 colors.

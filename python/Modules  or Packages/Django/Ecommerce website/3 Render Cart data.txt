@@ -1,0 +1,94 @@
+We are going to create some fake orders.
+Go to admin panel, create a customer, attach a customer to some existing user eg., attach a customer to your superuser. Add name and email, set the same email as your superuser.
+[NOTE: If you don't attach the customer to the existing customer, you will get RelationDoesNotExist Error.]
+
+Create order in Order model.
+Give the customer i.e. the customer you just created, completed is NO, give any transaction id.
+
+Go to OrderItem
+Add two items for the same Order.
+
+Go to views.py, For the cart, we are going to define for the user that is logged in and also for the user that is not logged in.
+def cart(request):
+	if request.user.is_authenticated:
+		customer = request.user.customer
+		order, created = Order.objects.get_or_create(customer=customer, complete=False)
+		=> Here, first it will check in the Order model if there is an order made by the authenticated user or customer which is still left to be completed. If yes, it will get that instance, if no, it will create the new instance in the Order model with customer = authenticated customer and complete = False.
+
+		items = order.orderitem_set.all()
+		=> here, items will get all the orderitems that are linked to the order that we are querying.
+
+	else:
+		items = []
+		=> For now, we will leave no order items for non authenticated customer, but we will edit it when we apply javaScript on our code.
+
+	context = {'items': items}
+	return render(request, 'store/cart.html', context)
+
+Now, in the cart.html we will render the product image, name, price, quantitiy. I will just write the python code, see the snippet for the html tags where these codes are going to be placed.
+{% for item in items %}
+<img class="row-image" src="{{ item.product.imageURL }}">
+{{item.product.name}}
+${{item.product.price|floatformat:2}}
+{{item.quantity}}
+{% endfor %}
+
+Now, let's update the code to get total price in the template.
+go to model.py, in OrderItem, add
+@property
+def get_total(self):
+	total = self.product.price * self.quantity
+	return total
+
+For the Total colum in our cart.html, we can replace our static total price valur as,
+{{ item.get_total }}
+
+Now, in our cart.html, we also have row that displays the total item and the total price of all the order items.
+Go to models.py, In Order model, add
+@property
+def get_cart_total(self):
+	orderitems = self.orderitem_set.all()
+	total = sum([item.get_total for item in orderitems])
+	return total
+=> It will return the total price of all the items that are in this order
+
+@property
+def get_cart_items(self):
+	orderitems = self.orderitem_set.all()
+	total = sum([item.quantity for item in orderitems])
+	return total
+=> It will return the total quantity of all the items that are in this order
+
+Now, to get these total price and total quantity we have in the order, we also need to pass the instance of Order to our cart.html, so go to views.py and do,
+context = {'items':items, 'order':order}
+
+In the cart.html, In the first row, add {{ order.get_cart_items }} for total Items and {{ order.get_cart_total }} for the total price.
+
+But now, if the user is not logged in, we will get error in the cart.html because, we are passing order in the template, but in the else condition when the user is not logged in, we have not defined the order instance. So, lets add order instance in else: part in def cart(request),
+else:
+	items = []
+	order = {'get_cart_total': 0, 'get_cart_items': 0}
+=> Here we gave the static values so that we can get order instance in the template.
+
+
+Now, we want to get the same values in as order summary in our checkout template.
+Go to views.py, do
+def checkout(request):
+	#Copy paste everything that we have in def cart(request) excpet the render
+	return render(request, 'store/checkout.html', context)
+
+Go to checkout.html, in the Order Summary, replace the static values with,
+Items: {{order.get_cart_items}}
+Total: {{order.get_cart_total|floatformat:2}}
+
+We want to show all the order items of the order, so we'll use for loop to get all the all the order items,
+{% for item in items %}
+	<div class="cart-row">
+		<imag src="{{item.product.imageURL}}">
+		{{item.product.name}}
+		${{item.product.price}}
+		x{{item.quantity}}
+	</div>
+{% endfor %}
+Items: {{order.get_cart_items}}
+Total: {{order.get_cart_total|floatformat:2}}

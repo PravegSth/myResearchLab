@@ -1,0 +1,70 @@
+Normal function:
+var Greet = function() {
+	console.log("Hi");
+};
+
+Greet(); => Hi
+
+Arrow function:
+var Greet = () => {
+	console.log("Hi");
+};
+
+On the above function, we just have one line of code, so we don't even need curly braces.
+var Greet = () => console.log("Hi");
+Greet(); => Hi
+
+Arrow function with parameter:
+var Greet = (name) => console.log(`Hi ${name}`);
+ 
+OR, when we have only one parameter, we don't even need paranthesis,
+var Greet = name => console.log(`Hi ${name}`);
+
+Greet("Praveg"); => Hi Praveg
+
+If there is multiple parameters,
+var Greet = ({fname, lname}) => console.log(`Hi Mr.${fname} ${lname}`);
+
+Another example:
+var ninja = {
+	name: "Praveg",
+	chop(x){
+		window.setInterval(function() {
+			if(x>0){
+				console.log(this.name + " chopped the enemy");
+				x--;
+			}
+		}, 1000)
+	}
+};
+ninja.chop(5);
+=> On the above function, this.name will not work, because "this" keyword will look for the name variable inside the function where "this" is but name is the variable of ninja object. To make this.name work we have to do this,
+var ninja = {
+	name: "Praveg",
+	chop(x){
+		var _this = this;
+		window.setInterval(function() {
+			if(x>0){
+				console.log(_this.name + " chopped the enemy");
+				x--;
+			}
+		}, 1000)
+	}
+};
+ninja.chop(5);
+=> So, here we had to create a variable named _this to be equal to this. This is bit hectic, so we can use Arrow function. If we use arrow function, we don't have to type function(), so "this" will no longer be associtaed with inner function because there is no word function() mentioned.
+So, do this,
+
+var ninja = {
+	name: "Praveg",
+	chop(x){
+		window.setInterval(() => {
+			if(x>0){
+				console.log(this.name + " chopped the enemy");
+				x--;
+			}
+		}, 1000)
+	}
+};
+ninja.chop(5);
+=> Here, this.name will take the name of the ninja object.

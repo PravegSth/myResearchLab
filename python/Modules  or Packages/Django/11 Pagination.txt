@@ -105,7 +105,8 @@ path('user/<str:username>', UserPostListView.as_view(), name='user-posts'),
 
 now, create user_posts.html inside blog template. Copy paste home.html
 under block content, do
-<h1 class="mb-3">Posts by {{ view.kwargs.username }} ({{ page_obj.paginator.count }})</h1>		
+<h1 class="mb-3">Posts by {{ view.kwargs.username }} ({{ page_obj.paginator.count }})</h1>	
+=> view.kwargs.username returns the username from the URL.	
 
 in the {{ post.author }} do
 href="{% url 'user-posts' post.author.username %}"

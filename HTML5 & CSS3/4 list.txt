@@ -1,0 +1,10 @@
+We have ordered list <ol> </ol> & unorderd list <ul> </ul>
+<ol> is like 1,2,3 or i,ii,iii or a,b,c
+<ul> is like bullet, square, circle etc.
+
+<ul>
+ <li> First list </li>
+ <li> Second list </li>
+</ul>
+
+<ol>

@@ -1,0 +1,13 @@
+We can use <b> </b> & <strong> </strong> for bold text.
+We can use <i> </i> & <em> </em> for italic text.
+
+<b> Bold text </b>
+<strong> Bold text </strong>
+
+<i> Italic text </i>
+<em> Italic text </em>
+
+
+Comments:
+Comments will ignored by browser and will not be executed.
+<!-- This is the comment --?>

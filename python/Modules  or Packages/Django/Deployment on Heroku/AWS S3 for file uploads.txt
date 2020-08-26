@@ -1,0 +1,61 @@
+Heroku doens't have standard file systems to store the files. So weed need S3 bucket for file uploads.
+
+Go to models.py of users,
+In the class Profile, do
+dev save(self, *args, **kwargs):
+	super().save(*args, **kwargs)
+=> We just added *args and **kwargs
+
+Go to aws.amazon.com and create account.
+Open AWS Management Console, search for S3(Simple Storage Services)
+Create bucket. 
+Give some name for eg. django-blog-files
+Click Next and Create bucket.
+
+After creating bucket, we need to change some permissions. We can get the permissions configuration from heroku documentation. So copy them.
+Click on the bucket, Click Permissions, Click CORS configuraiton and paste the permissions and Save. In between <AllowedOrigin> </AllowedOrigin>, you put the domainname of the webapp, but for now we can put *
+
+Let's create a user
+Go back to Management Console
+search for IAM
+Click on Users -> Add user
+Select AWS access type -> Prorammatic access
+Click Next
+Set permissions -> Attack existing policies directly
+Serach for S3 Click Next
+Select/Check AmazonS3FullAccess
+We don't need key, so click next
+
+Now it will give us Access key ID and Secret access key. We should copy them and create an environment variable.
+Create follwing environment vraibles with appropriate values:
+AWS_ACCESS_KEY_ID
+AWS_SECRET_ACCESS_KEY
+AWS_STORAGW_BUCKET_NAME
+
+go to terminal,
+pip install boto3
+pip install django-storages
+
+go to setting.py, 
+In the installed apps, add
+'storages'
+
+go to bottom,
+AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
+AWS_STORAGW_BUCKET_NAME = os.environ.get('AWS_STORAGW_BUCKET_NAME')
+
+AWS_S3_FILE_OVERWRITE = False
+AWS_DEFAULT_ACL = None
+
+DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+
+While working on development server, we used Pillow to resize the profile pics. But in the production server, Pillow migh give us some issue. Let's remove that functioanlity but we can resize it in S3. 
+Open models.py of users,
+comment the whole def save(self, *args, **kwars)
+We could create aws lamda function that resizes our images automatically when uploaded to S3, so research about that.
+
+Go to Management Console
+search S3, go to S3, go to bucket
+In our medai folder we have default.jpg ad profile_pics. So Drag and drop them into the bucket.
+Hit Next and Upload.

@@ -1,0 +1,30 @@
+It is like the absolute positioning but, the element with absolute position moves when we scroll, but the lement with fixed position does not move even if we scroll our website.
+
+main.css,
+tuna{
+	border: 2px solid green;
+	position: fixed;
+	top: 60px;
+	left: 64px;
+}
+
+<p id="tuna">I'm am fixed</p>
+=> This <p> will have a gap of 60px from top and 64px from left, but it will not move even if we scroll
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>
+<p>I'm am fixed</p>

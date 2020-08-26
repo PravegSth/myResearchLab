@@ -1,0 +1,23 @@
+<body>
+ <div class="rounded_box">
+   Apple
+ </div>
+</body>
+
+main.css,
+.rounded_box{
+	background-color: orange;
+	width: 200px;
+	text-align: center;
+	padding: 50px 0px;
+	border-radius: 5px;  => It will round the corner with 5px
+}
+
+
+so,
+border-radius: 5px => It will round all the corner
+
+border-top-left-radius: 5px => It will only round the top left corner
+border-top-right-radius: 5px => It will only round the top right corner
+border-bottom-right-radius: 5px => It will only round the bottom right corner
+border-bottom-left-radius: 5px => It will only round the bottom left corner

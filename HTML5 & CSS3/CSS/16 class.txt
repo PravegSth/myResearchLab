@@ -1,0 +1,26 @@
+if we define,
+p{
+	color:blue;
+}
+
+Now, all the <p> will have the blue color. But if we want one <p> to have blue color, another <p> to have red color and one more <p> to have green color, here the class comes in handy. To define the css class, start with period "." followed by class name. eg. .content, .image, .section etc.
+
+main.css,
+.blue{
+	color: blue;
+}
+
+.red{
+	color: red;
+}
+
+.green{
+	color: green;
+}
+
+Now, any tag that has class of above, will have the color respectively.
+Html file,
+<p class="blue"> I'm blue </p>
+<p class="red"> I'm red </p>
+<p class="green"> I'm green </p>
+<h2 class="blue"> This is blue heading </h2>

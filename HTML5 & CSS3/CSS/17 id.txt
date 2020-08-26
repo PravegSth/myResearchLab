@@ -1,0 +1,24 @@
+id works preety much same as the class, but id must be unique to each element. Because when we use javaScript and try to do document.get_element_by_ID, then if there are two elements with same id, then javaScript is going to be confused as fuck.
+
+So, if you want multiple elements to have same style, use class but if there is just one element you want to style differently, then use id. 
+id starts with # followd by id_name eg. #list, #heading, #image etc.
+main.css,
+#blue{
+	color: blue;
+}
+
+#red{
+	color: red;
+}
+
+#green{
+	color: green;
+}
+
+
+
+<body>
+ <p id="blue"> I'm blue </p>
+ <p id="red"> I'm red </p>
+ <p id="green"> I'm green </p>
+</body>

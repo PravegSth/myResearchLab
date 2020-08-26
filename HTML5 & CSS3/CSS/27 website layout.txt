@@ -1,0 +1,138 @@
+<body>
+<div class="container">
+ <header>
+    <img src="logo.jpg" alt="logo area" class="logo" />
+    <nav class="top_nav">
+	<ul>
+	    <li><a href="">Home</a></li>
+	    <li><a href="">About</a></li>
+            <li><a href="">Tutorials</a></li>
+            <li><a href="">Contact</a></li>
+	</ul>
+    </nav>
+    <div class="clear"></div>  => This is to clear the floating of <nav>
+ </header>
+
+ <section class="left_side">  => In the section, there are several articles, and articles could have headers and footers as well.
+   <article>
+     <header>
+  	<h2> This is an article header! </h2>
+	<h3> This is a sub header </h3>
+     </header>
+     <p> This is para 1 </p>
+     <p> This is para 2 </p>
+     <footer>
+	- Writter by Praveg.
+     </footer>
+   </article>
+ </section>
+ 
+ <aside class="right_side">
+    <div>
+	<h2> Social links </h2>
+	<ul>
+	   <li><a href=""> Facebook </a></li>
+	   <li><a href=""> Twitter </a></li>
+	</ul>
+    </div>
+    <div>
+	<h2> Related Articles </h2>
+	<article>
+	    <header>
+	    	<h3> This can be a heading for another story </h3>
+	    </header>
+	    <p> Get interested and click below to see more. </p>
+	    <footer>
+	    	<a href=""> See More </a>
+	    </footer>
+	</article>
+    </div>
+ </aside>
+
+ <footer class="page_footer">
+	&copy; Copywright praveg.com
+ </footer>
+</div>
+</body>
+
+Okay, now we got all the contents, but we gotta set style so that it looks like an website. So that, header is on the top, aside is on the side, section is on the middle, and footer is on the bottom.
+So let's create a css file.
+
+First thing we must do is to get rid of default padding and margin. Each webbrowser may have different amount for margin and padding of our elements. So we must get rid of them first and then set our own padding and margin.
+main.css,
+/* Get rid of default padding and margin */
+*{     => * will select all the elements
+	margin: 0px;
+	padding: 0px;
+	list-style-type: none;    => It will remove the list type like disc or square that we get using <ul> tag;
+}
+
+/* We want the new tags to be treated as block element i.e. there should be new line after them */
+header,nav,article,section,aside,footer{
+	display:block;
+}
+
+/* Now we want our website contents to be in the center of the browser */
+.container{
+	width: 1000px;   => Most website has the width of 1000px or 998px
+	margin: 0px auto;   => here we gave 0px margin for top & bottom, left and right will be auto so our
+			        container will be in the center
+}
+
+/* Let's make the navbar apper next to our logo instead of apperaing under the logo */
+.logo{
+	float:left;
+	height:150px;
+	width:232px;
+}
+
+.top_nav{
+	float: left;
+	width: 768px;   => 1000px(width of container) - 232px(width of logo) = 768px
+}
+
+/* Since we floated the logo and nav, the next element will try to wrap these nav bar, so we need to clear that. So just create an empty <div> after the </nav> so that we will clear. I have already added <div> on the above html code. */
+.clear{
+	clear: both;
+}
+
+/* Now, the nav menu list are displaying vertically, but we want them to display horizontally next to each other. */
+.top_nav ul li{
+	/* You can do display: inline-block; OR use float */
+	float: left;
+	padding: 35px 20px;	
+}
+
+/* Float aside and main section next to each other*/
+.left_side{
+	float:left;
+	width: 700px;
+}
+
+.right_side{
+	float: left;
+	width: 300px;   => 1000px - 700px
+}
+
+[NOTE: if give .left_side & .right_side with the border-width:2px, then the .left_side will occupy 700px + 2px(border width on left side)+ 2px(border width on right side) = 704px and the right_side will occupy 300px + 2px(border width on left side) + 2px(border width on right side)= 304px. So the total will be 704 + 304 = 1080px, while the width of the container is 1000px. That will ruin the style of webpage, the left side and right side must be equal or less than 1000px.
+So if you want to give border of 2px, it will take 2px on the right border and 2px on the left border, so you need to subtract 4px from the width of .right_side and .left_side to match the total width of 1000px.
+If you want to add padding or margin, you will again need to make sure that it will not cross the total width of container.
+But it is really tedious, you need to calculate each time and change your width. But there is an easy way, On the left_side section and right_side section, we have put our contents inside <article>, So instead of giving border,padding,margin to the left_side or right_side itself, we can given border,padding,margin to the <article> which will not messup with the total width of the section. So let's do it.]
+
+.left_side article{
+	border: 2px solid red;
+	margin-right: 10px;
+	padding: 10px;
+}
+
+.right_side div{
+	border: 2px solid blue;
+	margin: 0px 0px 10px 0px;   /* top left bottom right */
+	padding: 10px;
+}
+
+/* make footer clear floated elements */
+.page_footer{
+	clear:both;
+	text-align: center;
+}

@@ -19,7 +19,7 @@ We can also call this function with instance i.e. emp_1.set_raise_amt(1.05) whic
 Sometimes, class method is also used for initialization, so it is also called alternative constructors.
 
 Static methods
-Static methods don't take any first argument automatically. We only include them in calss because they have alogical connection. For the static method, there should be no use of class or instance varaiable.
+Static methods don't take any first argument automatically. We only include them in calss because they have a logical connection. For the static method, there should be no use of class or instance varaiable.
 class Employee:
 	@staticmethod
 	def is_workday(day):

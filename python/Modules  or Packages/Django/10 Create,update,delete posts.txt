@@ -18,7 +18,7 @@ replace the views.home to PostListView.as_view()
 
 class based view by default look for a specific template, so it will look for blog/post_list.html i.e. <app>/<model>_<viewtype>.html, so we can either make post_list.html template or if we want it to look for home.html then, go to views.py and in PostListView, under model = Post do,
 template_name = 'blog/home.html'
-[NOTE: now in the home template, it will look for the ojectlist to loop through to print each post. So we can either go to the home template and do for post in objectlist or we can leave it as for post in posts by passing the following.]
+[NOTE: now in the home template, it will look for the oject_list to loop through to print each post. So we can either go to the home template and do for post in object_list or we can leave it as for post in posts by passing the following.]
 context_object_name = 'posts'
 
 now, we can get the list of posts in the home. Now let's make the list from newer post to older post.
@@ -61,7 +61,7 @@ from .views import PostCreateView
 in the urlpatterns after PostDetailView, do,
 path('post/new/', PostCreateView.as_view(), name='post-create'),
 
-[NOTE: CreateView will not be default look for blog/post_create.html, actually it shares the template with UpdateView so it will be looking for blog/post_form.html, so let's create post_form.html in our users template.
+[NOTE: CreateView will not by default look for blog/post_create.html, actually it shares the template with UpdateView so it will be looking for blog/post_form.html, so let's create post_form.html in our users template.
 
 Copy paster register.html to post_form.html, This will look for form variable instead of object variable. We already have form variable in our form so we don't have change that. Change the legend to Blog Post. Change submit into Post. We can delete already have an account section.
 

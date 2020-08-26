@@ -1,0 +1,64 @@
+CSS makes the website looks preety.
+<body>
+ <h1> Intro to CSS </h1>
+ <p> I'm Blue </p>
+ <p> I'm Blue too </p>
+</body>
+
+
+Inline CSS:
+Here we define the css style on the particular line. Let's make the <p> tag to have blue color.
+<p style="color: blue;"> I'm Blue </p>
+<p style="color: blue;"> I'm Blue </p>
+
+We can also add more attributes, like
+<p style="color: blue; background-color: red;"> I'm Blue </p>
+<p style="color: blue; background-color: red;"> I'm Blue too </p>
+
+here, we had to define same style twice for all the <p> tag. Let's say if we had 10 <p> tags that we want to set blue color, then we would have to define style in 10 lines. So, we can use internal css.
+
+Internal CSS:
+Internal CSS are defined within <style> </style> inside <head> tag.
+<html>
+ <head>
+   <title> CSS </title>
+   <style type="text/css">
+       p{
+           color: blue;
+	}
+         
+       h1{
+	   color: green;
+           background-color: yellow;
+	}   
+   </style>
+</head>
+<body>
+ <h1> Intro to CSS
+ <p> I'm Blue </p>
+ <p> I'm Blue too </p>
+</body>
+</html>
+
+=> Now, the background color for all the <h1> will be yellow with green font color & the font color of all the <p> will be blue.
+
+Now, Internal CSS will style only that particular webpage where it is defined. But if you want to style multiple webpages with same style, then we can use External CSS.
+
+External CSS:
+Create a css file like main.css and type rules like below,
+p{
+	color: blue;
+	background-color: yellow;
+}
+
+h1{
+	background-color: yellow;
+}
+
+now, to import this main.css in our html file. do
+<head>
+<title> CSS </title>
+<link rel="stylesheet" href="main.css" />
+</head>
+
+=> Here we linked the css file in our html file.

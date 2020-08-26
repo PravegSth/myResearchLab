@@ -1,5 +1,5 @@
 UnitTest Framework:
-setup, teardown, setUpClass, tearDownClass, setUpModule, tearDownModule
+setUp, tearDown, setUpClass, tearDownClass, setUpModule, tearDownModule
 
 setup method executes multiple time before every test method.
 @classmethod

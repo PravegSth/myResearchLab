@@ -1,0 +1,14 @@
+<p class="sally"> Welcome to Jungle </p>
+<p class="bucky"> Welcome to Jungle </p>
+<p class="sally"> Welcome to Jungle </p>
+<p class="bucky"> Welcome to Jungle </p>
+<p class="bucky"> Welcome to Jungle </p>
+
+main.css,
+*{
+	color: blue;   => It will color every tag blue coz * means every tag
+}
+
+:not(.bucky){
+	color: red;    => Every tag which is not the class="bucky" will be colored red. So first & third <p> will be colored red.
+}

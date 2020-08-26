@@ -1,0 +1,49 @@
+Let's learn about <select> which will create dropdown menu.
+
+<form action="" method="POST">
+Pic a food:
+<select name="food">
+	<option value="Chips">Chips</option>
+	<option value="Popcorn">Popcorn</option>
+	<option value="Penauts">Penauts</option>
+	<option value="Nachos">Nachos</option>
+	<option value="Pizza">Pizza</option>
+</select>
+</form>
+
+So it will create a dropdown menu of those 5 foods.
+If you want to a particular option to be selected by default, then you need to add selected attribute in that <option>. For example, If you want to to select Peanuts by default, do
+<option value="peanuts" selected="selected">Penauts</option>
+
+If you want to able to select multiple option, you need to add 'multiple' attribute on the <select> and you also need to define 'size' attribute to determine how much option do you want to make visible so that you can select multiple option.
+<select name="food" multiple size="3">
+=> Here, it will display 3 options, you can scroll to see other options, and since we added multiple, now we can select multiple options. If you want all the options to be visible without having to scroll, then you can give size="5".
+
+We can also group the options using <optgroup label>. for eg.
+<select name="food" multiple size="5">
+  <optgroup label="salty food">
+	<option value="Chips">Chips</option>
+	<option value="Popcorn">Popcorn</option>
+	<option value="Penauts">Penauts</option>
+  </optgroup>
+  <optgroup label="hot food">
+	<option value="Nachos">Nachos</option>
+	<option value="Pizza">Pizza</option>
+ </optgroup>
+</select>
+
+=> now, The select box also displays the label notifiying that Chips,Popcorn & Peanuts are salty food, And Nachos & Pizza are hot food.
+
+
+If you add <fieldset>, it will create a block or border around the form elements. After adding fieldset, you can add <legend>, It is like the header to the form elements. You can add <label> for the form elements, but when you add label, you also need to add for attribute which takes the id of element.
+For eg., if you want to add label for username,
+<label for="name"> Username </lable> <input type="text" name="name" id="name">
+
+After adding label, if you click on the label, the cursor automatically goes to the form element of that label.
+
+
+When you add form elements, the input fields might not be justified. i.e. all the inputs might not be at the same level, to fix that we can use the CSS to give the label width.
+label{
+	width: 20px;
+}
+=> Now, since all the label will have the same width, the input field also be on the same level.

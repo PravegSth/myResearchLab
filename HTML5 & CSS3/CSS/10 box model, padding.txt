@@ -1,0 +1,35 @@
+All the html tags are the box elements. If we add background color in the html tag, it will make that background color just like a box around that tag.
+
+<body>
+<h1> I'm a box </h1>
+</body>
+
+main.css
+h1{
+	background-color: yellow;   => It will create yellow box background around <h1> text.
+}
+
+box has 4 parts.
+1. The space of the box occupied by the text.
+2. Padding i.e. the space between all sides of the box and the text inside that box
+3. Border of the box
+4. Margin i.e. the space between the box and the side or cornor of the browser
+
+Padding:
+h1{
+	background-color: yellow;
+	padding: 50px;    => The gap between the sides of the box and the text will be 50px
+	[Sometimes we might want differnt amount of space between the text and the different sides of the box]
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-left: 60px;
+	padding-right: 60px;
+	[So now, we provided different padding space for different sides of the box and the text]
+}
+
+We can define the padding for all sides in the single line like this,
+h1{
+	background-color: yellow;
+	padding: 10px 80px 0px 30px;  /* top right bottom left */   OR
+	padding: 10px 40px;  	      /* top & bottom=10px left & right=40px */
+}

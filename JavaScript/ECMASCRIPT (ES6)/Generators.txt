@@ -1,0 +1,43 @@
+normal function:
+function gen(){
+	console.log("pear");
+	console.log("banana");
+	console.log("apple");
+}
+gen();
+=> It prints all those strings.
+
+To make the function a generator, you add * after function keyword.
+function* gen(){
+	console.log("pear");
+	console.log("banana");
+	console.log("apple");
+}
+gen();
+=> Now, it will not print those strings. We have to setup the generator.
+
+var myGen = gen();	=> here we setup the generator on myGen variable.
+myGen.next();  => now it will print all those strings.
+
+
+function* gen(){
+	yield console.log("pear");
+	console.log("banana");
+	console.log("apple");
+}
+var myGen = gen();  
+myGen.next(); => It will only print "pear" because there is yield, so it pauses there.
+myGen.next(); => It will now print the remaining strings.
+
+
+function* gen(){
+	yield console.log("pear");
+	yield console.log("banana");
+	yield console.log("apple");
+	console.log("all done");
+}
+var myGen = gen();  
+myGen.next(); => pear
+myGen.next(); => banna
+myGen.next(); => apple
+myGen.next(); => all done

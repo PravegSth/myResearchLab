@@ -1,0 +1,60 @@
+In the Product model, we have a field called digital. The reason for this field is that, if the product is digital product, then we don't need to ship it. So, if the product.digital == False, then we have to ship the product.
+
+Now, we are going to add shipping function in Order model to determine which order items needs to be shipped and which don't.
+In the Order model, add
+@property
+def shipping(self):
+	shipping = False
+	orderitems = self.orderitem_set.all()
+	for i in orderitems:
+		if i.product.digital == False
+			shipping = True
+	return shipping
+
+
+Now since we have passed order instance in each views, we can automatically access the shipping value through order.shipping, but for the non authenticated customers, we have to mannually send shipping value. So, in all three views(store, cart, checkout) in the else condition, replace order variable (i.e. add shipping) with following,
+order = {'get_cart_total':0, 'get_cart_items':0, 'shipping':False}
+
+Now, we will access this shipping value through javascript.
+In the checkout.html, we have <div id="shipping-info"> where the shipping form is. What we want to do here is, if the order contains only the digital items, then we don't need to show this shipping form. So, if the order has digital items only, then we will replace the whole form with empty string so that there is no form displayed.
+
+In the chekout.html, above {% endblock content %}, do
+<script type="text/javascript">
+	var shipping = '{{order.shipping}}'
+	if(shipping == 'False'){
+		document.getElementById('shipping-info').innerHTML = ''
+	}
+</script>
+[NOTE: here, in the shipping variable, we are getting the False value as a string. Because in javascript boolean value is either true or false i.e. lower case, in python we have True or False i.e upper case, so it will take False as string value.]
+
+
+Payment option:
+We want that, when the user fill out the shipping form and click on Continue, then that Continue button is hidden and payment option is displayed.
+So, using javascirpt, we will get the form element and add the onsubmit event handler on the button to hide the button after clicking and display the payment option.
+
+In the <script> tag, where we just wrote the shipping logic, add,
+var form = document.getElementById('form')
+form.addEventListener('submit', function(e){
+	e.preventDefault()
+	=> It will prevent the form to perform it's normal action
+	console.log('Form submitted')
+	document.getElementById('form-button').classList.add('hidden')
+	document.getElementById('payment-info').classList.remove('hidden')
+})
+
+=> Here, when the form is submitted, first we'll stop the form to perform it's action. This is because, we want to submit the form through the payment button. Then we will get the button by it's id and add the class 'hidden' in it. The 'hidden' class will hide the element.
+The payment-info field has 'hidden' class already, so we will just remove the 'hidden' class from it so that it will be displayed.
+
+Let's add the button in the payment-info field to let customer make the payment with id "make-payment".
+<button id="make-payment">Make Payment</button>
+
+Now, using the onclick event handler, we'll submit the form data with thise Make Payment button.
+In our <script> tag, add
+document.getElementById('make-payment').addEventListener('click', function(e){
+	submitFormData()
+})
+
+function submitFormData(){
+	console.log('Payment button clicked')
+	
+}

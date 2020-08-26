@@ -1,0 +1,29 @@
+Attribute selector:
+
+<body>
+<p name="baconsub">I'm bacon sub</p>
+<p name="eggbacon">I'm egg bacon</p>
+<p name="omgbaconsauce">I'm OMG bacon sauce</p>
+</body>
+
+We can select the element through it's attribute as well. For example <p> tag has name attribute.
+main.css,
+p[name]{
+	color: blue; => All the <p> that has name attribute will be blue colored
+}
+
+p[name="baconsub"]{
+	color: blue; => Only the first <p> will be blue colored
+}
+
+p[name^="bacon"]{
+	color: blue; => <p> whose name STARTS with bacon will only be blue colored
+}
+
+p[name$="bacon"]{
+	color: blue; => <p> whose name ENDS with bacon will only be blue colored
+}
+
+p[name*="bacon"]{
+	color: blue; <p> whose name CONTAINS bacon will be colored blue
+}

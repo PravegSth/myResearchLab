@@ -1,0 +1,183 @@
+Inside static create folder named "js" and inside js, create cart.js file.
+
+At the bottom of <body> include cart.js
+<script type="text/javascript" src="{% static 'js/cart.js' %}"> </script>
+
+Now, we will apply the javascript in the buttons so that we can add items in the cart. 
+We can also creat custom attributes for our html tags using data-<custom_attribute>
+For eg.
+<p data-product={{ product.name }} data-action="add">Hello World</p>
+=> Here, we added product and action attribute in <p> tag. We can access these custom attribute in javascript using,
+var product = dataset.product
+var action = dataset.action
+
+Go to store.html, Here we have Add to Cart button for each product. We'll add "update-cart" class in the button so that we can apply javascript on it,
+<button class="btn btn-outline-secondary add-btn update-cart">Add to Cart</button>
+
+We'll also set 'product' and 'action' attribute in this button, so that when we click on this button, we can add it to cart,
+<button data-product={{product.id}} data-action="add" class="btn btn-outline-secondary add-btn update-cart">Add to Cart</button>
+
+Go to cart.js, now we want to get all those buttons with class "update-cart", so do,
+var updateBtns = document.getElementsByClassName('update-cart')
+
+for(var i = 0; i < updateBtns.length; i++){
+	updateBtns[i].addEventListener('click', function(){
+		var productId = this.dataset.product
+		var action = this.dataset.action
+		console.log('productId:', productId, 'action:', action)
+	})
+}
+=> Now, When we click on Add to Cart button, it will print the productId and action in console.
+
+
+Now, In the javascript, let's check if the use is logged in or not. In the base template, at the bottom of <head> tag, do
+<script type="text/javascript">
+	var user = '{{request.user}}'
+</script>
+=> Now, the user variable will be available in all the templates. If the user is logged in, it will return the instance of that authenticated user, else it will return "AnonymousUser".
+
+Now, go to cart.js, under console.log('productId:', produtID ........), do
+console.log('USER:', user)
+if(user === 'AnonymousUser'){
+	console.log('Not logged in')
+}
+else{
+	console.log('User is logged in')
+}
+=> Now, if the user is logged in, it will print User is logged in, else it will print Not logged in (in the console.)
+
+
+Go to views.py, do
+from django.http import JsonResponse
+=> We are importing this because we don't want to return any template, we just want to return some message
+
+def updateItem(request):
+	return JsonResponse('Item was added', safe=False)
+
+Go to urls.py, add the path,
+path('update_item/', views.updateItem, name="update_item"),
+
+
+Go to cart.js,
+We will create a new function called updateUserOrder(prodctId, action). Replace
+else{
+	console.log('User is logged in')
+}
+into
+else{
+	updateUserOrder(productId, action)
+}
+
+Now, create a function,
+function updateUserOrder(productId, action){
+	console.log('User is logged in')
+
+	var url = '/update_item/'
+
+	fetch(url, {
+		method: 'POST',
+		headers:{
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify{'productId': productId, 'action': action}
+	})
+	
+	.then((response) =>{
+		return response.json()
+	})
+
+	.then((data) =>{
+		console.log('data:', data)
+		=> It will print "Item was added" because updateItem view returns "Item was added"
+		location.reload()
+		=> It will reload the page each time the button is clicked
+	})
+}
+=> Here, using this function we are sending the POST data to the backend using the fetch api. It is for the authenticated user, so when the authenticated user clicks the "Add to Cart" button, This function will send the productId and action to update_item url as a json data.
+But, we also need to add csrf token while sending POST data to the backend.
+
+For adding csrf token, go to base template, In the <script> tag, where we have defined user variable, add following,
+function getCookie(name){
+	var cookieValue = null;
+	if (document.cookie && document.cookie !== ''){
+		var cookies = document.cookie.split(';');
+		for (var i = 0; i < cookies.length; i++) {
+			var cookie = cookies[i].trim();
+			if (cookie.substring(0, name.length + 1) === (name + '=')){
+				cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+				break;
+			}
+		}
+	}
+	return cookieValue;
+}
+var csrftoken = getCookie('csrftoken');
+
+[NOTE: This getCookie() is copied and pasted from django documentation for the csrftoken in AJAX]
+
+Now, we need to add that csrftoken variable into our fetch inside headers.
+So, in our function updateUserOrder(productId, action), inside fetch, in header, add
+'X-CSRFToken': csrftoken,
+
+Now, when the authenticated use clicks on the "Add to Cart" button, it will print,
+data: Item was added
+
+
+Let's rename the getCookie(name) into getToken(name), because we will be creating getCookie() for creating cookies for the guest users.
+
+
+Go to views.py, do
+import json
+
+Now, we will make changes in updateItem view,
+def updateItem(request):
+	data = json.loads(request.body)
+	productId = data['productId']
+	action = data['action']
+
+	print('Action:', action)
+	print('ProductId:', productId)
+
+	customer = request.user.customer
+	product = Product.objects.get(id=productId)
+	order, created = Order.objects.get_or_create(customer=customer, complete=False)
+
+	orderItem, created = OrderItem.objects.get_or_create(order=order, product=product)
+
+	if action == 'add':
+		orderItem.quantity = (orderItem.quantity + 1)
+	elif action == 'remove':
+		orderItem.quantity = (orderItem.quantity - 1)
+
+	orderItem.save()
+
+	if orderItem.quantity <= 0:
+		orderItem.delete()	
+
+	return JsonResponse('Item was added', safe=False)
+
+Now, whenever a button is clicked which has the attribute of action="add", the quantity of that product will increase by 1, and if the button has the attribute of action="remove", the quantity of that product will decrease by 1.
+
+In our templates, We have a picture of cart that should also display the number of items in cart.
+So, for each view, we must provide the value so that no. of items in cart is displayed in all the templates. This is easily done with rest api, but for now we have to reuse the same code in all the views. So in each views, in the beginning, add
+if request.user.is_authenticated:
+	customer = request.user.customer
+	order, created = Order.objects.get_or_create(customer=customer, complet=False)
+	items = order.orderitem_set.all()
+	cartItems = order.get_cart_items
+else:
+	items = []
+	order = {'get_cart_total':0, 'get_cart_items':0}
+	cartItems = order['get_cart_items']
+
+context = {'items':items, 'order':order, 'cartItems':cartItems}
+=> Now, we can use the {{cartItems}} in the template to show the total number of items that the user has added. So, use {{cartItems}} in the base template where it has to be used. (Search in the template yourself for that place)
+
+In the cart.html, we have up and down arrow image. We'll use it as a button to increase and decrease the order item quantity.
+
+Go to cart.html, go to those images and class "update-cart" and give custom attributes for productId and action, do
+<img data-product={{item.product.id}} data-action="add" class="chg-quantity update-cart" src=...arrow-up...>
+<img data-product={{item.product.id}} data-action="remove" class="chg-quantity update-cart" src=...arrow-down...>
+
+We already have javascript function that takes the element with "update-cart" and based on the action value, it increase and decrease the quantity, so now, whever we click on those up or down arrow, it will increase and decrease the quatity respectively. 
+In our function, we have location.reload() which reloads the page. But it's not a good practice, because right now our project is small, but when we add more content, and put it in the server, that reload is going to take a lot of time. So we will fix it later using javascript.

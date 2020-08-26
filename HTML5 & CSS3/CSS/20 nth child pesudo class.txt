@@ -1,0 +1,30 @@
+nth child pseudo class
+
+<body>
+ <div id="parent">
+   <p> I love Python </p>
+   <p> I love Java </p>
+   <p> I love CSS </p>
+   <p> I love Django </p>
+   <p> I love Linux </p>
+   <p> I love Selenium </p>
+ </div>
+</body>
+
+main.css,
+#parent p:nth-child(even){
+	background-color: grey;
+	color: blue;
+}
+=> It will style all the even positioned <p> tag i.e. 2nd, 4th and 6th <p>. If you put (odd), then all the odd positioned <p> tag will be styled.
+If you put (3n), every 3rd <p> will be styled.
+If you put (3), only 3rd <p> will be styled.
+
+
+main.css,
+p:nth-child(even){
+	background-color: grey;
+	color: blue;
+}
+=> Here, we haven't defined the parent tag or id/class of parent tag, that means All the even positioned <p> tag that is the child of any parent tag will be styled.
+On the previous example, only the even <p> with the parent tag having id="parent" would be styled, but in this example, all even <p> who are the child of any parent class will be styled.

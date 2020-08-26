@@ -1,0 +1,49 @@
+var meats = ["ham", "salami", "bacon"];
+console.log(meats); => ["ham", "salami", "bacon"]
+=> Here, it prints in the array form. If we use spread operator, then it will print it without those brackets of let's say it prints them seperately. We use spread operator using ...
+
+console.log(...meats); => ham salami bacon
+
+Another example,
+var nums1 = [1,2,3];
+var nums2 = [nums1,4,5,6];
+
+console.log(nums2) => [Array[3], 4, 5, 6]
+=> Here it is showing Array[3] for the nums1, but we want to display its values so we can use spread operator.
+
+var nums1 = [1,2,3];
+var nums2 = [...nums1,4,5,6];
+
+cnosole.log(nums2) => [1,2,3,4,5,6]
+
+Another example,
+var nums = [1,2,3];
+
+function addNums(a,b,c) {
+	console.log(a+b+c)
+}
+
+addNums(nums) => error
+addNums(...nums) => 6 i.e. 1+2+3
+
+
+rest parameter:
+It is like the spread parameter. spread paramter is given while calling the function as an argument, whereas rest parameter is defined in the function to receive any number of argument.
+
+function addNum(...nums) {
+	sum = 0;
+	for(let i=0; i<nums.length; i++){
+		sum += nums[i];
+	}
+	document.write(sum);
+}
+
+addNum(1,2,3,4);
+=> Here, the addNum() function can take any number of arguments. It will store them on nums array.
+
+if we do,
+function addNum(first, ...nums) {
+
+}
+addNum(1,2,3,4)
+=> Now, first = 1   &   nums = [2,3,4]

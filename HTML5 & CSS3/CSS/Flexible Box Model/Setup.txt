@@ -1,0 +1,79 @@
+Using Flexible Box Model is the modern way of creating web sites. It treats the web contents as boxes.
+If any element has child elements/boxes inside it, we need to treat that element as -webkit-box;
+
+main.css,
+*{
+	margin: 0px;
+	padding: 0px;
+}
+
+h2{
+	font: bold 14px Tahoma;
+}
+
+header, nav, section, article, aside, footer{
+	display: block;
+}
+
+body{
+	width: 100%;  => You need to set width even if it is by default 100%
+	display: -webkit-box;   => body has all the child boxes/elements, so we need to treat it as webkit box.
+	-webkit-box-pack: center;   => To pack the boxes in center or to center aligned the boxes (Centering website)
+}
+
+/* <div class="container"> contains all the contents of our body elements. */
+#container{
+	max-width: 1000px;
+	margin: 20px 0px;
+	display: -webkit-box;   => container has many child boxes, so it must be webkit box.
+	-webkit-box-orient: vertical;    => verical means treat the box like block element, horizontal means inline
+	-webkit-box-flex: 1;   => 1 means make webiste flexible to fit in the screen, 0 means it will be fixed size 
+}
+
+#top_header{
+	background: yellow;
+	border: 3px solid black;
+	padding: 20px;
+}
+
+#top_menu{
+	border: red;
+	background: blue;
+	color: white;
+}
+
+#top_menu li{
+	display: inline-block;
+	list-style: none;
+	padding: 5px;
+	font: bold 14px Tahoma;
+}
+
+
+/* In the html, let's put the section and aside into <div class="new_div"> */
+.new_div{
+	display: -webkit-box;   => new div has section and aside so it must be webkit box
+	-webkit-box-orient: horizontal;  => childeren of new_div will be inline
+}
+
+#main_section{
+	border: 1px solid blue;
+	-webkit-box-flex: 1;
+	margin: 20px;
+	padding: 20px;
+}
+
+/* If two child boxes are side by side, make 1 box flexibel and another fixed. <section> and <aside> are side by side, we have make <section> flexible, but we'll make <aside> fixed by giving it a width. */
+#side_bar{
+	border: 1px solid red;
+	width: 220px;
+	margin: 20px 0px;
+	padding: 30px;
+	background: #ccddee
+}
+
+#footer{
+	text-align: center;
+	padding: 20px;
+	border-top: 2px solid green;
+}

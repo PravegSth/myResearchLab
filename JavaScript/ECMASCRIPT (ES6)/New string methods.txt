@@ -1,0 +1,27 @@
+New string, methods:
+repeat, startsWith, endsWith, includes
+
+repeat:
+var str = "graaaavy";
+console.log(str.repeat(5)) => graaaavy  graaaavy  graaaavy  graaaavy  graaaavy
+=> It repeated that string 5 times
+
+startsWith:
+var str = "goodbye";
+console.log(str.startsWith("good")); => true
+console.log(str.startsWith("bye")); => false
+
+console.log(str.startsWith("bye"), 4); => true  because we started at 4th index
+
+endsWith:
+var str = "goodbye";
+console.log(str.endsWith("bye")); => true
+console.log(str.endsWith("good")); => false
+
+console.log(str.endsWith("good"), 4); => true
+
+includes:
+var test = "My name is Praveg";
+console.log(test.includes("name")); => true
+console.log(test.includes("Praveg")); => true
+console.log(test.includes("Jay")); => false

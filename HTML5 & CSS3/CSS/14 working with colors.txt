@@ -1,0 +1,24 @@
+Previously, when we defined colors we did 
+colors: red;
+background-color: blue;
+
+So, when we give blue as a background-color, it will give us a dark blue. But there are many shades of blue color, what if we don't want the dark blue but a light blue. 
+So, instead of giving the color name, we can give the hex value of color OR RGB value of color.
+
+Hex value of Color:
+It's a six character long value for color. You can either search in the google for hexadecimal value of color. OR you can go to photoshop, open color pallete, drag to your choice of color, then it should display the hexadecimal value or html notation value of that color which is the hex value of color.
+
+So, if you want to have ligh blue color as background-color, find the hexadecimal value of that color and do
+{
+	background-color: #hex_value eg. #002bff
+	[NOTE: you must add # before the hex value]
+}
+
+
+RGB value:
+You can also get RGB value from the color pallete of photoshop. Or google is also there.
+{
+	background-color: rgb(0,0,0); => This will be black color
+	background-color: rgb(255,255,255); => This will be white color
+	background-color: rgb(12,255,0); => This will be green color
+}

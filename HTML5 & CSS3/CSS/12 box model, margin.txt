@@ -1,0 +1,24 @@
+Margin is the gap between the box and the sides of the browser of other elements of the browser.
+main.css,
+
+h1{
+	background-color: yellow;
+	margin: 50px;  /* 50px gap between the box and all sides of the browser */
+}
+
+If you put margin: 0px;, there will still be little gap between the box and the sides of the browser. That is because the <body> tag also has the margin of its own. So if you want no gap between the box and the sides of the browser, do
+
+body{
+	margin: 0px;
+	padding: 0px;
+}
+
+So, now the box must be touching the sides of the browser.
+
+We can also do
+margin-top: 8px;
+margin-bottom: 10px
+
+OR
+
+margin:10px 30px 60px 20px   /* top right bottom left */

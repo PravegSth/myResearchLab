@@ -1,0 +1,35 @@
+Assigning variables from objects:
+var obj = {x:1, y:2, z:3};
+If we want to create three seperate variables with values in the obj, we would do,
+var x = obj.x;
+var y = obj.y;
+var z = obj.z;
+
+With the destructuring, we can do it on one line,
+const {x, y, z} = obj;
+
+console.log(x) = 1 
+console.log(y) = 2
+console.log(z) = 3
+=> Here, we used same name for variable. But if you want to use different variable name, you do,
+
+const {x: a, y: b, z: c} = obj;
+=> here, we took value of obj.x and put in variable "a"
+	 we took value of obj.x and put in variable "a"
+  	 we took value of obj.x and put in variable "a"
+console.log(a) = 1 
+console.log(b) = 2
+console.log(c) = 3
+
+
+Assigning variables from nest objects:
+const nest = {
+	start: {x: 5, y: 6},
+	end: {x: 6, y: -9}
+};
+
+const { start: {x: startX, y: startY }, end: {x: endX, y: endY }} = nest;
+console.log(startX); => 5
+console.log(startY); => 6
+console.log(endX); => 6
+console.log(endY); => -9
