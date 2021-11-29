@@ -1,0 +1,32 @@
+Django Inline Formsets allow to create multiple form sets in one form. So we can fill up the same form multiple times within the same form.
+
+Let's say we have OrderForm that takes Customer and Product fields.
+So, customer can go to the create_order path and fill up the product they want to order one at a time. But we want hem to be able to fill up the multiple order using the same form at once. (Watch the Form tips, where we have discussed about the OrderForm)
+
+So, in the views.py, do
+from django.forms import inlineformset_factory
+
+def createOrder(request, pk):
+	OrderFormSet = inlineformset_factory(Customer, Order, fields=('product'), extra=5)
+	=> Ther first paramter is Parent_Object i.e. Customer, second is Child_Object i.e. Order, and third is what fields of Chil_Object do we want to allow in form i.e. 'product'. We can also give multiple fields of form in this parameter. The forth parameter i.e. extra deterfines how many form fields do we want to display, so here it will display 5 fields i.e. customer can fill up 5 forms within one form.
+	
+	customer = Customer.objects.get(id=pk)
+	formset = OrderFormSet(queryset=Order.objects.none(), instance=customer)
+	=> Here, if we don't put queryset=Order.object.none(), the form will also display the fields that the customer has already fill up. So, this parameter will hide those unwanted fields i.e. the old form values.
+
+	if request.method == 'POST':
+		formset = OrderFormSet(request.POST, instance=customer)
+		if formset.is_valid():
+			formset.save()
+			return redirect('/')
+
+	context = {'formset': formset}
+	return render(request, 'accounts/order_form.html', context)
+
+
+In the template, in this case accounts/order_form.html, In the <for> after {% csrf_token %}, do
+{{ formset.management_form }}
+{% for form in formset %}
+	{{form}}
+	<hr>
+{% endfor %}

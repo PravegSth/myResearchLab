@@ -1,0 +1,17 @@
+Now, in the try block when the exception is spotted, it will break the try block and goes to catch block. But there might be a situation where you want to do something even if there is an erorr.
+eg,
+
+try {
+	k = i/j;
+	sout("Output is: " + k);
+	sout("Thank you");
+}
+
+catch(ArithmeticException e){
+	sout("Cannot divide by zero");
+}
+
+here, we want to print the output and say thank you. Now, we want to prit Thank you even if there is an error. If there is an error, try will break and Thank you will not be printed. So, for this kind of situation we can use finally. Delete that Thank you from try and after catch block, do,
+finally {
+	sout("Thak you");
+}

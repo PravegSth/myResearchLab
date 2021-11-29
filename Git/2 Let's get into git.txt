@@ -13,6 +13,9 @@ For example purpose,
 -> git config --global user.email 'pravegnsth@gmail.com'
 => Here we setup our username and email
 
+git config --list
+=> It will show all the configuration like username, email etc.
+
 -> git add index.html => To add the index.html in the staging area i.e. the area before adding in the actual repo
 -> git status => It will say index.html can now be commited, and app.js is untracked
 -> git rm --cached index.html => to remove the index.html 
@@ -22,6 +25,13 @@ For example purpose,
 
 -> git add . => To add all the files we have in myapp
 -> git status => Two files can be commited now
+
+To remove the file from the staging area (i.e. before commiting it on local repository), we use git reset fileName.
+-> git reset index.html
+=> It will remove the index.html from the staging area
+-> git reset
+=> It will remove all the files from staging area
+
 After adding the files, if we change some code in index.html and again type git status, it will say index.html is modified. So we have to add it again in the staging area.
 -> git add .
 -> git status => Now two files are ready to commit
@@ -30,8 +40,10 @@ After adding the files, if we change some code in index.html and again type git 
 -> git status => Nothing to commit, because we have already commit all our changes. If we again change some code in file and check the status, then we have to add it and commit again. For eg., if you type something is app.js then,
 -> git add .
 
+
 On the above when we try to commit, it opened vim editor, but we can skip that.
 -> git commit -m 'Changed app.js'
+
 
 
 -> touch .gitignore
@@ -88,3 +100,26 @@ If you want to download all the files/folders from remote repository to your com
 If multiple developers are working on it and if someone made a change, then change the directory to the original folder i.e. myapp and then type following command:
 -> git pull
 => It will update your local repository with any new changes.
+Alwayse do git pull or git pull origin master before you push something to the remote github because if you push without doing the pull then if there are other changes done by other developer, they will be overwritten.
+
+
+If you make some changes and do git status, it will say the file is modified but we can't see what exactly is modified.
+git diff
+=> It will show what did you modify with that file
+
+While working with branches, If you make some changes and commit that change on the local brach other than master, lets say you created 
+git branch testing
+
+Now, you want to push this change to the remote github on the testing branch. Then do,
+git push origin testing
+
+It will create the testing branch on the remote github. In this branch you can do testing works and after the testing we can merge it with the master branch on your local repo then push it on the master branch of remote github. Then to delete the branch, do
+git branch -d testing
+=> It will delete testing branch from local repo
+
+To delete the branch on remote github,
+git push origin --delete testing
+
+To see all the branches in the local as well as remote github,
+git branch -a
+=> It will show all the branches

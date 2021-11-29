@@ -1,0 +1,12 @@
+import java.util.Scanner;
+
+psvm(){
+	Scanner scanner = new Scanner(System.in);
+	sout("Enter your age: ");
+	byte age = scanner.nextByte();
+	sout("Your are " + age);
+}
+
+To get the float value, we use either nextFloat() or nextDouble()
+To get the String, we use either next() or nextLine()
+It is always better to use nextLine() because we use next(), it will if there are multiple string inputs, it will take only input at a time. For eg, to input "Tech Vitals", we have to use next() 2 times, but nextLine() can input multiple string inputs at the same time.

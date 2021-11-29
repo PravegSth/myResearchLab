@@ -58,3 +58,117 @@ function submitFormData(){
 	console.log('Payment button clicked')
 	
 }
+
+Now, here, if the user is already logged in, we don't want the form to display Name and Email field. And also, if the order contains all the digital product, then we don't even need to display any form because we don't need to ship it.
+under the if(shipping == 'False') { }, do
+if(user != 'AnonymousUser'){
+	document.getElementById('shipping-info').innerHTML = ''
+}
+
+if(shipping == 'False' && user != 'AnonymousUser'){
+	//Hide entire form if user is logged in and shipping is false
+	document.getElementById('form-wrapper').classList.add("hidden");
+	//Show payment if logged in user wants to buy an item that does not require shopping
+	document.getElementById('payment-info').classList.remove("hidden");
+}
+
+Now, we'll send all the form value to the backend. After var shipping = '{{order.shipping}}', do
+var total = '{{order.get_cart_total}}'
+
+In the function sumbitFomrData(){ }, under console.log, do
+var userFormData = {
+	'name': null,
+	'email': null,
+	'total': total,
+}
+
+var shippingInfo = {
+	'address': null,
+	'city': null,
+	'state': null,
+	'zipcode': null,
+}
+
+if(shipping != 'False'){
+	shippingInfo.address = form.address.value
+	shippingInfo.city = form.city.value
+	shippingInfo.state = form.state.value
+	shippingInfo.zipcode = form.zipcode.value
+}
+
+if(user == 'AnonymousUser'){
+	userFormData.address = form.name.value
+	userFromData.city = form.email.value
+}
+
+
+Now, we will process this order.
+
+Go to views.py, under def updateItem view, do
+def processOrder(request):
+	return JsonResponse("Payment complete", safe=False)
+
+In urls.py, add
+path('process_order/', views.processOrder, name="process_order"),
+
+In checkout.html, after if(user == 'AnonyousUser') where we setup userFormData.name and userFormData.email, do
+var url = '/process_order/'
+fetch(url,{
+	method: 'POST',
+	headers: {
+		'Content-Type': 'application/json',
+		'X-CSRFToken': csrftoken
+	},
+	body:JSON.stringify({'form': userFormData, 'shipping': shippingInfo})
+})
+.then((response) => response.json())
+.then((data) => {
+	console.log('Success:', data);
+	alert('Transaction completed');
+	window.location.href = "{% url 'store' %}"
+})
+
+Now, we will use the timestamp for our transaction_id. So in the views.py, do import datetime, 
+under def processOrder(request):, do
+transaction_id = datetime.datetime.now().timestamp()
+data = json.loads(request.body)
+
+if request.user.is_authenticated:
+	customer = request.user.customer
+	order, created = Order.objects.get_or_create(customer=customer, compete=False)
+	total = float(data['form']['total'])
+	order.transaction_id = transaction_id
+
+	if total == order.get_cart_total:
+		order.complete = True
+	order.save()
+
+	if order.shipping == True:
+		ShippingAddress.objects.create(
+			customer = customer,
+			order = order,
+			address = data['shipping']['address']
+			city = data['shipping']['city']
+			state = data['shipping']['state']
+			zipcode = data['shipping']['zipcode']
+		)
+
+else:
+	print('User is not logged in') 
+
+
+NOTE: Even if the user has not selected any items, there will be an instance in the Order model, so that we can display 0 items in the cart icon.
+
+
+CSRF token not generating issue:
+In this project, when the guest user is checking out for the first time or when the use is checking out in the incognito mode, the csrf token is not being generated which is creating the forbidden error.
+So we have two fixes for this. The first one is the quick fix,
+Here, we are going to create csrf_exempt view that is when post data is sent to this view, there is no need of csrf token.
+Go to views.py, above def processOrder(request):, do
+from django.views.decorators.csrf import csrf_exempt
+@csrf_exempt
+
+Another way is to add csrf token after the <form> tag in our template just like we normally do in django, so in checkout.html, under <form id="form">, do
+{% csrf_token %}
+When we add csrf_token under form, the form creates a hidden input field for csrf token. So we can access this csrf token. In the javasript code, after var form = document.getElementById('form'), do
+csrftoken = form.getElementsByTagName("input")[0].value

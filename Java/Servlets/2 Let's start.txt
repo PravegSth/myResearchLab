@@ -1,0 +1,18 @@
+In Eclipse, open Java EE perspective. If you don't have Java EE perspective, go to help install new software, then slect the one that has Web,xml,server etc.
+
+Then you will see you have Java EE perspective.
+
+In the bottom where you get output, there you will see Servers. Click on it and select connect the server.
+
+Now, first you need to download Tomcat. Then click on Connect the server. Now, browse the folder where you installed the tomcat. Now, click on start. Now, in the localhost:8080, tomcat will run.
+
+Now, to create a project,
+Click new -> Dynamic web project
+Give it a name -> Next
+Check on get web.xml file which is a deployment dexcriptor.
+
+Now, in the project, There is a folder Java Resources, inside there is src folder. Here we write our java code.
+In the Web Content folder, we have META-INF and WEB-INF folder. Inisde WEB-INF we have web.xml
+
+To create a html page, right click on your project name and create new HTML file "index.html". It will be created inside WebContent folder. Now write Hello World and run the file. It will run on the interal web browser of Eclipse. You can choose external web browser. Go to window -> Web Browser -> Chrome
+Now when you run the file, it will open on Chrome.

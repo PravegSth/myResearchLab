@@ -1,0 +1,56 @@
+Now, let's create a servlet.
+
+We will create a form in our index.html and pass the form data to servlet.
+<form action="add">
+	Number 1: <input type="text" name="num1"> <br>
+	Number 2: <input type="text" name="num2"> <br>
+	<input type="submit" value="Add">
+</form>
+
+Here we are passing the num1 and num2 to add which is the url /add
+
+Now, let's create a servlet which is simply a java class that extends HttpServlet.
+Right click on your project, create new class, give package name like com.techvitals and create a class AddServlet. It will create it inside Java Resources folder.
+now, extend HttpServlet
+
+public class AddServlet extends HttpServlet{
+	public void service(HttpServletRequest req, HttpServletResponse res) throws IOException {
+		int i = Integer.parseInt(req.getParameter("num1"));
+		int j = Integer.parseInt(req.getParameter("num2"));
+		=> Here we are receiving num1 and num2
+		
+		int k = i + j;
+		
+		sout("The sum is: " + k);
+		=> It will print on console, but we want to print on html page
+		
+		PrintWriter out = res.getWriter();		
+		out.println("The sum is: " + k);
+
+		OR
+
+		res.getWriter().println("The sum is: " + k);
+		=> It will print on browser
+
+		[NOTE: res.gerWriter() must be inside try catch but we can add throws IOException on the method to avoid that.]
+		
+	}
+}
+
+Here, we created the servlet but we need to link this servlet to our related url i.e. /add
+
+Open web.xml,
+go to source,
+Inside <web-app> </web-app>, write
+<servlet>
+<servlet-name>AnyName</servlet-name>
+<servlet-class>com.techvitals.AddServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>AnyName</servlet-name> [NOTE: Name must be same in both tags]
+<url-pattern>/add</url-pattern>    [NOTE: This is the url]
+</servlet-mapping>
+
+Now, when you run the index.html and give num1 and num2, it will open /add and display
+The sum is: value

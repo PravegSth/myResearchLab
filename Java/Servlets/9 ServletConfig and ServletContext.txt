@@ -1,0 +1,43 @@
+ServletConfig and ServletContext are basically used to set initial values in the servlet. We can mainly use it for username, password of database or filepath etc.
+
+In the web.xml,
+<context-param>
+<param-name>name</param-name>
+<param-value>Praveg</param-value>
+</context-param>
+
+<context-param>
+<param-name>phone</param-name>
+<param-value>Iphone</param-value>
+</context-param>
+
+In the servlet,
+Printwriter out = res.getWriter();
+
+ServletContext ctx = getServletContext();  //getServletContext() is in HttpServlet class
+String str = ctx.getInitParameter("name");
+
+out.println("Hi <br>" + str);
+=> It will print Hi Praveg
+
+ServletConfig:
+When we use ServletContext to store values, it will be shared by all the servlets so they can be accessed from all the servlets.
+If we want to configure the initial value only for a particualr servlet, we use ServletConfig.
+
+ServletConfig is created within the <servlet> </servlet> in web.xml
+<servlet>
+<servlet-name>abc</servlet-name>
+<servlet-class>com.techvitals.MyServlet</servlet-class>
+
+<init-param>
+	<param-name>name</param-name>
+	<param-value>Mukesh</param-value>
+</init-param>
+</servlet>
+
+Here, we set the ServletConfig for MyServlet. so,
+MyServlet,
+ServletConfig cg = getSevletConfig();
+String str = cg.getInitParmater("name");
+out.println(str);
+=> It will print Mukesh

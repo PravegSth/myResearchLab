@@ -1,0 +1,50 @@
+First, let's create a database. Here we are using mysql. WE can use mysql workbench for GUI.
+Database name: Praveg
+Table name: login
+fields: uname varchar(20), pass varchar(20)
+
+uname: praveg		uname: test
+pass: SundaY@1		pass: test
+
+
+Create a java dao class, LoginDAO.java
+public class LoginDAO {
+	String sql = "select * from login where uname=? and pass=?";
+	String url = "jdbc:mysql://localhost:3306/Praveg";
+	String username = "root";
+	String password = "root";
+
+	public boolean check(String uname, String pass) throws Exception {
+		Class.forName("com.mysql.jdbc.Driver");		
+		Connection con = DriverManager.getConection(url,username,password);
+		PreparedStatement st = con.prepareStatement(sql);
+		st.setString(1, uname);
+		st.setString(2, pass);
+
+		ResultSet rs = st.executeQuery();
+		if(rs.next()) {
+			return true;
+		}
+		
+		return false;
+	}
+}
+
+
+In the login.java,
+void doPost() {
+	String uname = request.getParameter("uname");
+	String pass = request.getParameter("pass");
+
+	LoginDAO dao = new LoginDAO();
+	
+	if(dao.check(uname, pass)){
+		HttpSession session = request.getSession();
+		session.setAttribute("username", uname);
+		response.sendRedirect("welcome.jsp");
+	}
+
+	else {
+		response.sendRedirect("login.jsp");
+	}
+}

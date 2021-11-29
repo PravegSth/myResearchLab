@@ -1,0 +1,37 @@
+We know how to make models in django. We know about CharField, FloatField, DecimalField, DateTimeField, BooleanField, and also the realtionship field. 
+We can also define the dropdown field, i.e. the field with choices.
+When we define field with realtionship, it will also give us choices with dropdown, but here I'm talking about normal fields not the one with realtionship.
+
+For eg., let's say we have a Product model. Here we have a field "category" and we want to give our own choices for this field.
+class Product(models.Model):
+	CATEGORY = (
+		('Indoor', 'Indoor'),
+		('Out Door', 'Out Door'),
+		)
+	
+	name = models.CharField(max_length=200, null=True)
+	price = models.FloatField(null=True)
+	category = models.CharField(max_length=200, null=True, choices=CATEGORY)
+
+=> Here, in the Product model, we have a category which is a CharField. Here, we have defined choices in this field, so we can choose a value from the CATEGORY tuple, so the value for category field can be either 'Indoor' or 'Out Door'. We can't give any other value for this field other than those choices.
+
+Let's see a similar example,
+class Order(models.Model):
+	STATUS = (
+		('Pending', 'Pending'),
+		('Out for delivery', 'Out for delivery'),
+		('Delivered', 'Delivered'),
+		)
+
+	date_created = models.DateTimeField(auto_now_add=True, null=True)
+	status = models.CharField(max_length=200, null=True, choices=STATUS)
+
+=> Here, the status field has three choices i.e. Pending, Out for delivery & Delivered.
+
+
+Counting the instance of the objects:
+orders = Order.objects.all()
+total_orders = orders.count() => It will return the total number of instance of Order
+
+pending = orders.filter(status='Pending').count() => It will return the total number of pending Order
+delivered = orders.filter(status='Delivered').count() => It will return the total number of delivered Order

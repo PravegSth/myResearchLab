@@ -1,0 +1,26 @@
+int result = Math.round(1.1F);
+=> 1
+
+int result = (int)Math.ceil(1.1F);
+=> 1
+
+int result = (int)Math.floor(1.1F);
+=> 1
+
+int result = Math.max(1, 2);
+=> 2
+
+int result = Math.min(1, 2);
+=> 1
+
+double result = Math.random()
+=> gives random number
+
+To get the number between 1 to 100,
+double result = Math.random() * 100;
+
+
+int result = (int) (Math.random() * 100);
+=> Math.random() creates a double number, so for integer number we are casting it. If we do 
+(int) Math.random() * 100, here only the Math.random() will be casted into int, but we also want * 100 to be included for casting, that's why we are putting the entire operations inside bracket like this,
+(int) (Math.random() * 100);

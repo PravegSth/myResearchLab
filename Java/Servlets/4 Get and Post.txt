@@ -1,0 +1,14 @@
+It's not a good practice to use service() method.
+
+Get is used while fetching data from server. Get will display data on url.
+Post is used to submit data to server. Post will not display data on url.
+
+We can let our servlet to decide which request to work with.
+For eg, if we just want to work with post request, then instead of using
+public void service(req, res), we will use
+public void doPost(req, res)
+=> Now, our servlet will only work for post request. So if the request is Get request, it will display Get method not supported.
+
+We can use doGet(req, res) to work will only Get request.
+
+You can define both doGet() and doPost() in your servlet and define same or different tasks inside.

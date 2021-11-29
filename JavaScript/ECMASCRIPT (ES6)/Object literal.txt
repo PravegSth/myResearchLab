@@ -1,6 +1,6 @@
 Normal Object:
 var name = "Crystal";
-var bell = "Black";
+var belt = "Black";
 var ninja = {
 	name: name,
 	belt: belt;

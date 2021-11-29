@@ -1,0 +1,34 @@
+ws_server.py:
+
+import asyncio
+import websockets
+
+async def response(websocket, path):
+  # Wait for the message to send from the client
+  message = await websocket.recv()
+  print(f"We got the message: {message}")
+  
+  # After getting the message, let's send some response
+  await websocket.send("I can confirm I got your message")
+
+# Starting the server with the ip and port
+start_server = websocets.serve(response, 'localhost', 8848)
+asyncio.get_event_loop().run_until_complete(start_server)
+asycnio.get_event_loop().run_forever()
+
+
+we_client.py:
+
+import asyncio
+import websockets
+
+async def message():
+  # connect the websocket server to send message
+  async with websockets.connect("ws://localhost:8848) as websocket:
+    msg = input("What do you want to send: ")
+    await websocket.send(msg)
+
+    # now lets get the response sent from the websocket server
+    print(await socket.recv())
+
+asyncio.get_event_loop().run_until_complete(message())

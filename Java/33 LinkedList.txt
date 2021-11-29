@@ -1,0 +1,89 @@
+LinkedList is basically the collection of nodes.
+Each Node has a data and reference to another node.
+
+In Single LinkedList, there is a reference for the next node, In Double LinkedList, there are references for next and previous node.
+
+[NOTE: LinkedList class is already in the Collection package.]
+
+Node.java,
+public class Node {
+	int data;
+	Node next;
+}
+
+LinkedList.java,
+public class LinkedList {
+	Node head;
+
+	public void insert(int data) {
+		Node node = new Node();
+		node.data = data;
+		node.next = null;
+		
+		if(head==null){
+			head = node;
+		}
+
+		else {
+			Node n = head;
+			while(n.next!=null) {
+				n = n.next;
+			}	
+			n.next = node;
+		}
+	}
+
+	public void show() {
+		Node n = head;
+		while(n != null) {
+			sout(n.data);
+			n = n.next;
+		}	
+	}
+
+	public void insertAtStart(int data) {
+		Node node = new Node();
+		node.data = data;
+		node.next = null
+
+		node.next = head;
+		head = node;
+	}
+
+	// Insert in between
+	public void insertAt(int index, int data) {
+		Node node = new Node();
+		node.data = data;
+		node.next = null;
+
+		if(index == 0){
+			inserAtStart(data);
+			return
+		}
+		
+		Node n = head;
+		for(int i=0; i<index-1; i++){
+			n = n.next;
+		}
+		node.next = n.next;
+		n.next = node;
+	}
+
+	public void deleteAt(int index) {
+		if(index == 0){
+			head = head.next;
+		}
+		else {
+			Node n = head;
+			Node n1 = null;
+			for(int i=0; i<index-1; i++) {
+				n = n.next;
+			}
+			n1 = n.next;
+			n.next = n1.next;
+			sout(n1.data + " is deleted");
+			n1 = null;
+		}
+	}
+}
+

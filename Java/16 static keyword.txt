@@ -1,0 +1,47 @@
+When we use static keyword while creating a variable, method or nested class, that means we can access those varaible, method or nested class without creating an object of the class on which they are declared.
+For eg,
+
+public class Test {
+
+	public static void getName() {
+		sout("My name is Praveg");
+	}
+
+	public static void main(String[] args) {
+		getName();
+		=> Here, getName() is the method of Test class, but since getName() is static, we are able to access it without creating an object of Test class
+	}
+
+}
+
+if getName() was not a static method, i.e.
+public void getName() {
+	sout("My name is Praveg");
+}
+
+here, getName() is no more static, hence we must create an object of Test class to be able to call this method.
+public static void main(String[] args) {
+	Test t1 = new Test();
+	t1.getName();
+}
+
+
+If some other class has static method or variable, we can also access them without creating an object.
+Tuna.java
+class Tuna {
+	public static int num = 1;
+	
+	public static void getNum() {
+		sout(num);
+	}
+}
+
+Now, from Main class,
+Main.java
+class Main {
+	psvm() {
+		int n = Tuna.num;
+		Tuna.getNum();
+		=> Here, we are accessing num and getNum() just with the Class name.
+	}
+}

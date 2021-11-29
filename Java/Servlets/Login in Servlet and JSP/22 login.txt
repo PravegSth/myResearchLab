@@ -1,0 +1,72 @@
+We have login.jsp, welcome,jsp, videos.jsp and aboutus.jsp.
+We want welcome and videos page to be secured page i.e. the user has to login first to go to welcome and videos page.
+
+login.jsp,
+<form action="Login">
+	Enter username: <input type="text" name="uname"> <br>
+	Enter password: <input type="password" name="pass"> <br>
+	<input type="submit" value="Login">
+</form>
+
+Create a servlet to handle the /Login url.
+Login.java,
+public void doGet() {
+	String uname = request.getParameter("uname");
+	String pass = request.getParameter("pass");
+
+	//We can use DAO to check with database, but for now lets do mannual check
+	if(uname.equals("telusko") && pass.equals.("learnings")) {
+		HttpSession sessoin = request.getSession();
+		sessoin.setAttribute("username", uname);		
+
+		response.sendRedirect("welcome.jsp");	
+	}
+	else {
+		response.sendRedirect("login.jsp");
+	}
+}
+
+Now, we want welcome.jsp to be secured page.
+Welcome.jsp,
+
+<body>
+	<%
+		if(session.getAttribute("username")==null) {
+			response.sendRedirect("login.jsp");
+		}
+	%>
+
+	Welcome ${username}
+	<a href = "videos.jsp">Videos here</a>
+
+	<form action="Logout">
+		<input type="submit" value="Logout">
+	</form>
+</body>
+
+Create new servlet for /Logout.
+Logout.java,
+public void doGet() {
+	HttpSession session = request.getSession();
+	session.removeAttribute("username");
+
+	sessoin.invalidate();
+	=> To remove all the related data
+
+	response.sendRedirect("login.jsp");
+	
+}
+
+In the videos.jsp also, we need to use same session code to make it secure page.
+
+Now, when we logout but still if we click on back button, we can go to videos or welcome page. That is fucked up. So let's fix it.
+
+welcome.jsp and videos.jsp,
+before if condition, do
+response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+
+This code works for HTTP 1.1 and above, for older version, you have to add one more header like below:
+response.setHeader("Pragma", "no-cache");
+
+If you are using the proxy server, then you have add following header:
+response.setHeader("Expires", "0");

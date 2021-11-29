@@ -1,0 +1,31 @@
+Let's add new student in the database using DAO.
+public class Main {
+	psvm() {
+		StudentDAO dao = new StudentDAO();
+		Student s2 = new Student();
+		s2.rollno = 15;
+		s2.sname = "Kumar";
+
+		dao.addStudent(s2);
+	}
+}
+
+class StudentDAO {
+	public void addStudent(Student s) throws Exception{
+		String query = "insert into Student values (?,?)";
+		//Create the connection with your database
+
+		PreparedStatement ps = con.prepareStatement(query);
+		ps.setInt(1, s.rollno);
+		ps.setString(2, s.sname);
+
+		ps.executeUpdate();
+	}
+}
+
+class Student {
+	int rollno;
+	String sname;
+}
+
+Write a code for dao.removeStudent(15)

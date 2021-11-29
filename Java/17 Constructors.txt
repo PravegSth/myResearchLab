@@ -1,0 +1,33 @@
+Initialize a variable as soon as you create an object of an class. Constructor is a special method for variable initizliaztion that has the same name as class Name.
+
+Tuna.java,
+public class Tuna {
+	private String girlName;
+
+	//Constructor
+	public Tuna(String name) {
+		girlName = name;
+	}
+
+	public String getName() {
+		return girlName;
+	}
+
+	public void saying() {
+		sout("Your girl name is %s", getName());
+	}
+}
+
+
+Hello.java,
+public class Java {
+	psvm(){
+		Tuna t1 = Tuna("Amrita");
+		t1.saying();
+		=> It will print "Your girl name is Amrita"
+
+		Tuna t2 = Tuna("Ammu");
+		t2.saying();
+		=> It will print "Your girl name is Ammu"
+	}
+}

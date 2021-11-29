@@ -1,0 +1,19 @@
+We can use DecimalFormat class to determine how much decimal point to take.
+
+import java.text.DecimalFormat;
+
+psvm(){
+float num = 3.245324F;
+        System.out.println(num);
+        DecimalFormat dd = new DecimalFormat("#.###");
+
+        System.out.println(dd.format(num));
+	=> 3.245
+
+	DecimalFormat dd = new DecimalFormat("#.##");
+
+        System.out.println(dd.format(num));	
+	=> 3.25
+}
+
+[NOTE: It displays the number in a String type.]

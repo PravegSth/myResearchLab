@@ -1,0 +1,167 @@
+[See threading first before seeing this]
+
+
+import multiprocessing
+import time
+
+start = time.perf_counter()
+
+def do_something():
+	print('Sleeping 1 second...')
+	time.sleep(1)
+	print('Done sleeping...')
+
+p1 = multiprocessing.Process(target=do_something)
+p2 = multiprocessing.Process(target=do_something)
+
+p1.start()
+p2.start()
+
+p1.join()
+p2.join()
+
+finish = time.perf_counter()
+
+print(f'Finished in {finish - start} second(s)')
+
+
+Now, let's run the process 10 times,
+processes = []
+
+for _ in range(10):
+	p = multiprocessing.Process(target=do_something)
+	p.start()
+	processes.append(p)
+
+for process in processes:
+	process.join()
+
+finish = time.perf_counter()
+
+print(f'Finished in {round(finish - start),2)} second(s)')
+
+=> Now the process will run 10 times only within 1 second.
+
+
+We can also send argument in process using args in a list.
+def do_something(seconds):
+	print(f'Sleeping for {seconds} seconds')
+	time.sleep(seconds)
+	print('Done sleeping...')
+
+processes = []
+
+for _ in range(10):
+	p = multiprocessing.Process(target=do_something, args=[2])
+	p.start()
+	processes.append(p)
+
+for process in processes:
+	process.join()
+
+finish = time.perf_counter()
+
+print(f'Finished in {round(finish - start),2)} second(s)')
+
+
+New way of doing multiprocessing,
+import concurrent.futures
+import time
+
+start = time.perf_counter()
+
+def do_something(seconds):
+	print(f'Sleeping for {seconds} seconds')
+	time.sleep(seconds)
+	return 'Done sleeping...'
+
+
+with concurrent.futures.ProcessPoolExecutor() as executor:
+	f1 = executor.submit(do_something, 1)
+	print(f1.result())
+
+
+finish = time.perf_counter()
+
+print(f'Finished in {round(finish - start),2)} second(s)')
+
+
+Now, let's run it 10 times,
+with concurrent.futures.ProcessPoolExecutor() as executor:
+	results = [executor.submit(do_something, 1) for _ in range(10)]
+
+	for f in concurrent.futures.as_completed(results):
+		print(f.result())
+
+
+finish = time.perf_counter()
+
+print(f'Finished in {round(finish - start),2)} second(s)')
+
+
+We can run each processes for differnt amount of seconds as we did in the threads. If we use executor.submit, it will run and complete whichever process takes minimum time, but if we want them to complete in order, we use executor.map just like we did in the threads.
+
+
+Real life example,
+import time
+from PIL import Image, ImageFilter
+
+img_names = [
+	'photo-112222-fddd.jpg',
+	'photo-112233-fddd.jpg',
+	'photo-112244-fddd.jpg',
+	'photo-112255-fddd.jpg',
+	'SOME MORE PICS'
+]
+
+t1 = time.perf_counter()
+
+size = (1200, 1200)
+
+for img_name in img_names:
+	img = Image.open(img_name)
+	
+	img = img.filter(ImageFilter.GaussianBlur(15)) => just making blur effect
+
+	img.thumbnail(size) => resizing the image
+	img.save(f'processed/{img_name}')  => saving image in processed directory
+	print(f'{img_name} was processes...')
+
+t2 = time.perf_counter()
+
+print(f'Finished in {t2 - t1} seconds')
+
+=> Right now, all the images will be processed synchronously taking longer time. 
+Now, let's use multiprocessing.
+
+import concurrent.futures
+import time
+from PIL import Image, ImageFilter
+
+img_names = [
+	'photo-112222-fddd.jpg',
+	'photo-112233-fddd.jpg',
+	'photo-112244-fddd.jpg',
+	'photo-112255-fddd.jpg',
+	'SOME MORE PICS'
+]
+
+t1 = time.perf_counter()
+
+size = (1200, 1200)
+
+def process_image(img_name):
+	img = Image.open(img_name)
+	
+	img = img.filter(ImageFilter.GaussianBlur(15)) => just making blur effect
+
+	img.thumbnail(size) => resizing the image
+	img.save(f'processed/{img_name}')  => saving image in processed directory
+	print(f'{img_name} was processes...')
+
+with concurrent.futures.ProcessPoolExecutor() as executor:
+	executor.map(process_image, img_names)
+
+t2 = time.perf_counter()
+
+print(f'Finished in {t2 - t1} seconds')

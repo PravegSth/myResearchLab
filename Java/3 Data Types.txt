@@ -1,0 +1,74 @@
+Variables:
+Integer variable:
+int age = 30;
+System.out.println(age);
+=> It will print 30
+
+Primitive types(for simple values) & Reference types(for complex values)
+Primitive types:
+byte, short, int, long [For non decimal numbers]
+float, double [For decimal numbers]
+char [For single character]
+boolean [For true or false]
+
+Most times, we use int for storing numbers. But for the large numbers, we will need to use long. But even if we create a long variable to store number, java views it as an integer, so we have to add L in the value.
+Eg.,
+long largeNumber = 123456789L;
+=> here, we added L at the ending
+
+When we have to store decimal number, we normally use float. But, java views the decimal number as a double. So, if we create float variable, we have to add F at the endgin.
+Eg.,
+float price = 10.99F;
+
+
+Reference types:
+date, mail message
+
+Date:
+import java.util.Date
+
+public static void main() {
+	Date now = new Date();
+	sout(now)
+	=> It will print the current date and time
+}
+
+Point. Point is also a Reference type.
+import java.awt.Point
+
+psvm(){
+	Point point1 = new Point(x:1, y:1);
+	Point point2 = point1;
+	point1.x = 2;
+	sout(point2)
+	=> here, x will be 2 for point2 as well
+}
+
+So, In Primitive type, the memory holds the value of those types. But in reference type, the memory holds the address or the referece of those types.
+i.e.
+Primitive type:
+byte x = 1;
+byte y = x;
+x = 2;
+sout(x) => 2
+sout(y) => 1
+Here, for x and y, seperate values are stored in memory so value or x and ya re independent.
+
+Reference type,
+Point point1 = new Point(x:1, y:1);
+Point point2 = point1;
+point1.x = 2;
+sout(point1.x) => 2
+sout(point2.x) => 2
+Here, point1 stores the address for it's value, when point2 is assigned with point1, point2 is storing the address of point1 not the value. So, both point1 and point2 have the same address, so when we change the value for one point, another point is also changed.
+
+
+How to know the data type of variable?
+String name = "Praveg";
+Integer age = 25;
+
+sout(name.getClass().getName())
+=> java.lang.String
+
+sout(age.getClass().getName())
+=> java.lang.Integer

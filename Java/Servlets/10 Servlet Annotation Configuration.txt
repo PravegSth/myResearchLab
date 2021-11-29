@@ -1,0 +1,16 @@
+So far we are using web.xml, but we can use Servlet Annotation to ignore using web.xml.
+
+We are using AddServlet for /add url. Now let's remove the <servlet> tags from web.xml, and go to AddServlet.java,
+
+@WebServlet("/add")
+public class AddServlet extends HttpServlet {
+	......
+}
+
+
+SqServlet.java,
+@WebServlet("/sq")
+public class SqServlet extends HttpServlet
+{
+	....
+}

@@ -1,0 +1,127 @@
+Now, we can either create a dynamic web project OR we can create maven project. We can also convert our web project into maven project.
+
+Why maven project?
+When we create a web project, for the dependencies we have to download the jar files and store it into our Web-INF lib folder and also include them in our project by adding build. For eg., mysql connector. When we work on the big project, where we need lots of jar file in our project, we might get issue on our project because of all those depency requirements.
+When we work with maven project, maven will take care of that. We can simply configure some code to let maven know what jar file we need for eg, mysql connector or spring dependency or anything, and then maven will give us those jar files.
+
+First, let's create a database
+database: navin
+table: alien
+fields: aid 	aname 	  tech
+
+So, let's create new -> other -> Maven Project
+Project type: weapp
+Group Id: com.techvitals (for eg.)
+Artifact Id: ServletMavenDemo
+NEXT
+
+Now, right click on ServletMavenDemo -> Libraries -> Maven Dependencies
+Here, you will find junit.jar file.
+Now we want mysql-connector.jar file,
+So we need to let maven know that we want mysql connector. We do that using pom.xml file. pom(project object model) is inside our project folder. Open it.
+
+Go to mvnrepository.com and search for mysql connector. Click any version, it will show your the maven code, copy that and paste it inside <dependencies> </dependencies>
+
+Now, maven will automatically download the jar file and include it in Maven Dependencies.
+
+We can have jsp file inside src -> main -> webapp
+We also need to connect our project with tomcat.
+Right click on your project -> Properties -> Targeted Runtimes and check the Apache Tomcat -> OK
+
+Insdie Web-INF, lets create index.jsp,
+<form action = "getAlien">
+	<input type="text" name="aid">
+	<input type="submit">
+</form>
+
+If your project doesn't have java folder, you have to create a java folder in the src/main folder of your project.
+Now, right click on your project and create new servlet, give the package name (eg. com.techvitals.web) and create GetAlienController.java
+
+In, Url mappings
+pattern: /getAlien
+[In web.xml, it will automatically does all the servlet mapping.]
+
+Now, we have GetAlienController servlet,
+publi void doGet() {
+	int aid = Integer.parseInt(request.getParamter("aid"));
+	//We want to fetch value from alien table.
+	
+}
+
+Now we need object of the alien table. So create a new class in your java folder, give package name (eg. com.techvitals.web.model)
+Alien.java
+
+public class Alien {
+	private int aid;
+	private String aname;
+	private String tech;
+
+	//Create getters and setters for all the variables
+
+	public String toString() {
+		return "Alien [aid=" + aid + ", aname=" + aname + ", tech=" + tech + "]";
+	}
+}
+
+Now, let's go back to GetAlienController.java,
+publi void doGet() {
+	int aid = Integer.parseInt(request.getParamter("aid"));
+	
+	Alien a1 = new Alien();	
+}
+
+Now, servlet should only be used to process that user request and return the service as a view. Here we need to connect with our database. We use 7 steps of jdbc to connect with database. But its not a good practice to process that jdbc code inside servlet, it is ideal to use DAO layer for the jdbc processing.
+So, create new class in java folder,
+Name: AlienDao.java
+package: com.techvitals.web.dao
+
+public class AlienDao {
+	public Alien getAlien(int aid) {
+		Alien a = new Alien();
+		a.setAid(10);
+		a.setAname("Praveg");
+		a.setTech("Java");
+
+		return a;
+		[Here we are just returning garbage data i.e. not from the database.]
+	}
+}
+
+now, in GetAlienCotroller.java,
+AlienDao dao = new AlienDao();
+Alien a1 = dao.getAlien(aid);
+=> Here we want that if we pass 1 o getAlien(), we want to get Alien object with the user id 1. And to display the data, we use jsp file which is a view. Create new jsp file in your project, showAlien.jsp, now in the GetAlienController.java,
+request.setAttribute("alien", a1);
+
+RequestDispatcher rd = request.getRequestDispatcher("showAlien.jsp");
+rd.forward(request, response);
+
+In showAlien.jsp,
+<body>
+	<%
+		Alien a1 = (Alien) request.getAttribute("alien");
+		out.println(a1);
+	%>
+</body>
+
+Now, it will print the value based on the garbage data on AlienDao. But now, let's connect to our database
+to fetch the real values.
+go to AlienDao.java, import java.sql.*; and then,
+public Alien getAlien(int aid) {
+	Alien a = new Alien();
+	
+	Class.forName("com.mysql.jdbc.Driver");
+	Connection con = DriverManager.getConnection(url, uname, pass);
+	Statement st = con.createStatement();
+	ResultSet rs = st.executeQuery("select * from alien where aid=" + aid);
+	if(rs.next()) {
+		a.setAid(rs.getInt("aid"));
+		a.setAname(rs.getString("aname"));
+		a.setTech(rs.getString("tech"));
+	}
+
+	return a;
+}
+
+
+Now, i have a assignment for you. Create a jsp that ask for aid, aname and tech. Then after you fill that it should add the new alien in the database.

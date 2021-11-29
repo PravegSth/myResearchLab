@@ -1,0 +1,15 @@
+NumberFormat class is defined in java.text
+
+import java.text.NumberFormat;
+
+psvm(){
+	NumberFormat currency = NumberFormat.getCurrencyInstance();
+	String result = currency.format(1234567.891);	
+	sout(result);
+	=> $1,234,567.89
+
+	NumberFormat percent = NumberFormat.getPercentInstance();
+	String result = percent.format(0.1);	
+	sout(result);
+	=> 10%
+}

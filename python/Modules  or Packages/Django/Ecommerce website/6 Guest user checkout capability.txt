@@ -1,0 +1,229 @@
+Before we go for guest user capability, let's change the field type of price in Product Model from FloatField into DecimalField. So, in class Product, do
+price = models.DecimalField(max_digits=7, decimal_places=2)
+
+When we are dealing with money, it is better to use decimal field instead of float field.
+
+makemigrations and migrate.
+
+
+Okay, now we will be using cookies so that when the user logs out and comes back again after few days, the items he selected are still in the cart.
+
+In the main.html, after var csrftoken = getToken('csrftoken'), do
+
+function getCookie(name) {
+	//Split cookie string and get all individual name=value pairs in an array
+	var cookieArr = document.cookie.split(";");
+
+	//Loop through the array elements
+	for(var i = 0; i < cookieArr.length; i++) {
+		var cookiePair = cookieArr[i].split("=");
+
+		/* Removing whitespace and compare it with the given string */
+		if(name == cookiePair[0].trim()) {
+			// Decode the cookie value and return
+			return decodeURIComponent(cookiePair[1]);
+		}
+	}
+	
+	// Return null if not found
+	return null;
+}
+var cart = JSON.parse(getCookie('cart'))
+
+if(cart == undefined){
+	cart = {}
+	console.log('Cart was created')
+	document.cookie = 'cart=" + JSON.stringify(cart) + ";domain=;path=/"
+}
+
+console.log('Cart:', cart)
+
+
+Add and remove items from our cart:
+In cart.js, above function updateUserOrder(productId, action), do
+function addCookieItem(productId, action){
+	console.log('Not logged in..')
+}
+
+Just above this function that we created, we have a for loop,there, in the if(user === 'AnonymousUser'), replace console.log('Not logged in') with addCookieItem(productId, action)
+
+In function addCookieItem(...), under console.log, do
+if(action == 'add'){
+	if(cart[productId] == undefined){  => we can access cart variable bcoz it is created in main.html
+		cart[productId] = {'quantity': 1}
+	}
+	else{
+		cart[productId]['quantity'] += 1	
+	}
+}
+
+if(action == 'remove'){
+	cart[productId]['quantity'] -= 1
+
+	if(cart[productId]['quantity'] <= 0) {
+		console.log('Removed Item')
+		delete cart[productId]
+	}
+}
+console.log('Cart:', cart)
+document.cookie = 'cart=' + JSON.stringify(cart) + ";domain=;path=/"
+location.reload()
+=> Okay, now when we add or remove the item in cart, the page is going to reload and in the cart icon, we will get 0 value. But we want the value in cart icon to remain same even after we reload the page, so we are going to use our cookie to let the cart item quantity to be remembered.
+
+Go to views.py, In def cart)(request), under else:, do
+try:
+	cart = json.loads(request.COOKIES['cart'])
+except:
+	cart = {}
+
+Under cartItems = order['get_cart_items'], do
+for i in cart:
+	cartItems += cart[i]["quantity"]
+	=> For now, the cart icon will only change the value in cart template, because we just modified our cart view.
+
+	product = Product.objects.get(id=i)
+	total = (product.price * cart[i]["quantity"])
+
+	order['get_cart_total'] += total
+	order['get_cart_items'] += cart[i]["quantity"]
+
+	item = {
+		'product': {
+			'id': product.id,
+			'name': product.name,
+			'price': product.price,
+			'imageURL': product.imageURL
+		},
+		'quantity': cart[i]["quantity"],
+		'get_total': total
+	}
+	items.append(item)
+
+	if product.digital == False:
+		order['shipping'] = True
+
+Here, when the user add product in the cart, it gets added. But after adding the product, if we delete the product in the database, then in the cart.html we'll get error because it will not find that product with that id.
+So, we should put all the above code inside for loop in try except.
+for i in cart:
+	try:
+		// All the above code
+
+	except:
+		pass
+
+For now, we have we can display the total items in cart icon only in cart view, to display it in all the view, we have to repeat all that code in all the view which is not a good idea.
+So we are going to create a function, and we will move all the code in the else condition of the cart view in that function.
+
+In store folder, create utils.py and do
+import json
+from .models import *
+
+def cookieCart(request):
+	/* Copy paste all the code in the else part of cart view i.e. from
+	try:
+		car = json.loads(request.COOKIES['cart']) to
+	except:
+		pass */
+	return {'cartItems': cartItems, 'order': order, 'items': items}
+
+In the views.py, do
+from .utils import cookieCart
+
+In the cart view, delete everything after else: and do
+cookieData = cookieCart(request)
+cartItems = cookieData['cartItems']
+order = cookieData['order']
+items = cookieData['items']
+
+Copy those 4 lines of codes i.e. from cookieData to cookieData['items'], go to checkout view, replace all the codes in else: with those 4 lines of codes.
+
+In the store view, in the else:, delete all the codes and do
+cookieData = cookieData(request)
+cartItems = cookieData['cartItems']
+=> Here we just need total no. of cart items to show in cart icon
+
+Okay, our views look a bit cleaner. Let's make it more clean. So, in all the three views, we have similar code i.e. we have similar if and else conditions. So we are going to make another function for the if and else.
+
+In utils.py, after the cookieData function, create another function,
+def cartData(request):
+	/* copy paste all the if and else code from checkout view */
+	return {}
+
+In the views.py, import cartData
+In the checkout view, excpet the last two lines remove all the codes with following,
+data = cartData(request)
+cartItems = data['cartItems']
+order = data['order']
+items = data['items']
+
+do the same thing in cart view.
+
+In the store view, except the last 3 lines of codes change every code with following,
+data = cartData(request)
+cartItems = data['cartItems']
+
+
+Now, let's setup checkout process.
+Go to checkout.html, in the <script> tag, after alert('Transaction completed'), do
+cart = {}
+document.cookie = 'cart=' + JSON.stringify(cart) + ";domain=;path=/"
+=> Here we cleared the value of cart cookie and set new value for it. So what we are doing is, after the user clicks on "make payment" button, the order will be placed and we will have to empty the cart for the next order. So, after clicking on make payment, cart value will be zero for the next order.
+
+Now, we will save the order in database.
+Go to views.py and in processOrder view, in the else: after print('User is not logged in..'), do
+print('COOKIES:', request.COOKIES)
+name = data['form']['name']
+email = data['form']['email']
+
+cookieData = cookieCart(request)
+items = cookieData['items']
+
+customer, created = Customer.objects.get_or_create(
+	email = email,
+	)
+customer.name = name
+customer.save()
+
+order = Order.objects.create(
+	customer = customer,
+	complete = False,
+	)
+
+for item in items:
+	product = Product.objects.get(id=item['product']['id'])
+	=> Here, we are getting the id of product from cookieCart() function
+
+	orderItem = OrderItem.objects.create(
+		product=product,
+		order = order,
+		quantity = item['quantity']	
+		)
+
+Now, in the processOrder view, in the if condition, copy the code from
+total = float(data['form']['total']) to order.save()
+delete that code from there i.e. delete it from if condition and paste the code after else condition i.e. above the return JsonResponse('...')
+
+We did that because we want to save the order for both authenticated and guest user.
+
+Also, copy everything of "if order.shipping == True" from if condition, delete it from if condition and paste the code after order.save() i.e.
+
+order.save()
+
+if order.shipping == True:
+	ShippingAddress.objects.create(
+		// all the code //
+		)
+
+return JsonResponse('...')
+
+
+Okay, now in the else: part of our processOrder view, we have really long code. let's create another function or this long code in utils.py.
+So, go to utils.py and do,
+def guestOrder(request, data):
+	/* copy paste everything that is inside else: part of processOrder */
+	return customer, order
+
+In the views.py, import guestOrder
+In the processOrder view, after else:, do
+customer, order = guestOrder(request, data)
+

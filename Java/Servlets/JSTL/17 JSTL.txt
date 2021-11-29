@@ -1,0 +1,46 @@
+JSTL(JSP Standard Tag Library):
+
+Let's first create a servlet and call the JSP file from it,
+@WebServlet("/DemoServlet")
+class DemoServlet,
+String name = "Praveg";
+
+request.setAttribute("label", name);
+
+RequestDispatcher rd = request.getRequestDispatcher("display.jsp");
+=> Here we are calling display.jsp
+
+rd.forward(request, response);
+
+
+display.jsp,
+<body>
+<%
+	String name = request.getAttribute("label").toString();
+	out.println(name);
+
+	OR
+
+	${label}
+	=> It will also print Praveg
+	=> We call this Expression Language(EL). We can use expression language only in JSTL.
+%>
+</body>
+
+In JSLT, we can also use <out> instead of out object. But it is a custom tag. So at top, we have to add,
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+Now, using <c: >, we can use all the custom tags that are availabe in jstl/core. out is one of the custom tags of jstl/core.
+
+<body>
+	${label} <br>
+
+	<c:out value="Hello world" />
+	=> Now it will print,
+	Praveg
+	Hello world
+
+</body>
+
+But, whenever u want to use the JSTL, you have to add the jstl libraray, for eg, jstl-1.2.jar in your Project->Libraries
+Also make sure you have that jar file in Project->Libraries->Web App Libraries Or you can add that library in WebContent->WEB-INF->lib folder.

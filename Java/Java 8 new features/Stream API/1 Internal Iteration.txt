@@ -1,0 +1,47 @@
+Stream API helps to calculate or process your data. In the world of big data, we have a cocept of functional programming.
+Until java 1.7, java focused on object oriented programming where everthing was object.
+Java 8 introduced functional programming.
+Functional programming says, you dont have to focus on how to do things, you just focus on what to do.
+
+Now, 
+class Demo {
+psvm(){
+	List<integer> values = Array.asList(1,2,3,4,5,6);
+	// To get the values, we can use for loop, iterator or enhanced for loop
+
+	//using iterator,
+	Iterator<Integer> i = values.iterator();
+	while(i.hasNext()) {
+		sout(i.next())
+	}
+
+	//Now when we use for loop, that is External iteration.
+	  Using Stream API we can use Internal iteration.
+
+	values.forEach(i -> System.out.println(i));
+
+	//Here, we are just taking one value each time and printing it, so we don't even need to define that variable
+
+	values.forEach(System.out::println);
+	//It is called method reference i.e. call by method or we are passing method in method
+	Here we are saying to forEach that run the println function which is System.out object. so
+	(Class.Object::function) i.e. (System.out::println)
+
+	Now, let's see this with our own method, so let's create a method to print double of number
+	public static void doubleIt(int i) {
+		sout(i * 2);
+	}
+
+	Using lambda,
+	values.forEach(i -> doubleIt(i));
+
+	Using Method reference,
+	values.forEach(Demo::doubleIt);
+	// Here, Demo is the class where doubleIt is the method so Demo::doubleIt
+	[NOTE: doubleIt is the static method that's why we did Class::method, otherwise we had to do Class.Object::method]
+}
+}
+
+
+
+When we publish our code, we should never modify our interface. Eg, if we have interface Actor. Actor is implemented by Hero, Villain, Heroine. Now, after publishing we want to add some new methods in Actor, now if we add the new methods in Actore, then Hero, Villain and Heroine will throw error because they need to implement those new methods. So, whenever we have to add new methods in interface after publishing our code, we have to make them default methods so that other class do not need to implement them.

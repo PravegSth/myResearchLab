@@ -1,0 +1,9 @@
+With AWS, we create our own network called VPC(Virtual Private Cloud)
+
+AWS is presented globally, but AWS infrastructure is divided into various AWS regions. Reigions are geographical areas where AWS resources are located. They are designed to provide services to users that are closest to your region so that it reduce the latency.
+So, it's good to use those regions to deploy your server that are close to your customer location.
+In each regoin, there are multiple availability zones where AWS data centers are located.
+
+
+VPC:
+Its a private subsection of AWS that you control where you can place AWS resources and define who has access to those resources.

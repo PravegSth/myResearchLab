@@ -1,0 +1,55 @@
+Let's do login and logout.
+In the Corey Schafer video, he had used LoginTemplate and LogoutTemplate, but here we will use the authenticate().
+
+So, first create a login form with username/email and password & render it to login.html
+
+In the views.py, do
+from django.contrib.auth import authenticate, login, logout
+
+def loginPage(request):
+	if request.method == 'POST':
+		username = request.POST.get('username')
+		password = request.POST.get('password')
+		=> We are getting 'username' & 'password' from the form i.e. <input name="username"> & <input name="password">
+	
+		user = authenticate(request, username=username, password=password)
+		
+		if user is not None:
+			login(request, user)
+			return redirect('home')
+
+		else:
+			messages.info(request, 'Username OR password is incorrect')
+			=> In the template, print message
+	context = {}
+	return render(request, 'accounts/login.html', context)
+
+
+def logoutUser(request):
+	logout(request)
+	return redirect('login')
+
+
+In urls.py,
+path('login/', views.loginPage, name='login')
+path('logout/', views.logoutUser, name='logout')
+
+
+Now, we have login and logout setup. Now, we must have some webpage for which the use needs to login first. So, we need to define @login_required decorateor on them.
+
+So, in the views.py, do
+form django.contrib.auth.decorators import login_required
+
+now, above all the views that need login authentication, do
+@login_required(login_url='login')
+
+
+Now, We have register.html and login.html, When the user is logged in, we don't want them to go to register page and login page because they are already logged in. So if the user is logged in, when they go to those url, we want them to automatically redirect to some other page lets say the home page.
+So, in the views.py, under def registerPage(request) and def loginPage(request), do
+if request.user.is_authenticated:
+	return redirect('home')
+else:
+	# All the remaining code i.e. rendering in the register page or login page
+
+
+=> Here, we had to repeat the same code on register and login views. Then we had to indent the remaining code on else condition, so this makes our code bit messy. So, for the repeated tasks, in python we basically use the middleware that is a seperate file that handles it. So instead of repeating this same code on register and login views, we will write the code on the seprate file and import it on our views. We will do this on the next lesson, so checkout User authentication 3.

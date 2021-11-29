@@ -1,0 +1,32 @@
+When dealing with CRUD functionality of Models in Djanog, we basically create the model Forms and handle them. But for the delete, we don't need any form. For example, for deleting an instance of Order model, we do
+
+views.py,
+def deleteOrder(request, pk):
+	order = Order.objects.get(id=pk)
+	order.delete()
+
+	return redirect('home')
+
+So, here we don't need any form. But one thing we can do here is, When deleting the instance, first we can confirm it with customer, so When they click Delete, we can give them option to either Cancel it or Confirm it. 
+In that case, we can first create a template let's say order_delete.html, and create a form in this template with Cancel and Confirm option.
+
+order_delete.html,
+<p>Are you sure you want to delte "{{ item }}"<p>
+
+<form method="POST">
+<% crsf_token %}
+
+<a href="{% url 'home' %}"> Cancel </a>
+<input type="submit" name=Submit>
+
+</form>
+
+Now, in the views.py,
+def deleteOrder(request, pk):
+	order = Order.objects.get(id=pk)
+	if request.method == "POST":
+		order.delete()
+		return redirect('home')
+
+	context = {'item': order.product.name}
+	return(request, 'order_delete.html')

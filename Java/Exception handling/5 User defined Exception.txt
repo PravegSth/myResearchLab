@@ -1,0 +1,33 @@
+int i = 5;
+try {
+	if(i < 10) {
+		throw new Exception("Error");
+	}
+}
+catch (Exception e) {
+	sout(e);
+}
+
+It will print java.lang.Exception: Error
+
+
+We can create our cutsome class for our custom exception.
+
+class MyException extends Exception {
+	public MyException(String msg) {
+		super(msg);
+	}
+}
+
+Now,
+int i = 5;
+try {
+	if(i < 10) {
+		throw new MyException("Errrror");
+	}
+}
+catch (MyException e) {
+	sout(e);
+}
+
+It will print MyExceptoin: Errror

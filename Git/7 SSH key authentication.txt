@@ -1,0 +1,19 @@
+Git init:
+copy ssh_url of github
+git remote add origin paste_ssh_url
+
+Generate ssh key:
+ssh-keygen -t ed25519 -C "your_email@example.com"
+
+Add ssh key to ssh-agent:
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519 <- replace the ssh private key with yours
+
+Copy paste your public key on GitHub (Settings -> SSH and GPG keys -> New SSH key)
+
+Test your ssh connection:
+ssh -T git@github.com
+
+
+To restart the dns on robot. (This is not a GIT stuff)
+sudo systemctl restart dnsmasq

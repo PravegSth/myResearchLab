@@ -1,0 +1,52 @@
+Create a django project named proj.
+
+Install celery:
+pip install celery
+
+Install message broker, for now we'll install RabbitMQ. Go to rabbitmq webiste and For windows, first we need to install Erlang and then download the rabbitmq.
+Now, to run the rabbitmq server, go to program files/rabbitmq server/rabigmq_server/sbin
+right click on rabbitmq_server.bat and Run as administrator.
+
+In the base project, create celery.py, and do
+from __future__ import absolute_import, unicode_literals
+import os
+from celery import Celery
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'proj.settings')
+app = Celery('proj')
+app.config_from_object('django.conf:settings', namespace='CELERY')
+app.autodiscover_tasks()
+
+now, create an app named app1
+python manage.py startapp app1
+
+Inside that app1, create tasks.py, and do
+from __future__ import absolute_import, unicode_literals
+from celery import shared_task
+
+@shared_task
+def add(x, y):
+	return x + y
+
+
+Now, in the cmd, activate your virtual environment, and do
+celery -A proj worker -l info --pool=solo
+
+it will connect the celery to rabbitmq since we have rabbitmq server.
+
+Celery gives us two methods; delay and apply_async to run the task.
+
+now, open another terminal, activate your virtual environment, go to python shell,
+python manage.py shell
+
+from app1.tasks import add
+add.delay(2,2)
+
+now, go to your terminal where you started celery, it will show 4 because 2 + 2 = 4
+delay is the default configuration.
+If we want to add our custom delay timer befor the task is executed, we can use apply_async method.
+
+So, go to the python shell and do,
+add.apply_async((3,3), countdown=5)
+
+Now, in the celery terminal, it will display 6 after 5 seconds.

@@ -1,0 +1,82 @@
+We will include Paypal and Debit/Credit card option.
+
+https://developer.paypal.com/demo/checkout/
+Use the above link to integrate paypal buttons. There is client side integration and server side integration. We can use Server side integration for the backend using Python or we can also use client side integration and send the data in the backend. So we will use client side integration and copy the source code.
+
+We will also setup sandbox account that is the account for fake paypal account and fake payment.
+use following link:
+sandbox.paypal.com
+
+If your website doesn't have ssl certificate, debit/credit card buttons will be hidden in the website. because paypal hides the user information.
+In the checkout.html, delete the "make payment" button and also delete the event handler attached to that button.
+
+So, go to checkout.html, replace the <button> Make Payment </button> with,
+<div id="paypal-button-container"></div> 
+=> This is from the source code
+
+go to event handler part, i.e.
+document.getElementById('make-paymet').addEventListener......, and replace it with,
+
+above <script type="text/javascript"> of the <body> tag, do
+<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+
+<script>
+	// Render the Paypayl button .......
+	blah blah blah blah
+
+</script>
+=> These all code are from source code. In this code inside <script> tag, there you will see,
+amount: {
+	value: '0.01'
+}
+this is the amount that we charge customer, so we will make this amount dynamic later.
+
+
+Let's customize our buttons.
+inside <script> tag, under paypal.Buttons({, do
+style:{
+	color: 'blue',
+	shape: 'rect',
+},
+
+We want to disable the PayPal Credit option and only show the paypal option and debit/credit option, you can change the <script src="....."></script> with following by just adding disable-funding=credit
+<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD&disable-funding=credit"></script>
+
+[NOTE: if you want to disable debit/credit card option then you do &disable-funding=card]
+
+
+Now, let's create two sandbox accounts, one for receiving money and another for sending.
+receiving will be business account and sending will be personal account.
+Use following link to create sandbox accounts,
+https://developer.paypal.com/developer/accounts/
+
+Click create account. Choose personal and click create custom account.
+Again create account. Choose business and click create custom account.
+[NOTE: If you don't create custom account and create just a default account, it will gie you default password.]
+
+
+Now, got to paypal, goto dashboard, choose sandbox, create app, 
+app name = ecomdjango
+choose sandbox business account
+You will see client id. 
+In the <script src=.....></script>there is client-id=sb, replace that sb with your client id.
+
+Now when we click on make payment, the payment will go to that dummy account.
+Now, we need to make the amount dynamic.
+
+In checkout.html, in the <script> tag which is under <script src='paypal'.......>, move the var total from our original <script> tag, so 
+var total = '{{order.get_cart_total}}'  will be moved from our origianl <script> to <script> under <script src=...>
+
+In the value: '0.01', replace '0.01' into
+value: parseFloat(total).toFixed(2)
+=> Here we made the total to have 2 decimal value
+
+
+Now we have to process that order in the backend.
+In the <script> under <script src=...>, in the onApprove: function, there is
+alert('Transaction completed by' + .....)
+Replace this alert by,
+submitFormData()
+
+
+Okay, now all the payment now goes to dummy data. But if you want real payment in the real account, the you first create your real business account. Go to paypal dashboard, choose Live instead of Sandbox, ceate app, get client id and replace that client id in the <script src...> then it will take the payment in the real account.

@@ -1,0 +1,9 @@
+git add -A
+=> This is the default command to add everything in the staging area. It will add every change i.e. change in existing file, delted file, new file in the staging area.
+
+git add -u
+=> This is update. It will only add the changes in the existing file. It will not add if there are new files created.
+
+git add .
+=> . means current directory. If there are sub folders in your local repo and you changed your directory inside that sub folder and then do git add ., it will only add the changes that are done inside that sub folder and the changes in the parent folder will not be added.
+but if you do git add -A from sub folder, it will still add the changes in the paretn folder as well.

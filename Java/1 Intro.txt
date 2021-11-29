@@ -1,0 +1,43 @@
+JDK
+It is the environment for java. Download JDK for your OS.
+
+Now we need Code editor. Here, ItelliJ is used in the tutorial. (Community edition)
+
+
+Function:
+ReturnType Name(parameters){
+
+}
+
+If function doens't return anything
+void Name(){
+
+}
+
+main():
+It is the main function. When we run a java code, main() will run.
+void main(){
+
+}
+
+We must also put the main() inside main class. Class contains various functions.
+class Main() {
+
+	void main(){
+
+	}
+}
+
+When a function belongs to a class, we call it a method of that class. So, main() is the method of class Main.
+
+Access modifier:
+Access modifier defines if other classes and methods can acces the classes and methods.
+Access modifier are public, private and protected.
+
+Structure of Java:
+public class Main {
+
+	public void main() {
+
+	}
+}

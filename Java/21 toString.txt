@@ -1,0 +1,29 @@
+public class Dates {
+	private int month;
+	private int day;
+	private int year;
+
+	public Dates(int m, int d, int y) {
+		month = m;
+		day = d;
+		year = y;
+	}
+
+	sout("The constructor for this is %s", this);
+
+	public String toString() {
+		return String.format("%d/%d/%d", month, day, year);
+	}
+}
+
+On the above example, we are trying to print %s i.e. String and the reference is 'this'. 'this' will access the toString() method. We have to name it toString(). So, whatever we return from toString(), that will be stored on 'this'.
+So, if the value for month, day and year are 1,1,2020 then it will print,
+The constructor for this is 1/1/2020, because this has a value "%d/%d/%d"
+
+
+It is like the str or repr method in Python, so when we print the object of the class, it returns whatever the toString() method is returning.
+
+SO, on the above example, if we make an object of Dates and print that object it will return whatever the toString() method is returning.
+Dates d1 = new Dates(3,5,2020);
+sout(d1)
+=> 3/5/2020

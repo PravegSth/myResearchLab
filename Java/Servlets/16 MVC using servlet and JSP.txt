@@ -1,0 +1,7 @@
+JSP must only be used for View code i.e. the code that the customer can see.HTML can only create static view page and JSP can be used to create dynamice view page.
+For the processing code or the backend code or Business Logic, we must Servlet.
+
+
+MVC (Model View Controller)
+When Client sends a request, that request goest to Controller. Servlet is the Controller. Now, when the servlet gets the requst, It calls the View which is JSP and let the JSP to provide the response to client. Now, to provide the response, JSP needs to have data. 
+So, while calling the View or JSP, Servlet also sends the data to it. Servlet first connects to Model which is a database. Here it takes and sends the data in POJO (Plain Old Java Object) format.

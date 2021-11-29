@@ -1,0 +1,112 @@
+node works one one single thread but runs all the processes concurrently via events and callbacks. So it asynchronous.
+EventEmitter calss is used to bind events and event listeners.
+
+NPM (Node Package Manager)
+Used to install node programs/modules.
+
+For eg., 
+npm install express
+It will install express on node_modules folder. If we don't have node_modules folder, then it will create one for us.
+
+npm install -g express
+It will install express globally i.e. on our system so we can access it from anywhere (So not in only the specific application)
+
+Some Popular Modules:
+Express - Web development framework
+Connect - Extensible HTTP server framework
+Socket.io - Server side component for websockets
+Pug - Template engine inspired by HAML
+Mongo/ Mongoose - Wrappers to interact with MongoDB
+Coffee-Script - CoffeeScript compiler
+Redis - Redis client library. It is also a kind of nosql db. But it is also a caching system or message broker.
+
+package.json File:
+It will bee in the root of our package/appication and it tells npm how our package is structured and what to do to install it.
+
+We can create package.json file mannually OR we can use
+npm init
+It will setup package.json
+
+
+Installing node.js,
+Go to nodejs.org and download the recommended version.
+Run the file and install it.
+
+If you go to program files/node, there will be node.exe which will be a command line interface. That is the REPL and we can run JavaScript codes in here.
+
+Now, open cmd. type
+node
+=> This will also make our cmd a node REPL, so we can write JavaScript code here. Type Ctrl+C twice to exit.
+
+Now, let's create a project.
+Create Test folder. Create a file named app.js
+Open app.js in Sublime Text and write,
+console.log('Hello');
+
+Now, in cmd, go to that directory test. Type
+node app.js OR node app
+=> It will run that app.js file and print Hello
+
+Now for the node project, we need package.json file. So in the cmd, inside test, type
+npm init
+=> It will ask some questions, you can enter to keep default values.
+
+In node, you have to create your own server to run your node files. Open app.js, and do
+const http = require('http');
+// http is a module that comes with node, if we were to use express server, then we had to install the express first. //
+
+const hostname = '127.0.0.1';
+const port = 3000;
+
+const server = http.createServer((req, res) => {
+	res.statusCode = 200;
+	res.setHeader('Content-type', 'text/plain');
+	res.end('Hello World!')
+});
+
+server.listen(port, hostname, () => {
+	console.log('Server started on port '+port);
+});
+
+Now, in the cmd, if you do
+node app
+It should start the server and print "Server started on port 3000"
+
+Now, you can go to browser and type http://localhost:3000
+It will print Hello World! on the browser.
+
+
+Now, to load the html file on the browser, we have to add fs i.e. file system. So, change the code of app.js into following,
+const http = require('http');
+const fs = require('fs');
+
+const hostname = '127.0.0.1';
+const port = 3000;
+
+fs.readFile('index.html', (err, html) => {
+	if(err){
+	    throw err;
+	}
+
+	const server = http.createServer((req, res) => {
+	   res.statusCode = 200;
+	   res.setHeader('Content-type', 'text/plain');
+	   => here, if we put 'text/plain' then it will print all the html plain code on browser, so change it to
+	   res.setHeader('Content-type', 'text/html');
+	   res.write(html);
+	   res.end()
+	});
+
+	server.listen(port, hostname, () => {
+	console.log('Server started on port '+port);
+	});
+});
+
+Now, in the folder, create index.html and do,
+<html>
+<body>
+<h1> Hello There </h1>
+</body>
+</html>
+
+Now, restart the server and open in the browser. It will print Hello There in <h1> format.

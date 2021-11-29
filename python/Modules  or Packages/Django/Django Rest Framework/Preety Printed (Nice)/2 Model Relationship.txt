@@ -1,0 +1,61 @@
+Okay, now we will add another model and relate it with the Language Model. 
+If you have created any language in Language Model, then delete them so that it won't create any corrupt data, because now we are going to make a relation with a new model.
+
+What we are going to do is, we are going to create a seperate model for Paradigm, so that we can relate it with the Language model. So, lets make the paradigm field a ForeignKey in Language Model and Create a Paradigm Model.
+
+class Paradigm(models.Model):
+	name = models.CharField(max_length=50)
+
+	def __str__(self):
+		return self.name
+
+class Language(models.Model):
+	name = models.CharField(max_length=50)
+	paradigm = models.ForeignKey(Paradigm, on_delete=model.CASCADE)
+
+	def __str__(self):
+		return self.name
+
+class Programmer(models.Model):
+	name = model.CharField(max_length=50)
+	languages = models.ManyToManyField(Language)
+
+	def __str__(self):
+		return self.name
+
+makemigrations, migrate
+
+So, Paradim and Language has One to Many Relationship & Language and Programmer has Many to Many Relationship.
+
+Go to serailizers.py and add,
+class ParadigmSerializer(serializers.HyperlinkedModelSerializer):
+	class Meta:
+		model = Paradigm
+		fields = ('id', 'url', 'name')
+
+class ProgrammerSerializer(serializers.HyperlinkedModelSerializer):
+	class Meta:
+		model = Programmer
+		fields = ('id', 'url', 'name', 'languages')
+
+In the views.py, add
+class ParadigmView(viewsets.ModelViewSet):
+	queryset = Paradigm.objects.all()
+	serializer_class = ParadigmSerializer
+
+class ProgrammerView(viewsets.ModelViewSet):
+	queryset = Programmer.objects.all()
+	serializer_class = ProgrammerSerializer
+
+In the urls.py of language, under the router.register('languages', views.LanguageView), add
+router.register('paradigms', views.ParadigmView)
+router.register('programmers', views.ProgrammerView)
+
+Now, in the url i.e. localhost:8000, there will be three urls for these three model's api.
+First, go to paradigm url, let's add three paradigms i.e. Object-Oriented, Procedural and Functional
+
+Now, go to url of languages. We can type name, and for the Paradigm, we will have a drop down menu, from where we can select either Object-Oriented, Procedural or Functional because the Language is related with the Paradigm Model.
+Let's create C Procedural, C++ Object-Oreinted, LISP Functional, Java Object-Oreinted, PHP Procedural.
+
+Now, go to url of programmers. We can type name, and for the Languages, there will be the list of all the Languages that we added in the Language Model. Because it is a Many to Many Relatioship, we can select more than one Languages for one programmer.
+Let's create Anthony C++, Java  &  Stacy C,Java,PHP   &   Zoe C++,List   &    Billy PHP

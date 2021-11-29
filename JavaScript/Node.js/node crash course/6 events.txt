@@ -1,0 +1,30 @@
+Create event_demo.js, and do
+const EventEmitter = require('events');
+
+// Create emitter class
+class MyEmitter extends EventEmitter { }
+
+// Init object
+const myEmitter = new MyEmitter();
+
+// Event listener
+myEmitter.on('event', () => console.log('Event Fired!'));
+=> Now, whenever we emit the 'event', it will print 'Event Fired!'
+
+// Init event
+myEmitter.emit('event');
+=> Here we emitted 'event', so it will print 'Event Fired!'
+
+Let's see the practical example of events. In the root file, create logger.js, and do
+const EventEmitter = require('events');
+const uuid = require('uuid');
+
+// uuid simply creates random UUID, so if we type console.log(uuid.v4()); it will print random uuid.
+
+class Logger extends EventEmitter {
+	log(msg) {
+	    // Call event
+	    this.emit('message', { id: uuid.v4(), msg });
+	}
+}
+con

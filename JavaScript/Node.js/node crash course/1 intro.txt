@@ -1,0 +1,58 @@
+Let's create a node project. Create a folder test. Create package.json using
+npm init
+
+We can install modules, like
+npm install uuid
+=> It will create node_moduels folder in the project and add dependencies of uuid. uuid will also get added in the package.json.
+
+We can also install the module for devlopment server only. For that, we can do
+npm install -D nodemon
+=> This will install the nodemon only for dev server.
+
+When we deploy the project on server, or when we move our project somewhere else, we don't need to move the node_modules folder. We can delete it. All the modules and dependencies are added in the package.json file. So we can do,
+npm install
+=> It will automatically create the node_modules folder with all the dependencies we have in package.json file.
+
+
+Let's create index.js and person.js. In person.js, do
+const person = {
+   name: 'John Doe',
+   age: 30
+}
+
+module.exports = person;
+=> To let this person accessible in other files
+
+In index.js, do
+const person = require('./person');
+=> We use require() to import module in node.js
+
+console.log(person);
+console.log(person.name);
+
+Now, in the cmd, do
+node index
+=> It will print person object on the first line & persone name on the second line
+
+
+In the person.js, let's make it class,
+class Person {
+   constructor(name, age) {
+	this.name = name;
+	this.age = age;
+   }
+
+   greeting() {
+	console.log(`My name is ${this.name} and I am ${this.age}`)
+   }
+}
+
+module.exports = Person;
+
+In the index.js,
+const Person = require('./person');
+
+const person1 = new Person('Jon Doe', 30);
+
+person1.greeting();
+=> Now if we run index.js in cmd, it will call the greeting() of Person class.

@@ -1,0 +1,8 @@
+In the last lesson, we used RequestDispatcher. Here, the req and res from one servlet are forwarded to another servelet and then response is send from that second servlet to the browser. But the browser has no idea whether the response came from first or second servlet because in the url, it is the first servlet.
+This is fine when both servelet belongs to same website.
+
+But let's say, if one servlet needs to call another servlet which is not in the same website, lets say techvitals.com needs to call the servlet of Paypal for the payment integration, here the client has to know where is he being redirected So, here we use sendRedirect.
+So, here, the first servlet will let you know that you need to be redirected to another servlet, so you will have to send anothe request to the second servlet. 
+
+In the RequestDispatcher, there is same request and response being dispatched. 
+In sendRedirect, different request and response are being sent and received. Here, we need to use the concept of session management.

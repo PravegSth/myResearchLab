@@ -1,0 +1,74 @@
+By default we have just one thread i.e. main thread which is psvm()
+
+class Hi {
+	public void show() {
+		for(int i=1; i<=5; i++) {
+			sout("Hi");
+
+			//To wait for some time lets say 1 second
+			Thread.sleep(1000);
+
+			//Thread can throw checked exception so it is okay to put them on try catch
+			try { Thread.sleep(5000); } catch(Exception e) {  }
+		}
+	}
+}
+
+class Hello {
+	public void show() {
+		for(int i=1; i<=5; i++) {
+			sout("Hello");
+
+			//To wait for some time lets say 1 second
+			try { Thread.sleep(1000); } catch(Exception e) {  }
+		}
+	}
+}
+
+public class Main {
+	psvm() {
+		Hi hi = new Hi();
+		Hello hello = new Hello();
+	
+		hi.show();
+		hello.show();
+	}
+}
+
+=> Now, it will print Hi 5 times then print Hello 5 times. Instead of running hi.show() and after its completion running hello.show(), we can run both of them parallely using multithreading. So, let's convert the Hi and Hello class into threads. After creating the thread by inheriting the Thread class, we use start() to start the thread which will execute the run(). run() is defined in Thread class. Now, we need to change the show() into run().
+
+class Hi extends Thread{
+	public void run() {
+		for(int i=1; i<=5; i++) {
+			sout("Hi");
+
+			try { Thread.sleep(5000); } catch(Exception e) {  }
+		}
+	}
+}
+
+class Hello extends Thread{
+	public void run() {
+		for(int i=1; i<=5; i++) {
+			sout("Hello");
+
+			try { Thread.sleep(1000); } catch(Exception e) {  }
+		}
+	}
+}
+
+public class Main {
+	psvm() {
+		Hi hi = new Hi();
+		Hello hello = new Hello();
+
+		hi.start();
+		hello.start();
+
+		//We can set little time gap between two threads so that they don't clash
+		hi.start();
+		try { Thread.sleep(10); } catch(Exception e) { }
+		hello.start();
+	}
+}
+=> Now it will print, Hi Hello Hi Hello Hi Hello ..... and so on.

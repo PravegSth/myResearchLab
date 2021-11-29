@@ -1,0 +1,35 @@
+In the last lesson, we saw the example of Thread class. There we extended Thread class. But if the class also needs to extend some other class, then we won't be able to Thread class coz Java does not support Multiple Inheritence.
+That's why we have Runnable Interface for multi threading as well.
+
+class Hi impements Runnable {
+	public void run() {
+		for(int i=1; i<=5; i++) {
+			sout("Hi");
+			try { Thread.sleep(1000); } catch(Exception e) { }
+		}
+	}
+}
+
+class Hello impements Runnable {
+	public void run() {
+		for(int i=1; i<=5; i++) {
+			sout("Hello");
+			try { Thread.sleep(1000); } catch(Exception e) { }
+		}
+	}
+}
+
+public class Main {
+	psvm() {
+		Hi hi = new Hi();
+		Hello hello = new Hello();
+
+		Thread t1 = new Thread(hi);
+		Thread t2 = new Thread(hello);
+
+		t1.start();
+		try { Thread.sleep(10); } catch(Exception e) { }
+		t2.start();
+		
+	}
+}

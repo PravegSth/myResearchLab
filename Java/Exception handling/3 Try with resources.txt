@@ -1,0 +1,29 @@
+When we use resources i.e. I/O operations like file, socket, database etc., we have to close them after we open them. 
+When we work with I/O we should always put them in try catch. and we must close the resource on finally block so that even if get error the resource has to be closed.
+
+psvm(){
+	BufferedReader br;
+	// It is used for taking user input, so it is I/O resource
+	try {
+		br = new BufferedReader(new InputStreamReader(System.in))
+		String str = "";
+		str = br.readLine();
+	}
+
+	catch(Exception e) {
+		sout(e);
+	}
+
+	finally {
+		br.close();
+	}
+}
+
+From java 1.7, we have try with resources i.e. we can define or open the resource within try block iteself and we don't even need catch or finally block. If there is an error it will automatically close the resurce or if there is no error, after the try block, the resource will be closed automatically.
+
+psvm() throws Exception {
+	try(BufferedReader br = new BufferedReader(new InputStreamReader(System.in))) {
+		String str = "";
+		str = br.readLine();
+	}
+}

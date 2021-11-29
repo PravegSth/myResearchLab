@@ -93,6 +93,9 @@ OR
 def get_success_url(self):
         return reverse('blog-home') OR return '/'
 
+OR, in the get_abolute_url(self):, you and return the url of home page instead of post-detail,
+return reverse('blog-home')
+
 
 
 Now, we need to make sure user has to login first to create post. go to views.py of blog and do

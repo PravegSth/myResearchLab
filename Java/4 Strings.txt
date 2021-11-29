@@ -1,0 +1,62 @@
+String is a Reference type.
+
+String message = new String("Hello World");
+But, we can create a string without new keyword.
+
+String message = "Hello World";
+sout(message);
+
+String concatinate:
+String message = "Hello World" + "!!";
+
+String methods:
+sout(message.endsWith("!!")) => true
+sout(message.startsWith("!!")) => false
+sout(message.length()) => 13
+sout(message.charAt(0)) => H
+sout(message.indexOf("H")) => 0
+sout(message.indexOf("sky")) => -1 i.e. when we don't have this character in string, it returns -1
+sout(message.replace("!", "*")) => It replace all !! to **. It will only print the modified string, but our original string is still the same, because String is immutable.
+sout(message.toLowerCase(), message.toUpperCase())
+sout(message.trim()) => It gets rid of additional white spaces i.e. if there is more than 1 space it will get rid of them.
+
+Escape sequence:
+String message = "Hello \"World\"";
+=> Here we can display " by adding \
+
+\n => To break the line
+\t => To give a tab
+
+NOTE: To compare two strings, we better not use comparison operators like == or !=, because String is a reference type, so if we have a string variable with "admin" value and if we compare it to "admin" value, then those two "admin" can be stored in two different memories, so we can get the false value. So, we better use equals method of String. For eg,
+
+String role = "admin"
+if(role == "admin") => This is not good practice
+
+if(role.equals("admin")) => This is a good practice
+
+
+Slicing:
+We can use substring() method for slicing.
+String test = "Praveg";
+sout(test.substring(1));
+=> raveg
+-> Here, string will be displayed only from 1 index.
+
+sout(test.substring(1, 5));
+=> rave
+-> Here, string will be displayed from 1 index to 5 index excluding 5th index.
+
+let's say,
+String test = "Pravag";
+Here, we want to replace last 'a' with 'e'.
+If we do, test.replace('a','e');, it will replace both a into e. 
+So, one method,
+test = test.substring(0, 4) + 'e' + test.substring(5);
+now, test = Praveg
+
+Another method,
+Using StringBuilder
+StringBuilder test = new StringBuilder("Pravag");
+sout(test) => Pravag
+test.setCharAt(4, 'e');
+sout(test) => Praveg

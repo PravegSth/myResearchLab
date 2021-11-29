@@ -1,0 +1,18 @@
+data types in SQL:
+char
+when you define char with certain length, even if you store small amount of data, char will occupy the full length.
+
+varchar
+when you define varchar with certain length, if you store small amount of data, varchar will occupy only the used length.
+
+
+unicode:
+uniocde is for international langugae format. It converts the data based on the country where the data is retrieved.
+
+
+SQL code:
+We can rollback our table when we accidently make some changes. For rollback, we must use transaction. With transaction we can do rollback and commit. commit means to make the changes.
+
+To delete the table we can either use delete OR truncate. truncate will delete all the data.
+truncate table tableName
+=> This is non logged command. When you use truncate to delete the table, you can't do rollback. But delete is logged command, i.e. you can rollback the table after using delete command to delete the table.

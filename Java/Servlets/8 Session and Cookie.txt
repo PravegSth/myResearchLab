@@ -1,0 +1,40 @@
+In the last lesson, we studied about URL Rewriting to pass value while redirecting to another servlet. Now we will learn about session and cookie.
+
+Session:
+class AddServlet,
+int i = num1... eg, 3
+int j = num2... eg, 2
+
+int k = i + j;
+
+HttpSession session = req.getSession();
+session.setAttribute("k", k);
+
+
+class SqServlet,
+HttpSession session = req.getSession();
+int k = (int) session.getAttribute("k");
+
+k = k*k;
+
+To delete the session,
+session.removeAttribute("k");
+
+
+Cookie:
+class AddServlet,
+Cookie cookie = new Cookie("k", k + "");
+=> We cannot simply pass k as the value, because we need to pass string that's why k + ""
+
+res.addCookie(cookie);
+res.sendRedirect("sq");
+
+
+class Servlet,
+int k = 0;
+Cookie[] cookies = req.getCookies();
+
+for(Cookie c : cookies) {
+	if(c.getName().equals("k"))
+		k = Integer.parseInt(c.getValue());
+}

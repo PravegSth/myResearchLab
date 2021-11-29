@@ -1,0 +1,105 @@
+Create django project. and create an app lets say base.
+
+We have three templates, base.html, index.html and success.html
+We have three views:
+
+def index(request):
+	return render(request, 'base/index.html')
+
+def charge(request):
+	amount = 5
+	if request.method == 'POST':
+		print('Data:', request.POST)
+	
+	return redirect(reverse('success', args=[amount]))
+
+=> This charge view is simply for calculation of donation and it will return to success page with the donation amount.
+
+def successMsg(request, args):
+	amount = args
+	return render(request, 'base/success.html', {'amount': amount})
+
+urls.py,
+path('', views.index, name='index'),
+path('charge/', views.charge, name='charge'),
+path('success/<str:args>/', views.successMsg, name='success')
+=> In the success page, whatever amount we give to to call this page, it will take that amount as a donation. i.e. if we do localhost:8000/success/10, it will take 10 as donation amount and so on.
+
+
+Now, go to stripe.com and create an account. Go to dashboard. Click on Developers, click on API keys, there we have publishable key and secret key. We should not display secret key to anyone.
+In the Developers, we can switch to View test data, test data is for testing and if we disable it, the keys will be for the live data i.e. your real data.
+So, for the testing purpose, let's switch the test data and copy the secret key.
+
+do, pip install stripe
+
+Now, we will setup stripe in our app. You can go to stripe documentation and copy paste the process, but let's do following for now,
+
+goto views.py, and do
+import stripe
+
+stripe.api_key = "paste_the_secret_key" (It's better to use environment variable)
+
+Now we can use the pre-defined stripe form for the Card info, So go to stripe.com/docs/stripe-js to see what forms we can use with html, css and js.
+
+First, from the html copy paste the stripe javascript <script src...> to the index.html template.
+Now, copy the form elements from html and paste it into index.html template. Don't forget to add {% csrf_token %}.
+change the form action to, <form action="{% url 'charge' %}" ...>
+
+after </form>, do <script> </script> and copy paste all the javascript of stripe. In this javascript, it call the publishable api of our stripe account and it has some form stylings.
+
+Now, before <form> , do <style type="text/css"> </style> and copy paste all the css of stripe form.
+
+We can search for stripe dummy card for testing, it will give fake credit card info which we can use to test the fake payments.
+So, we can fill up those dummy card info in the index html form and it will take us to sucess page if the token is correct.
+
+[NOTE: When we go to our live server, we must have https for stripe to work. Right now we are using the test stripe and dummy card info, so it will work, but for the live server, we must have SSL certificate for stripe to work.]
+
+Now, we can customize the form, so in the form, after csrf_token, lets add
+<input type="text" name="email" placeholder="Email" required>
+<input type="text" name="nickname" placeholder="Nickname" required>
+
+Now, let's create a customer. you can go to stripe.com/docs/api/customers/object to see the process.
+So, go to views.py, in the charge view, after pring('Data:', request.POST), do
+customer = stripe.Customer.create(
+	email = request.POST['email'],
+	name = request.POST['nickname'],
+	source = request.POST['stripeToken']
+)
+
+now, when we fill up the form with that email and name, it should create a customer in our stripe account, so if you go to your stripe dashboard and go to Customers, there will be that customer with that email and name.
+
+Now, let's add the charge logic to actually charge that customer.
+So, in the charge view, after customer = ...., do
+charge = stripe.Charge.create(
+	customer = customer,
+	amount = 500,  #amount takes the penny value so 500 means $5
+	currency = 'usd',
+	description = "Donation"
+)
+
+Now, here we are using the static 500 for amount, but we want it to be dynamic. So what we're gonna do is, in the form we will create a drop down element with some options for donation amount. We can also create a input field to let the customer decide the amount by themselv, but for now let's create a dropdown element.
+So, in the form, after csrf_token, do
+<select required name="amount" id="amount">
+	<option selected value="5"> $5 </option>
+	<option value="10"> $10 </option>
+	<option value="25"> $25 </option>
+</select>
+
+now, in the charge view, after print('Data:'....), do
+amount = int(request.POST['amount'])
+
+now, in the stripe.Charge.create, do
+amount = amount*100,
+
+
+That's all, now you just need to add in css to make it look good.
+
+Now, let's deploy it on heroku. After depolying our web app, it will be live, so in the stripe account, we would want to switch off the view test data. So our api keys will change.
+And if our app doesn't have SSL certificate, it will hide those Credit Card form.
+
+In our heroku app, if we select paid dyno, it will give use SSL certificate.
+Afer we get SSL certificate, we want to force https in our app which we can do by this to settings.py,
+if os.getcwd() == '/app':
+	SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+	SECURE_SSL_REDIRECT = True
+	DEBUG = False

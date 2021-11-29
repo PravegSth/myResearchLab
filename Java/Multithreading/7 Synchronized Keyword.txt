@@ -1,0 +1,45 @@
+class Counter {
+	int count;
+		
+	public void increment() {
+		count++;
+	}
+}
+
+public class Main {
+	psvm() {
+		Counter c = new Counter();
+
+		Thread t1 = new Thread(() -> {
+			for(int i=1; i<=1000; i++) {
+				c.increment();
+			}	
+		}
+
+		Thread t2 = new Thread(() -> {
+			for(int i=1; i<=1000; i++) {
+				c.increment();
+			}	
+		}
+
+		t1.start();
+		t2.start();
+	
+		t1.join();
+		t2.join();
+
+		sout("Count: " + c.count);
+	}
+}
+
+In the above code, we have created two threads t1 and t2 and both of them calls increment() 1000 times. That means at last, the count value must be 2000.
+But no, it will not be 2000, it will be less. Why?
+Because, t1 and t2 threads are running paralelly, so there is a chance that when t1 and t2 are executing the increment(), the count value can be same so both of them will increase 1 on that same value.
+
+This is because t1 and t2 can access the increment() at the same time. That means increment() is not thread safe. To make it thread safe we have to make synchronized method.
+
+public synchronized void increment() {
+	count++;
+}
+=> Now it is thread safe. That means when one thread is accessing the increment, another thread will not access it at that time.
+Now, the count value will be 2000.

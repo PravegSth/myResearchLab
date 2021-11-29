@@ -1,0 +1,34 @@
+[NOTE: It is not advisable to write java code inside jsp.]
+
+Now, using the servlet we are adding the two numbers and printing on the browser using out.println(). But what if we also want to pass HTML tags. for that we have to do like this,
+out.println("<html><body bgcolor='yellow'>");
+out.println("Result is: " + k);
+out.println("</body></html>");
+
+Here, we are writing each tags in out.println which is very time consuming and impractical.
+
+So, We can use JSP to write java code in HTML file. In servlet, we write html code in java file, In JSP we write java code in html file.
+
+Create new JSP file in your project. Name it app.jsp. It will be created inside WebContent folder.
+
+It will provide the html like file. 
+Within <body>, write,
+<%
+int i = Integer.parseInt(request.getParameter("num1"));
+int j = Integer.parseInt(request.getParameter("num2"));
+=> We don't need to create requset object here, JSP automatically gives us those objects
+
+int k = i + j;
+
+out.println("Result is: " + k);
+=> We don't need to create out object of PrintWriter, JSP automatically gives us out object
+
+%>
+
+[NOTE: We have write java code within <% %>. <% %> is called scriptlet.]
+
+Now, in the html form, do
+<form action="add.jsp">
+
+Since we are using add.jsp in form, it will directly open add.jsp, so we don't need to write on web.xml and we don't need annotation.
+ 

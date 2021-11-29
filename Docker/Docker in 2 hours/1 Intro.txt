@@ -1,0 +1,16 @@
+Linux container works on any flavor of linux. But it won't work on windows.
+For windows, we need windows container.
+
+Docker has community edition and enterprise edition.
+Community edition is the free version.
+
+Docker for windows:
+1) Docker toolbox
+Req:
+64-bit os
+windows 7 or higher
+It gives you Oracle Virtual box, with linux and docker installed on it
+
+2) Docker desktop for windows
+It has MS Hyper-V instead of Oracle VM, it will also install linux automatic on it and has docker running on it
+It is only supported on Windows Enterprise or Windows 10 pro

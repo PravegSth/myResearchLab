@@ -1,0 +1,14 @@
+go to google, type
+install docker on windows
+
+Click on Docker for windows,
+For the Docker toolbox which is the legacy version, you can install it on any windows version,
+For the latest Docker, you have to have windows 10 pro with MS Hyper V
+
+So, install the docker.
+
+It will install Oracle VM, Docker Quickstart terminal and Kitematic(GUI).
+Open Docker Quickstart terminal
+
+If you are running Hyper V, you might get error, to fix that you have replace one line of code in start.sh file of Docker to disable hyper V in docker. It will be also available in link where you download the docker from.
+But before replacing the code, please check the naming convention, if the previous line used underscore in the name, please use underscore in the new line as well.

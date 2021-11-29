@@ -1,0 +1,40 @@
+Identity and Access Mgmt.
+To securely access the aws service.
+
+IAM is where you manage your aws users and their access to aws services.
+We can create users in our team and manage their accounts.
+We can create user accounts, groups, roles and manage IAM policies.
+
+When you create aws account, root account will be automatically created which has the admin access.
+
+
+Setup:
+We can apply MFA(Multi Factor Authentication) on our account that is an extra layer of security on our account. Here we can link our smartphone to get six digit code to login.
+
+It is recommend that we create individual IAM user instead of using root user for day to day tasks. 
+When we create a new account, it will have no access to any services. We have to give them policy. If you want to have administrator user, you can create a new user and then give that user the administrative policy.
+
+To create a new user,
+Go to IAM, and then go to Users
+Add User
+Access type i.e. Programmatic access & AWS Mgmt Console access
+Programmatic access means user can access to aws without without loggin into AWS mgmt console i.e. using CLI in mac and linux Or tools like Putty in windows using the access key.
+AWS mgmt console access means to simply login to the aws.
+
+Set Custom Password
+
+At next step, it will ask you to set permissions. You can either add user to group, copy permissions form existing user or attach existing policies directly.
+So, click on Attach existing policies directly
+If you want it to be administrator, then select AdministratorAccess and click ok.
+If you want the user to access only the S3 service, then search for S3 and choose either S3FullAcess or S3ReadOnly.
+
+When we create a new user, we get seperate link to login to AWS mgmt console through that user.
+
+We can create groups so that we can manage permissions for multiple users at the same time.
+
+We can go to Groups and create a new group. 
+Attach Policy
+Select AdministratorAccess policy
+
+IAM password policy:
+Here we can define the minium length, how many uppercase or lowecase letter, when will it expire and so on.

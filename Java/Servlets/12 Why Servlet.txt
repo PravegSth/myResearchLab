@@ -1,0 +1,18 @@
+In the last lesson, we saw that JSP can be used more easily than Servlet. But why do we need Servlet?
+
+In tomcat, we can only run servlet, we cannot run JSP. When we write JSP code that will be converted into servlets.
+
+When we create a jsp file lets say demo.jsp, Tomcat will automatically create demoJSP servlet. Any java code we write in scriptlet <% %> in jsp, will go to service() or doGet(), doPost(). But what if we want to write the java code that we don't want to go in the service() but outside the service().
+For that we write those code in
+<%!
+	java code.
+	//THe code written here will go outside the service() of servlet. We can create data, method etc.
+	//This section is called declaration.
+%>
+
+If we want to import some java package in jsp, then we use,
+<%@page import = "java.util.Date", "java.util.Tim", ...... %>
+<%@ %> is called directive
+
+In jsp, we can replace out.println() into <%= %> which is called expression.
+out.println(k);  will be, <%= k %>

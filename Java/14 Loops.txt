@@ -1,0 +1,58 @@
+for loop:
+for(int i = 1; i<=5; i++){
+	sout("Hello World");
+}
+=> Printing Hello World five times.
+
+while loop:
+int i = 1;
+while(i <= 5){
+	sout("Hello World");
+	i++;
+}
+
+For the infinite loop,
+while(true) {
+	sout("Print this infine times");
+}
+
+
+Let's ask a value to user, untile user inputs "quit", we will ask the value.
+Scanner scanner = new Scanner(System.in);
+String input = "";
+while(!input.equals("quit")){
+	sout("Enter your input: ");
+	input = scanner.next().toLowerCase();
+	sout("You entered " + input);
+}
+
+
+do.. while loop:
+It is similar to while loop, but it will run atleaset one time even if the condition is false.
+
+int i = 4;
+do {
+	sout(i);
+	i--;
+} while (i > 5);
+=> Here, i is not greater than 5, but it will still print the value of i once.
+
+
+break & continue:
+break is used to break the entire loop when we reach to certain condition. When you use while(true), you must 
+continue is used to bypass the statement only that time when we reach to certain condition.
+
+
+foreach loop:
+foreach loop loops through the arrays or collections.
+String[] fruits = { "Apple", "Mango", "Orange" };
+
+Using for loop,
+for(int i = 0; i < fruits.length; i++) {
+	sout(fruits[i]);
+}
+
+Using foreach loop,
+for (String fruit : fruits) {
+	sout(fruit);
+}

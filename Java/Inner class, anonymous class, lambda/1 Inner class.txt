@@ -1,0 +1,79 @@
+Class inside class in inner class. We have Member inner class, Static inner class and Anonymous inner class.
+
+Member inner class:
+class A {
+	int i;
+	class B {
+		int j;
+	}
+}
+
+=> Here, B is the inner class of A. If we want to access j variable, we have to create object of B. Since B is inside A, we cannot do B b = new B(), we have to do,
+A a = new A();
+A.B b = a.new B();
+b.j = 5;
+
+[NOTE: Now, jvm will create A.class and A$B.class]
+
+Static inner class:
+class A {
+	int i;
+	static class B {
+		int j;
+	}
+}
+=> Now, we don't need object of A to access B class.
+A.B b = new A.B();
+
+
+Anonymous inner class:
+class Phone {
+	public void show(){
+		sout("Call")
+	}
+}
+=> Here, the show() will dispaly Call, but we want to dispaly Call,msg,camera from this show(). For that we normally create another class that extends the Phone and overwrite the show(). But we will use anonymous inner class now i.e. without actually creating a new class.
+
+Main class,
+psvm(){
+	Phone p = new Phone() {
+		public void show(){
+			sout("Call,message,camera");
+		}	
+	};
+	p.show();
+}
+=> Here, we are creating that show() in a class which has no name. So, its anonymous inner class.
+This concept works best for interface. Because we cannot create object of interface, for that we have to create a class which implements the interface and then we create object. So, if the Phone was interface, we can use the same above code without the need for creating another class that implements the Phone interface.
+
+[NOTE: Now, jvm will create Phone.class and Main$1.class. So for the anonymous class, it creates the mainclassName$1.class file after compiling.]
+
+
+Using lambda expressions:
+Lambda expressions is for shortening the code by removing the boiler plate code. boiler plate code is the extra code. i.e.
+In, Phone p = new Phone()
+=> Here we know that after Phone p = , there will be new Phone() because thats what we alwayse do to create object, so using lambda expression, we remove that new Phone().
+Then, in the Phone interface we have show(), that means in the class we will implement that show() so we don't have to specify that we are using show() because thats what we always do, so we remove the method name. And, if there is just one statement in the method, we don't need that curly braces.
+So, creating anonymous class for Phone interface using lambda expression,
+
+Phone p = () -> sout("Call,message,camera");
+p.show();
+
+[NOTE: Lambda expression only works with functional interface i.e. the interface that has just one method, Or also the class that has only one method.]
+
+[NOTE: When you create anonymous class with lamda expression, jvm will not create any extra .class file, which will save memory.]
+
+Let's say, the show() takes a parameter, so
+public void show(String name){
+	sout("Call,message,camera and " + name);
+}
+
+Now, in the lambda expression,
+Phone p = (String name) -> sout("Call, message, camera and " + name);
+p.show("Praveg");
+
+Here, we are putting String name inside bracket. But, in the lamda expression, we don't even need to define data type, because we have already defined the data type in the original method so this is also a boiler plate code. SO, we can do,
+Phone p = (name) -> sout("Call, message, camera and " + name);
+
+Again, if you have only one parameter, then you don't even need the bracket, so you can do,
+Phone p = name -> sout("Call, message, camera and " + name);

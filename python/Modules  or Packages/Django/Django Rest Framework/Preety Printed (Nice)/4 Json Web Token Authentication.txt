@@ -1,0 +1,69 @@
+Last time we used Permissions. But when we make our web application live, we mostly use different tokens for authentication like session authentication, web authentication, json web token authentication etc. 
+Here, we will learn about Json web token authentication.
+
+When we use tokens like for api authentication, the token is normally saved in the database and when the token is changed, it will also be updated in the database. But using Json web tokens, we don't need to save it in database because here, the method for encode and decode the token is public.
+
+The json web token website is jwt.io
+
+
+So, to use jwt(json web token), install djangorestframework_simplejwt,
+pip install djangorestframework_simplejwt
+
+In the settings.py, in the REST_FRAMEWORK dictionary, add
+'DEFAULT_AUTHENTICATION_CLASSES': ('rest_framework_simplejwt.authentication.JWTAuthentication',)
+
+Now, the user must be able to receive the tokens
+go to urls.py of the base project, and do
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
+also add two new paths, one for getting token first time another for refreshing the token,
+path('api/token/', TokenObtainPairView.as_view()),
+path('api/token/refresh/', TokenRefreshView.as_view())
+
+Now, when we login, we still can't see anything, because we changed the default authentication class, and we need a json token to see things.
+
+Now we will use Postman for getting token. Postman is a tool to send request to the web application. It is a client side tool.
+
+In the Postman, send the POST request to the url that returns the token. So use Post request, and the url is
+http://127.0.0.1:8000/api/token/
+and click Send
+
+It will also ask for username and password. So click on Body, select x-www-form-uriencoded which works like a form,
+In the 'Key' give username and password, in the 'Value' type the username and password you have in your app. Then click Send.
+Now, it will give access token and refresh token. access token is the one that you use first and it has certain time limit. When the access token is invalid, you use the refresh token to get the new access token.
+
+Now, let's send a GET request to http://127.0.0.1:8000/paradigms/
+It won't display anything because it requires authentication.
+Click on Authorization tab which is below GET, On the TYPE, select Bearer Token and then Paste the access token there.
+Now, when you click Send, it will dispaly all the paradigm values.
+
+Now, if you want to add a new paradigm, select POST, Click Body, select raw, In the dropdwown, select JSON and type
+{"name": "Recursive"}
+
+Click Send, now the new paradigm named "Recrusive" is added.
+
+
+Now, to get the new token after the token expires, first copy the refresh token.
+Send POST request to http://127.0.0.1:8000/api/token/refresh/
+
+Click Body, select x-www-form-uriencoded
+Key = refresh
+Value = Paste the refresh token
+Click Send, 
+Now it will give the new access token which we can use to view or update any views of any model values.
+
+
+Now, let's see how to do this using requests. It's simply the same thing but instead of using tool, we'll be writing a code.
+first install requests i.e. pip install requests
+
+Create a file in api_example called send.py and do
+import requests
+
+headers = {}
+headers['Authorization'] = 'Bearer paste_the_Token'
+
+r = requests.get('http://127.0.0.1:8000/paradigms', headers=headers)
+
+print(r.text)
+
+=> Now when we run this file i.e. python send.py, it will print all the values of paradigms model.

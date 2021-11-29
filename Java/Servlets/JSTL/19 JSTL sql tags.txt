@@ -1,0 +1,20 @@
+To use sql tags, you have to first download the "mysql connector/J" which is a jar file and store it to the WebContent/WEB-INF/lib folder.
+
+
+display.jsp,
+<%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<body>
+	//Connecting database
+	<sql:setDataSource var="db" driver="com.mysql.jdbc.Driver" url="jdbc:mysql://localhost:3307/dbName" user="root" password"root" />
+
+	//Query and store it on Result Set i.e. rs
+	<sql:query var="rs" dataSource="${db}"> select * from tableName </sql:query>
+
+	//Lets fetch data
+	<c:forEach items="${rs.rows}" var="tbName">
+		<c:out value="${tbName.id}"> </c:out> : <c:out value="${tbName.name}"> </c:out> : <c:out value="${tbName.price}"> </c:out> <br>
+	</c:forEach>
+	=> This will print all the id : name : price from the table with name tbName.
+</body>

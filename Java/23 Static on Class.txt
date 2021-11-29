@@ -1,0 +1,21 @@
+We saw the use of static keyword before i.e. when we use static to create a method or variable, we don't need object of that class to access them.
+
+But, there is also another use of static.
+
+When we create a class and define variables, each object of that class will have different value for those variables, but if there is a static variable in clas, that variable will be shared by all the objects. That means, the value of the static variable will be same for each objects.
+
+Tuna.java
+public class Tuna {
+	private String firstName;
+	private String lastName;
+	private static int members = 0;
+
+	public Tuna(String fn, String ln) {
+		firstName = fn;
+		lastName = ln;
+		members++;
+		System.out.printf("Total members = %d", members);
+	}
+}
+
+Here, members is the static variable for the Tuna Class, so for every Tuna Object, members will the same value. If you change the members value using different object, it will still be the same for each object. The final modified value will be the value for members.

@@ -1,0 +1,47 @@
+Student.java,
+class Student {
+	String name;
+	int roll;
+
+	Student(int roll, String name){
+		this.roll = roll;
+		this.name = name;
+	}
+
+}
+
+
+DemoServlet.java,
+public void doGet() {
+	Student s = new Student(1, "Praveg");
+
+	request.setAttribute("student", s);
+	RequestDispatcher rd = request.getRequestDispatcher("display.jsp");
+	rd.forward(request, response);
+}
+
+
+disply.jsp,
+<body>
+${student.name}
+</body>
+
+Here, we should get Praveg because we have created the student object. But we will get an error. Because to use the object in jsp, we have to use Beans. i.e. we have to create getters and setters in the Student class. Then only this code will work.
+
+Now,lets say instead of creating one object of student, lets create a list that contains multiple student objects.
+DemoServlet.java,
+
+List<Student> studs = Array.asList(new Student(1,"Praveg"), new Student(2,"Aarti"), new Student(3, "Pratik"));
+
+request.setAttribute("students", studs);
+RequestDispatcher rd = .....
+rd.forward(request, response);
+
+
+display.jsp,
+Now, we can either use for loop inside <% %> OR using the JSTL core tags, we can use forEach tag,
+<body>
+	<c:forEach items="${students}" var="s">
+		${s} <br/>
+	</c:forEach>
+</body>

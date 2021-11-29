@@ -1,0 +1,37 @@
+When we work of big project, we always use design patterns. When we work with database, we can use DAO(Data Access Object) design pattern.
+
+Let's create a database with table student. Here, let's add rollno and sname fields.
+rollno	sname
+12	Praveg
+24	Jaivik
+
+Main.java,
+class Main {
+	psvm() {
+		StudentDAO dao = new StudentDAO();
+		Student s1 = dao.getStudent(12);
+		sout(s1.name);
+	}
+}
+
+class StudentDAO {
+	public Student getStudent(int rollno) throws Exception {
+		Student s = new Student();
+		s.rollno = rollno;
+		Class.forName("com.mysql.jdbc.Driver");
+		Connection con = DriverManager.getConnection("jdbc:mysql://localhost/dbName", "root", "root");
+
+		String query = "select sname from student where rollno=" +rollno;
+		Statement st = con.createStatement();
+		ResultSet rs = st.executeQuery(query);
+		rs.next();
+		String name = rs.getString(1);
+		s.name = name;
+		return s;
+	}
+}
+
+class Student {
+	int rollno;
+	String sname;
+}

@@ -1,0 +1,96 @@
+class MyClass {
+	int ob;
+
+	MyClass(int ob){
+		this.ob = ob;
+	}
+
+}
+
+Here, if we create an object of MyClass, we have to pass int value while creating the object for myClass.
+But, let's say we want to pass double and String value as well. For that we have to create another two classes that takes double and String.
+Instead of creating three different class for int,double and String for similar function, we can create one class and use generics.
+
+class MyClass<T> {
+	T ob;
+
+	MyClass(T ob){
+		this.ob = ob;
+	}
+}
+=> Here, we created generics, the convention is to use T insdie <> but you can put any character.
+
+Now, in the main class,
+MyClass<Integer> obj1 = new MyClass(1);
+MyClass<Double> obj2 = new MyClass(3.24);
+MyClass<String> obj3 = new MyClass("Praveg");
+=> So, we have created three objects for same class with different data types.
+
+If we have to pass two data types,
+class MyClass<T, V> {
+	T ob;
+	V ob2;
+
+	MyClass(T ob, V ob2){
+		this.ob = ob;
+		this.ob2 = ob2;
+	}
+}
+
+in main class,
+MyClass<Integer, Double> obj1 = MyClass(1, 23.34);
+
+
+Now,
+class MyClass<T> {
+	T ob;
+
+	MyClass(T ob){
+		this.ob = ob;
+	}
+
+	void getSquare(){
+		sout(ob.intValue() * ob.doubleValue());
+		=> Here we get error, because user can also pass String value for ob
+		   so String value cannot do * so, java will give error here
+	}
+}
+
+But, We can determine what data types can user pass.
+clas MyClass<T extends Number> {
+
+}
+Here, T is extending java.lang.Number
+so, user can only pass integer, float or double. Now, that error will be solved.
+
+
+Now, let's pass the object in the method,
+public class MyClass<T extends Number> {
+	T num;
+
+	MyClass(T ob){
+		this.num = ob;
+	}
+
+	boolean absEqual(MyClass<T> obj){
+		if(Math.abs(num.doubleValue()) == Math.abs(obj.num.doubleValue())
+			return true;
+		return false;
+	}
+}
+
+in main class,
+MyClass<Integer> iOb = new MyClass<Integer>(6);
+MyClass<Double> dOb = new MyClass<Double>(-6.0)
+
+iOb.absEqual(dOb);
+=> Here, we will get error because for iOb <T> is integer, so in the absEqual(), it is expecting the object with integer data type but when we passed d0b, it is getting the object with double data type so we will get error. 
+To fix this problem, we can use wild card, so let's refactor the absEqual() as follows,
+
+boolean absEqual(MyClass<?> obj){
+		if(Math.abs(num.doubleValue()) == Math.abs(obj.num.doubleValue())
+			return true;
+		return false;
+	}
+
+=> Here, we changed <T> into <?> which means the object can have any data type while passing it on absEqual.

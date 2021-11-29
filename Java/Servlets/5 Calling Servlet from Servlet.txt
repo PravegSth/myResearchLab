@@ -1,0 +1,52 @@
+In the last lesson, we added two numbers. Now we also want to show the square of that sum. 
+We will create another servlet and print the sum and square there. So, we have,
+public class AddServlet extends HttpServlet {
+	public void doGet(req, res) throws ..... {
+		response.setContentType("text/html")
+		=> If we don't set the content to html, it will display the html i.e. pure html code while calling jsp		
+
+		int i = num1....
+		int j = num2....
+
+		int k = i + j;
+
+		//We can use session management for passing values between servlets, but the easiest way is to pass the value in req because we are forwarding the req below
+
+		req.setAttribute("key", k)
+
+		//There are two ways to call servlet; Request Dispatcher OR redirect
+		//Let's see Request dispatcher
+		RequestDispatcher rd = req.getRequestDispatcher("sq");  // "sq" is the url
+		rd.forward(req, res);
+
+		//We can also use rd.include(req, res)
+		//include will also include the output of servlet
+	}
+}
+
+Now, let's create another servlet
+public class SqServlet extends HttpServlet {
+	public void doGet(req, res) ... {
+		PrintWriter out = res.getWriter();
+		
+		int k = (int) req.getAttribute("key");
+		k = k*k;
+
+		out.println("Square of sum is: " + k);
+	}
+}
+
+Now, go to web.xml, and add,
+<servlet>
+<servlet-name>sqr</servlet-name>
+<servlet-class>com.techvitals.SqServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>sqr</servlet-name>
+<url-pattern>/sq</servlet-name>
+</servlet-mapping>
+
+
+Now, when you open index.html and give two values, first it will go to /add the i.e. AddServlet and then it will forward it to /sq i.e. SqServlet and it will print the square of sum.
+[NOTE: even if /add forwarded it to /sq, in the url it will still show /add.]

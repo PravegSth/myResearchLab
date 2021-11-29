@@ -1,4 +1,4 @@
-`ls (list of files and directories)
+ls (list of files and directories)
 root@localhost ~
 root is user, localhost is machine, ~ means we are in home directory
 ls will display the list of files(black/white color) and directory(blue color) in alphabetical order

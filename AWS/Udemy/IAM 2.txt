@@ -1,0 +1,10 @@
+Now lets say we have S3 bucket and we also have EC2.
+We want our EC2 which is like a virtual server to access the S3 bucket. We cannot attach policy in EC2 to access S3 bucket like we did for users. Because EC2 is also a service and S3 is also a service.
+So, to give access to service to access another service, we have attach IAM Role to the service.
+
+In IAM, click on Roles.
+Create Role.
+In the AWS service,
+Click on EC2, Next
+Search for S3FullAccess policy
+Give the Role name and Create a Role.

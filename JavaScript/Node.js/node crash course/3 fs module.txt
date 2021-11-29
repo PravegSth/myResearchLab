@@ -1,0 +1,43 @@
+fs is for the filesystem.
+
+In the reference folder, create fs_demo.js, and do
+const fs = require('fs');
+const path = require('path');
+
+
+// Create folder
+fs.mkdir(path.join(__dirname, '/test'), {}, function(err) {
+	if(err) throw err;
+	console.log('Folder created...');
+});
+=> It will create a folder named test in the current directory.
+Here, the first parameter is the folder name, second parameter is options (We didn't provide any options, the third parameter is the callback function. We could have used arrow function as well or the callback function.
+
+[NOTE: callback function is the one that will called when the task in the function is completed. The function that includes callback function is the asynchronous function.]
+
+
+// Create and write to file
+fs.writeFile(path.join(__dirname, '/test', 'hello.txt'), 'Hello World!', err => {
+	if(err) throw err;
+	console.log('File written to...');
+});
+=> Here we created a file called 'hello.txt' inside test folder and wrote 'Hello World!' in the file. Here we are using the arrow function for the callback function.
+
+fs.writeFile will overwrite the file. To append on the file, we use 
+fs.appendFile
+
+
+// Read File
+fs.readFile(path.join(__dirname, '/test', 'hello.txt'), 'utf8', (err, data) => {
+	if(err) throw err;
+	console.log(data);
+});
+=> Here, the second parameter is encoding type, so utf8 is the encoding type.
+
+
+// Rename file
+fs.rename(path.join(__dirname, '/test', 'hello.txt'), path.join(__dirname, '/test', 'helloWorld.txt'), (err) => {
+	if(err) throw err;
+	console.log("File renamed...");
+});
+=> Here, the second parameter is new name for the file

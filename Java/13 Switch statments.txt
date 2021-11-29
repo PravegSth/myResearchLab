@@ -1,0 +1,14 @@
+String role = "admin";
+
+switch (role) {
+	case "admin":
+		sout("Your're an admin");
+		break;
+
+	case "moderator":
+		sout("You're a moderator");
+		break;
+
+	default:
+		sout("You're a guest");
+}

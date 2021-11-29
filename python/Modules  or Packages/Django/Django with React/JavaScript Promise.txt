@@ -1,0 +1,79 @@
+Promise is just like we promise in real life.
+Promise is the commitment to do something, the promise will be either resolved i.e. completed or rejected i.e. failed.
+
+script.js,
+let p = new Promise((resolve, reject) => {
+		let a = 1 + 1
+		if (a == 2) {
+			resolve('Success')
+		}
+		else {
+			reject('Failed')
+		}
+	})
+
+=> Here we made a promise for p variable. The promise will be either resolved or rejected. We can pass anything in resolve and reject function. On the above example, we are just passing a message. There, a will be 2, so the resolve will be passing 'Success' message.
+
+=>We have .then and .catch, anything in .then will run if the resolve is executed and anything in .catch will run if the reject is executed.
+
+p.then((message) => {
+	console.log('This is in the then' + message)
+}).catch((message) => {
+	console.log('This is in the catch' + message)
+})
+
+=> Now in the browser, if we run it on console, it will print This is in the then Success, because 1 + 1 is 2.
+
+Another example,
+const userLeft = false
+const userWatchingCatMeme = false
+
+function watchTutorialPromise(){
+	return new Promise((resolve, reject) => {
+		if (userLeft) {
+			reject({
+			     name: 'User Left',
+			     message: ':('
+			})
+		}
+		else if (userWatchingCatMeme) {
+			reject({
+			     name: 'User Watching Cat Meme',
+			     message: 'WebDevSimplified < Cat'
+			})
+		}
+		else {
+			resolve('Thumbs up and Subscribe')
+		}
+	})
+}
+
+watchTutorialPromise().then((message) => {
+	console.log('Success: ' + message)
+}).catch((error) => {
+	console.log(error.name + ' ' + error.message)
+})
+
+
+Let's say we have multiple promises, we can them at the same time. For example,
+const recordVideoOne = new Promise((resolve, reject) => {
+	resolve('Video 1 Recorded')
+})
+
+const recordVideoTwo = new Promise((resolve, reject) => {
+	resolve('Video 2 Recorded')
+})
+
+const recordVideoThree = new Promise((resolve, reject) => {
+	resolve('Video 3 Recorded')
+})
+
+Promise.all([
+	recordVideoOne,
+	recordVideoTwo,
+	recordVideoThree
+]).then((messages) => {
+	console.log(messages)
+})
+
+=> It will run all the Pomises and display the messages

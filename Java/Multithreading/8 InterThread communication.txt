@@ -1,0 +1,72 @@
+wait() and notify()
+These methods are in Object class.
+
+class Q {
+	int num;
+	boolean valueSet = false;
+
+	public synchronized void put(int num) {
+		while(valueSet) {
+			try { wait(); } catch(Exception e) { }
+		}
+		sout("Put: " + num);
+		this.num = num;
+		valueSet = true;
+		notify();
+	}
+
+	public synchronized void get() {
+		while(!valueSet) {
+			try { wait(); } catch(Exception e) { }
+		}
+		sout("Get: " + num);
+		valueSet = false;
+		notify();
+	}
+}
+
+class Producer implements Runnable {
+	Q q;
+
+	public Produce(Q q) {
+		this.q = q;
+		Thread t = new Thread(this, "Producer");
+		t.start();
+	}
+
+	public void run() {
+		int i = 0;
+		while(true) {
+			q.put(i++);
+			try { Thread.sleep(1000); } catch(Exception e) { }
+		}
+	}
+}
+
+clas Consumer implements Runnable {
+	Q q;
+	
+	public Consumer(Q q) {
+		this.q = q;
+		Thread t = new Thread(this, "Consumer");
+		t.start();
+	}
+
+	public void run() {
+		while(true) {
+			q.get();
+			try { Thread.sleep(1000); } catch(Exception e) { }
+		}
+	}
+}
+
+public class Main {
+	psvm() {
+		Q q = new Q();
+		new Producer(q);
+		new Consumer(q);
+	}
+}
+
+Here, what we are simply doing is We are using wait() and notify() in put() and get() of class Q. That is when put() is running, the get() will wait and get() will only starts running after it gets notify() from put() and vice versa.
+If we don't do use wait() and notify(), then there is a chance that once method run multiple times before another method because we are using threds to run them.

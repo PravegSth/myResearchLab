@@ -1,0 +1,44 @@
+Abstract class is the bunch of variables and methods that can be used to create other classes. We use abstract keyword to create abstract class.
+eg,
+
+abstract class Dog {
+	String breed;
+
+	public void bark(){
+		sout("Bark!")
+	}
+}
+
+class Bulldog extends Dog {
+
+}
+
+public class Main {
+	psvm(){
+		Dog d = new Dog();
+		=> This will raise error, because we cannot use abstract class, we can only use it to create another classes.
+
+		Bulldog bull = new Bulldog();
+		bull.bark();
+		=> This works.
+	}
+}
+
+Inside abastact classes, we can also define abstract methods. The abstract methods are those that are defined but are not implemented yet. So, the methods are there but they have no idea what they have to do. So, when the class extends to abstract class, it has to implement those methods.
+
+abstract class Dog {
+	public void bark() {
+		sout("Bark!");
+	}
+
+	public abstract void poop();
+	=> Here, we just defined the poop method which is abstract.
+}
+
+class Bulldog extends Dog {
+	//Since Bulldog extends Dog, it must implement poop() just like in interface.
+
+	public void poop(){
+		sout("Bulldog Pooped");
+	}
+}

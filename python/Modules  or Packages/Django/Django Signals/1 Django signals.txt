@@ -1,0 +1,91 @@
+You have a sender and receiver. It looks for certain events.
+For eg., when a user sign up for you app, the user profile is not automatically created. So, signal helps to create a profile when the user creatation event is occured.
+
+pre_save & post_save are most popular signals. We also have pre_delete & post_delete
+
+Let's creae a django app lets say posts.
+In the models,
+from django.db.models.signals import post_save, pre_save
+class Post(models.Model):
+	title = models.CharField(max_length=50)
+
+	def __str__(self):
+		return self.title
+
+def save_post(sender, instance, **kwargs):
+	print("Something")
+
+post_save.connect(save_post, sender=Post)
+
+=> Here, save_post is the receiver function that prints something. We connected that function with the post_save i.e. whenever something is saved in the model, it will call that save_post function. Here we gave sender=Post to let it know that when something is saved in Post model, then only call the save_post function. If we don't give sender parameter here, the save_post will be called after saving something in all the models.
+
+Now, whenever we create an object in the Post model, it will print "Something".
+For eg., if you go to python shell and do
+p1 = Post.objects.create(title='First post')
+It will print Something
+
+OR
+p1 = Post(title='First Post')
+p1.save()
+It will print Something
+
+Now, let's try pre_save
+pre_save.connect(save_post, sender=Post)
+
+p2 = Post(title='Third title')
+p2.save()
+It will print Something twice. One exactly before executing the save() and another exactly after executing the save()
+
+
+Let's also see the examples of post_delete & pre_delete
+So, in the models.py,
+def after_delete_post(sender, instance, **kwargs):
+	print("You delted something")
+
+post_delete.connect(after_delete_post, sender=Post)
+
+In the python shell,
+p = Post.objects.first()
+p.delete()
+You deleted something
+
+=> Here, after delete(), the after_delete_post() is executed
+
+
+We also have request_finished signal i.e. do something whenever a request is finished or completed.
+In views.py,
+from django.http import HttsResponse
+from django.core.signals import request_finished
+from django.dispatch import receiver
+
+def home(request):
+	return HttpResponse("Here's the response")
+
+@receiver(request_finished)
+def post_request_receiver(sender, **kwargs):
+	print("Request finished!")
+
+=> Here, we could have used
+request_finished.connect(post_request_receiver), but using the @receiver decorator does the same thing for us, that simply connects the signals with the function.
+So, now, when the home view is requested, In the browser, it will print "Here's the response" and in the terminal it will print "Request finished!"
+
+
+We can also create our own custom signals. We just need to use the Signal class and provide the arguments.
+In the views.py,
+from django.dispatch import Signal
+
+mysignal = Signal(providing_args=['timestamp'])
+
+def home(request):
+	mysignal.send(sender=Post, timestamp='2020-09-04')
+	return HttpResponse("Here's the response")
+
+@receiver(mysignal)
+def post_receiver(sender, **kwargs):
+	print("Custom signal executed")
+
+=> Here, mysignal is the custome signal that takes the argument 'timestamp'. In the home view, we call our mysignal and pass the value for timestamp. We have a receiver that is connected with mysignal, so when the mysignal is executed, it will print "Custom signal executed"
+
+
+In the django signal, along with sender, instance, we can also use created arguments which defines whether the instance of object has already been created. if created == True, then the insance has not been created yet and if created == False, then the instance has already been created. created == False is used when we have to update the instance which is already there.
+See no. 2 to get detail info about crated.

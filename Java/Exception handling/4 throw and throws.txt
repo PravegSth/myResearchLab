@@ -1,0 +1,27 @@
+throws is used to suppress the error, it will not handle the error.
+
+When you are sure that your code is not going to produce any error. Let's say you want to take user input value and add it with 4, now you are sure that this code will not produce any error. But since you are using the I/O resource, the java will tell you to use try catch. But you are too lazy to write all those try, catch, finally blocks. 
+In that situation you can do,
+psvm() throws Exception
+OR
+psvm() throws IOException
+OR
+psvm() throws IOExceptoin, SQLException
+
+This way, you are just suppressin the error not actually handling it.
+[NOTE: throws must be used with the function or method that has try catch block.]
+
+
+throw is used if we want to raise an error when specific condition is met.
+eg,
+try {
+	i = 1;
+	j = 4;
+	k = i + j;
+	if(k < 10) {
+		throw new ArithmeticException();
+	}
+	sout("Output is: " + k);
+}
+
+Here, we setup our own condition for error, so if the value of k is less than 10, it will go to catch block which is dealing with ArithmeticException.

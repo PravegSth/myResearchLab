@@ -1,0 +1,20 @@
+Let's say we have Order Model. Order model has one to many relationship with Customer, because One Customer can have many orders. So, in the Order model, we have:
+customer = models.ForeignKey(Customer, null=True, on_delete=SET_NULL)
+
+In Customer Model, we have
+def __str__(self):
+	return self.name
+
+that means, the object of customer will always display the custome name.
+
+
+Now, we have OrderForm with fields; Customer & Product
+Let's say while displaying the form, we want the Customer filed to be auto filled based on the id of customer. So, in the views.py, we can do
+
+def createOrder(request, pk):
+	customer = Customer.objects.get(id=pk)
+	form = OrderForm(initial={'customer':customer})
+	=> Here, we are fixing the initial value for the customer form field with the customer object of specific id. Since, customer object returns name of the customer, the customer field will be initialized with customer name.
+
+urls.py,
+path('create_order/<str:pk>/', views.createOrder, name='create_order') 

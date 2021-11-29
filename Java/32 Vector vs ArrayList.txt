@@ -1,0 +1,23 @@
+Vector is a Dynamic Array. It implements List interface.
+Vector is similar to ArrayList.
+
+Vector without generics i.e. vector with Object:
+Vector v = new Vector();
+v.add("Praveg");
+v.add(25);
+v.remove(0);
+
+Vector with generics:
+Vector<Integer> v = new Vector<Integer>();
+v.add(1);
+v.add(2);
+v.remove(0);
+
+Difference between Vector and ArrayList.
+When we add items in Vector, it keeps increasing the size of array by 100% while in ArrayList, it keeps increasing the size of array by 50%, so ArrayList takes less memory.
+
+In Vector, all the methods are synchronized so Vector is ThreadSafe but ArrayList is not ThreadSafe.
+
+Since Vector is ThreadSafe, it is slow while ArrayList is fast.
+
+Hence, ArrayList is better than Vector.

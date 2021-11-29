@@ -1,0 +1,59 @@
+Redux:
+With redux, you can have a big Store which contains the set of state which you can use on any components.
+
+npm install redux react-redux
+=> redux is the actual library, react-redux is for the react and redux connection.
+
+With Redux, you have to know these terms:
+STORE:
+Globalized state
+The big set of states which can be accessed from your app components.
+
+ACTION:
+It describes What we want to do. For example, we have a counter which is set to 0, and when we click on add button, it will increase it's value by 1. So in this case, the action will be called Increment. [NOTE: It is just the description of what we want to do. It is not necessary that we are doing that.]
+
+REDUCER:
+It describes how your action is going to transfrom your state into another state. When we call our action, the reducer will check which action is called, and based on the action, the reducer will update our state in the store.
+
+DISPATCH:
+Dispatch will send the action to reducer, the reducer will check what to do and the store will get updated.
+
+Eg. of redux
+Inside index.js:
+import {createStore} from 'redux';
+
+//action
+const increment = () => {
+  return {
+	type: 'INCREMENT'
+  };
+};
+
+const decrement = () => {
+  return {
+	type: 'DECREMENT'
+  };
+};
+
+//reducer
+const counter = (state = 0, action) => {
+  switch(action.type){
+	case "INCREMENT":
+		return state + 1;
+	case "DECREMENT":
+		return state - 1;
+  }
+};
+
+//store
+let store = createStore(counter);
+
+//display it in the console
+store.subscribe(() => console.log(store.getState()));
+
+//dispatch
+store.dispatch(increment());
+
+
+Now, let's see the eg. of react-redux
+Inside index.js,

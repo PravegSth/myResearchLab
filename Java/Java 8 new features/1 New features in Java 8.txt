@@ -1,0 +1,6 @@
+In java 8, they added the feature of functional programming.
+In programming we have, imperative part and declarative part. In imperative part, we discuss what to do and how to do it. In declarative part, we discuss what to do, here we don't talk about how to do it.
+
+From Java 8, we can define method on interface using default keyword.
+Now we have lambda expression.
+We have Stream API. (Stream API is mostly used in android studio and hadoop) 

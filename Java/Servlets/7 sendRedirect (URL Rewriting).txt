@@ -1,0 +1,23 @@
+So we have AddServlet, from which we need to redirect the values,
+
+class AddServlet,
+int i = num1... for eg., 3
+int j = num2... for eg., 2
+
+int k = i + j;
+
+res.sendRedirect("sq");
+=> here, we are redirecting the client to "sq" url.
+
+One way to pass value,
+res.sendRedirect("sq?k="+k);
+=> here, the url will be /sq?k=5. This is called URL Rewriting.
+
+class SqServlet,
+int k = Integer.parseInt(req.getParameter("k"));
+=> it is the get request, so the values will be passed from url, so we are getting the value of k from url
+
+k = k*k;
+
+res.getWriter().println("The square is: " + k);
+=> The square is 25

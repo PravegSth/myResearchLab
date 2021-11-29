@@ -1,0 +1,208 @@
+import time
+import threading
+
+start = time.perf_counter()
+
+def do_something():
+	print('Sleeping 1 second...')
+	time.sleep(1)
+	print('Done Sleeping...')
+
+do_something()
+do_something()
+
+finish = time.perf_counter()
+print(f'Finished in {round(finish-start, 2)} second(s)')
+
+=> Here, we are not using threads yet, so first the do_something() will run, after it is fully completed only the second do_something() will run. SO, it will take overall 2 seconds for both of them to run.
+But, using threads, we can run the first do_something() then at the same time we can run second do_something() while the first one is still running. So, we can complete both functions within 1 second.
+
+Old way of doing threads,
+import time
+import threading
+
+start = time.perf_counter()
+
+def do_something():
+	print('Sleeping 1 second...')
+	time.sleep(1)
+	print('Done Sleeping...')
+
+t1 = threading.Thread(target = do_something)
+t2 = threading.Thread(target = do_something)
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+
+finish = time.perf_counter()
+print(f'Finished in {round(finish-start, 2)} second(s)')
+
+So, we created two threads with the targeted function to run. We started both threads. If we don't join the threads, the threads will start and all the other codes will also run at the same time, so the print() function will run before completing the threads, but when we joing the threads, the threads will run at the same time but remaining code will run only after the threads are completed.
+
+Now, let's create 10 different threads. But let's use loop this time. But while using loops, we cannot put the join method within the same loop, we will create a list that will add all the threads, then we will create another loop to join all the threads that are in the list.
+import time
+import threading
+
+start = time.perf_counter()
+
+def do_something():
+	print('Sleeping 1 second...')
+	time.sleep(1)
+	print('Done Sleeping...')
+
+threads = []
+
+for _ in range(10):
+	t = threading.Thread(target = do_something)
+	t.start()
+	threads.append(t)
+
+for thread in threads:
+	thread.join()
+
+finish = time.perf_counter()
+print(f'Finished in {round(finish-start, 2)} second(s)')
+
+Now, all these 10 threads will run within 1 second instead of 10 seconds.
+Now, let's say we want to pass argument to the function that we want to run as a thread. So, we will pass the number of seconds to sleep as an argument. We use args and send the argument as a list.
+import time
+import threading
+
+start = time.perf_counter()
+
+def do_something(seconds):
+	print(f'Sleeping {seconds} second(s)...')
+	time.sleep(seconds)
+	print('Done Sleeping...')
+
+threads = []
+
+for _ in range(10):
+	t = threading.Thread(target = do_something, args=[2])
+	t.start()
+	threads.append(t)
+
+for thread in threads:
+	thread.join()
+
+finish = time.perf_counter()
+print(f'Finished in {round(finish-start, 2)} second(s)')
+
+
+New way to use threads which is easier than old way. So instead of using threading module, we'll use concurrent.futures module for threads.
+import time
+import concurrent.futures
+
+start = time.perf_counter()
+
+def do_something(seconds):
+	print(f'Sleeping {seconds} second(s)...')
+	time.sleep(seconds)
+	return 'Done Sleeping...'
+
+with concurrent.futures.ThreadPoolExecutor() as executor:
+	f1 = executor.submit(do_something, 2)
+	print(f1.result())
+
+finish = time.perf_counter()
+print(f'Finished in {round(finish-start, 2)} second(s)')
+
+=> So, that's a lot less code. Also notice that in the do_something(), instead of printing the 'Done sleeping' we returned it and in the context manager, we used result() method to get that returned value. We can still print the Done sleeping in the do_something itself, but to know about result(), we returned it.
+
+To run this 10 times, we can use loop just like before, but let's use list comprehension this time.
+with concurrent.futures.ThreadPoolExecutor() as executor:
+	results = [executor.submit(do_something, 2) for _ in range(10)]
+
+	for f in concurrent.futures.as_completed(results):
+		print(f.result()) 
+
+Now, let's look at few examples,
+with concurrent.futures.ThreadPoolExecutor() as executor:
+	secs = [5,4,3,2,1]
+	results = [executor.submit(do_something, sec) for sec in secs ]
+
+	for f in concurrent.futures.as_completed(results):
+		print(f.result()) 
+
+=> Here, we are sending different seconds arguments for each do_something(). So, first one will sleep for 5 seconds, second will sleep for 4 seconds, then 3,2, and 1.
+So, here, all the threads will run almost at the same time, but they will complete in the reverse order, because the one with less seconds to sleep will complete first.
+
+Let's say on the above example, we want the do_something() to complete in the order they are called. So, the all the do_something() will run at the same time, but instead of completing the less second first, we want them to complete in the order, so, we can use map.
+with concurrent.futures.ThreadPoolExecutor() as executor:
+	secs = [5, 4, 3, 2, 1]
+	results = executor.map(do_something, secs)
+
+	for result in results:
+		print(f.result()) 
+
+Now, all the do_something will run at the same time, but the functions will complete sequentially, i.e. First the 5 seconds will complete, then 4 seconds, then 3 seconds and so on. But, all of them will complete in around 5 seconds, because it is the maximum seconds to sleep.
+
+
+Real life example:
+To download the images,
+
+import requests
+import time
+
+img_urls = [
+	'https://unsplash.com/photos/oR0uERTVyD0',
+	'https://unsplash.com/photos/cssvEZacHvQ',
+	'https://unsplash.com/photos/LxaorEDmI3c',
+	'SOME MORE PICS'
+]
+
+t1 = time.perf_counter()
+
+for img_url in img_urls:
+	img_bytes = requests.get(img_url).content
+	img_name = img_url.split('/')[3]  
+	=> Spliting the image url for naming the image
+	img_name = f'{img_name}.jpg'
+	with open(img_name, 'wb') as img_file:
+		=> We created the file with img_name and opened it in write and bytes mode.
+		img_file.write(img_bytes)
+		=> We write the image in the img_file	
+		print(f'{img_name} was downloaded...')
+
+t2 = time.perf_counter()
+
+print(f'Finished in {t2 - t1} seconds')
+
+=> Now, it will take lot of time to download all the images, because when one image is downloaded, then only other image starts to download.
+So, threading is the greate candidate for this task.
+
+import concurrent.futures
+import requests
+import time
+
+img_urls = [
+	'https://unsplash.com/photos/oR0uERTVyD0',
+	'https://unsplash.com/photos/cssvEZacHvQ',
+	'https://unsplash.com/photos/LxaorEDmI3c',
+	'SOME MORE PICS'
+]
+
+t1 = time.perf_counter()
+
+def download_image(img_url):
+	img_bytes = requests.get(img_url).content
+	img_name = img_url.split('/')[3]  
+	img_name = f'{img_name}.jpg'
+	with open(img_name, 'wb') as img_file:
+		img_file.write(img_bytes)	
+		print(f'{img_name} was downloaded...')
+
+with concurrent.futures.ThreadPoolExecutor() as executor:
+	executor.map(download_image, img_urls)
+
+t2 = time.perf_counter()
+
+print(f'Finished in {t2 - t1} seconds')
+
+=> Now, it will download all the images at the same time.
+
+[NOTE: We have I/O bound tasks and CPU bound tasks. Threads are ideal for I/O bound tasks, but for CPU bound tasks, Therads can slow down the scripts instead. So for CPU bound tasks, we use Multiprocessing.
+For eg., on the above we download the images, it is I/O bound tasks so we used threads, but here if we had to change the size of the image first and then download the image, that would have been CPU bound tasks, for that we would use Multiprocessing.]

@@ -1,3 +1,4 @@
 Django Rest Api framework
 Django custom user registration and forms with styles
 Cpanel for django or other CMS
+Django signals

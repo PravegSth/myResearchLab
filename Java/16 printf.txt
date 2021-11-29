@@ -1,0 +1,28 @@
+System.out.println();
+=> It prints the statment on new line
+
+Sytem.out.print();
+=> It prints the statement on the same line
+
+System.out.printf();
+=> We use it for printing the value that is returned by a method. println can also be used for that, but printf looks more clean. It accress the value by %s.
+
+For eg,
+public static String getName() {
+	return "Praveg";
+}
+
+public static int getAge() {
+	return 25;
+}
+
+public static void main() {
+	//Using println
+	System.out.println("Your name is " + getName() + " and your age is " + getAge())
+
+	//Using printf
+	System.out.printf("Your name is %s and your age is %s", getName(), getAge())	
+
+	//We can do it from println but we have to use String.format()
+	System.out.println(String.format("Your name is %s and your age is %s", getName(), getAge()))
+}

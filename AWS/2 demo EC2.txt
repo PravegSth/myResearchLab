@@ -1,0 +1,63 @@
+Create the aws account.
+AWS also gives you free tier which is accessible for 12 months. Ther are some storage limits.
+
+When you create account, they will also ask for credit card details and they will charge small amount, just to make sure that you are valid user and they will also return the money back.
+
+
+EC2:
+What is instance?
+An instance is a virtual server for running applications on Amazon EC2. It can be understood as a tiny part of a larger computer, a tiny part which has its own Hard drive, network connection, OS etc but it is actually all virtual.
+
+EC2(Elactic compute cloud)
+It a web service from amazon that provides resizable compute services in the cloud.
+
+Types of Instances
+- General Purpose Instance
+For application that require a balance of performance and cost. Where you need a prompt response, cost effectiveness and less processing. Eg, email response systems.
+
+- Compute Instance
+For aplication that require a lot of processing from the CPU. eg, analysing streaming dta.
+
+- Memory Instance
+For applications that are heavy in nature i.e. that require a lot of RAM eg, application that need multi tasking or multi processing.
+
+- Storage Instance
+For applications that are huge in size or have a data set that occupies a lot of space.
+
+- GPU Instance
+For applications that require some heavy graphics rendering like 3d modelling
+
+
+EC2 pricing models:
+On-demand instance
+For limited time instance. like for 1 hour or 1 week etc.
+
+Dedicated instance
+To use space that is not shared with other. It is for high security of data.
+
+On Spot instance
+The price for instance might change time to time. It is good for volatile data.
+
+Reserved instance
+For reserving the instance for longer period.
+
+
+EC2 instances based on their functioning
+- Burstable
+General purpose instance. Suppose you need 20% of CPU usage, you know it, but when your app get more traffic it can give you upto 100% of CPU as well, but you have to pay for that. If you don't need 100% you can save the money for the next time. SO, here you are optimizing the CPU usage and also saving the money.
+eg, Analysis of customer's data
+Because the customer data is not constant, sometimes it is huge, sometimes it is less.
+
+- EBS Optimised
+This is the instance where you are processing data at higher speed. Where data is flowing continuously, you need high speed.
+eg, auto response email system
+because you need quick response but you don't to spend lot of money.
+
+- Cluster networking
+They form cluster of instances. One cluster can be used for processing data at faster rate, other can be used for storage optimize. So you can different cluster that serve different purpose for you app.
+eg, search engine and browsing
+for here we are doing two differnt things, so using cluster will be suitable.
+
+- Dedicated
+It is more related with data security.
+eg, confidential data processing.

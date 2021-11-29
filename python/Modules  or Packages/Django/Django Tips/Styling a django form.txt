@@ -1,0 +1,67 @@
+We use widgets to style our django forms.
+Let's say we have a Post model. To create a new post we are defining a form using forms.py, but it will create a default form with so wack style. So let's use widgets to style our forms.
+
+forms.py,
+from django import forms
+from .models import Post
+
+class PostForm(forms.ModelForm):
+	class Meta:
+		model = Post
+		fields = ['title', 'title_tag', 'author', 'body']
+
+		widgets = {
+			'title': forms.TextInput(attrs={'class': 'form-control'}),
+			'title_tag': forms.TextInput(attrs={'class': 'form-control'}),
+			'author': forms.Select(attrs={'class': 'form-control'}),
+			'body': forms.Textarea(attrs={'class': 'form-control'}),
+		}
+
+=> Here, in the widgets, we grabbed all the form fields, and we added class attribute with value form-control. from-control is the bootstrap class for forms. title and title_tag are the text fields i.e. input type = 'text' so, we used forms.TextInput. author is the foreign key or One To Many field, so in the html it will displayed as select field (drop down), that's why we used forms.Select and body is the TextField so it is forms.Textarea.
+
+[NOTE: to be able to use form-control class of bootstrap, we have to add put all the form data within <div class="form-group">]
+
+
+Now, in the views.py, we'll import this PostForm.
+class AddPostView(CreateView):
+	model = Post
+	form_class = PostForm
+	template_name = "add_post.html"
+
+=> Here, we used generic View i.e. CreateView and we also defined form_class to use our custom form.
+
+Just like we used class in widget, we can also provide placeholder for that field.
+widgets = {
+		'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Your title"}),
+	  }
+
+=> Here we gave the placeholder for title field.
+
+
+While using forms in our template, we pass forms from the views.py and in the template we use
+{{ form }}
+
+Here all the form values are displayed in the template. But let's say we want only title field to display, then we do
+{{ form.title }}
+
+
+
+Now, we used widgets in the forms.py to style our forms. But we have better solution. We can use library django-widget-tweaks
+
+pip install django-widget-tweaks
+
+now, add it in the installed_apps
+'widget_tweaks'
+
+In the template, at the top load it
+{% load widget_tweaks %}
+
+Now, we can style the form fields within the templte.
+<label class="label">Title</label>
+{% render_field form.title class="form-control" placeholder="Your title" %}
+
+<label class="label">Body</label>
+{% render_field form.title class="form-control" rows="10" placeholder="Your title" %}
+
+If there are more than one class you want to add in the form field, you can use class+="class_name"
+It's always a good idea to use class+="" because if the django form has default class in it, it will still not be overwritten.

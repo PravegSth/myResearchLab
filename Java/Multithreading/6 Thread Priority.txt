@@ -1,0 +1,57 @@
+Getting and Setting Thread name.
+psvm() {
+	Thread t1 = new Thread(() -> { 
+		for(int i=1; i<=5; i++) {
+			sout("Hi");
+			try { Thread.sleep(1000); } catch(Exception e) { }
+		}
+	});
+
+	Thread t2 = new Thread(() -> { 
+		for(int i=1; i<=5; i++) {
+			sout("Hello");
+			try { Thread.sleep(1000); } catch(Exception e) { }
+		}
+	});
+
+	sout(t1.getName());
+	=> It will print Thread-0
+
+	sout(t2.getName());
+	=> It will print Thread-1
+
+	t1.setName("Hi Thread");
+	sout(t1.getName());
+	=> Now, it will print Hi Thread
+
+	//We can also set Name while creating the Thread object,
+	Thread t1 = new Thread('Runnable object', "Hi Thread")
+	=> Here also we gave the t1 name as Hi Thread.
+
+	t1.start();
+	try { Thread.sleep(1000); } catch(Exception e) { }
+	t2.start();
+
+	t1.join();
+	t2.join();
+
+	sout("Bye");
+}
+
+
+Getting and Setting priority.
+Thread priority ranges from 1 to 10. 1 means least priority and 10 means highest priority. 5 means default priority i.e. If we don't set priority by ourself, it will take 5 as the default normal priority.
+
+t1.setPriority(1);
+t2.setPriority(10);
+
+OR
+t1.setPriority(MIN_PRIORITY);
+t2.setPriority(MAX_PRIORITY);
+
+sout(t1.getPriority());
+=> 1
+
+sout(t2.getPriority());
+=> 10
+

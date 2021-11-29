@@ -1,0 +1,53 @@
+Saas(Software as Service)
+We use the software. We just consumet the data. Every other parts like application, runtime, middleware, OS, Networking, Security are handled by the system itself. eg, Gmail, gmail is handled by google, we only use it to send or receive the emails.
+
+Paas(Platform as Service)
+Here, we use the platform to create our own application. Here we consume data and application, every other parts are handled by the sytem. eg, Google engine.
+
+Iaas(Infrastructure as Service)
+Here, we define the infrastrucre for our application. Here we consume data, application, runtime, middleware and OS. Every other part are handled by the system.
+
+
+
+Domains of AWS:
+1) Compute
+EC2 (Elastic Cloud Compute)
+It allows resizable compute capacity. It is a raw server where you can build your compute architecture. It is clean slate i.e. this is just a raw server and you choose all the dependencies for your app yourself.
+
+Elastic beanstalk
+It allows to deploy your appliatoins of AWS. It is similar to EC2 but it has some predefined libraries. So you don't have to build your architecture from scratch.
+
+
+2) Migration
+Snowball -> It let's you migrate your data physically as well.
+
+
+3) Security & Compliance
+IAM => Identification and authentication management tool
+KMS => lets you create your own public and private keys
+
+
+4) Storage
+S3 => Bucket object
+Cloudfront => CDN
+Glacier => where you can store archives
+
+
+5) Newtorking
+VPC => Virtual networking which allows you move or lauch your AWS resources
+Direct Connect
+Route53 (DNS)
+
+
+6) Messaging
+communicating with other parties securely
+
+
+7) Database
+Storage and Database is similar, but storage is where you store your executable files
+Database, We have Arora which is SQL like but in very faster rate.
+DynamoDB => for Non relational DB
+
+
+8) Mgmt tools
+Cloudwatch => Monitoring tool for creating alarms etc

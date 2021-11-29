@@ -1,0 +1,13 @@
+In Python, we use *args in the method to make it accept any number of arguments. In Java, we use ... that is called elipse in java.
+
+public static void display(int... nums) {
+	for (int num: nums) {
+		sout(num);
+	}
+}
+=> Here, we can pass any nuber of integers values to this display method. All those values will be stored in nums variable as an array.
+
+psvm() {
+	display(1,2,3,4,5);
+	=> Here we passed 5 values in display method 
+}

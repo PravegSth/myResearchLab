@@ -1,0 +1,132 @@
+Array is the List of items.
+
+int[] numbers = new int[5];
+=> Here we created an array of type int with the name numbers that can hold 5 values.
+
+numbers[0] = 1;
+number[1] = 2;
+sout(numbers) => It will print the array object
+
+sout(Arrays.toString(numbers)) => Now, it will print the arrays in terms of string like below:
+[1, 2, 0, 0, 0]
+=> Here we get 0 for uninitialized indexes because this is interger array. For boolean array, it gives false and for string it gives empty string for uninitialized indexes.
+
+We can initialize the array like below as well:
+int[] numbers = {1, 2, 3, 4, 5};
+sout(numbers.length); => 5
+Arrays.sort(numbers);
+sout(Arrays.toString(numbers)) => Prints the array with sorted order
+
+
+Multi-dimentional arrays:
+int[][] numbers = new int[2][3];
+=> Here we created numbers aray with 2 rows and 3 columns
+numbers[0][0] = 1;
+sout(Arrays.toString(numbers))
+=> This will also give array object because for multi-dimentional array, we have to use Arrays.deepToString()
+
+sout(Arrays.deepToString(numbers))
+=> [[1, 0, 0], [0, 0, 0]]
+
+3 dimentional array,
+int[][][] numbers = new int[2][3][5]
+
+
+Initializing multi-dimentional array,
+int[][] numbers = { {1, 2, 3}, {4, 5, 6} }
+=> The first row has 1,2,3 values and the second row has 4,5,6 values
+sout(Arrays.deepToString(numbers))
+=> [[1, 2, 3], [4, 5, 6]]
+
+To loop through two dimentional array,
+for (int row = 0; row < numbers.length; row++) {
+	for (int column = 0; column < numbers[row].length; column++) {
+		sout(numbers[row][column])
+	}
+	sout(); //for line break
+}
+
+
+Now,
+int[] grades1 = {1,2,3,4,5};
+int[] grades2 = {1,2,3,4,5};
+
+sout(grades1 == grades2) => false, becasue they are two different array objects
+sout(grades1.equals(grades2)) => false, same reason
+sout(Arrays.equals(grades1, grades2)) => true, because it checks the Array values
+
+Now,
+int[] num = {1,2,3,4,5};
+Arrays.fill(num, 6);
+=> It fills the array with 6 i.e. now,
+num = {6,6,6,6,6}
+
+
+Slicing Array:
+We use Arrays.copyOfRange(arrayName, startIndex, EndIndex) to slice the array.
+int[] num = {1,2,3,4,5};
+System.out.println(Arrays.toString(Arrays.copyOfRange(num, 1, 4)));
+=> [2,3,4]
+
+
+
+ArrayList:
+In Array, we cannot just define an empty array and keep adding value just like we do in python list. In java, we must define array size before hand. But, if you want to have resizable array, you must use ArrayList. ArrayList implements List (interface) which extends Collection (interface).
+Now, 
+ArrayList<Integer> num = new ArrayList<Integer>(); 
+OR
+Collection<Ineteger> num = new ArrayList<Integer>();
+OR
+List<Integer> num = new ArrayList<Integer>();
+=> Here, we defined ArrayList for integers type. [NOTE: <Integer> is the generics which is defining what data type are we using.]
+num.add(10);
+num.add(20);
+num.add(40);
+
+System.out.println(num);
+=> [10, 20, 40]
+
+ArrayList<String> name = new ArrayLisr<String>();
+name.add("Praveg");
+name.add("Jaivik");
+name.add("Binod");
+name.add("Sarswoti");
+
+System.out.println(name.get(3));
+=> Sarswoti
+
+name.set(0, "Paul");
+=> Changin Praveg into Paul
+[NOTE: Here we are working with index, Collection interface cannot work with index. So to work with index, you have to create object of either List or ArrayList itself.]
+
+name.remove(0);
+=> Removing Praveg
+
+name.clear();
+=> Removing all the names
+
+name.size();
+=> It returns the size or length of name arraylist
+
+
+Instead of List<Interger> num = new ArrayList<Integer>(); we can also use,
+Set<Integer> num = new HashSet<Integer>();
+here, Set is the interface and HashSet is the class that implements Set. In Set, we cannot have duplicate value, so if you want to create list with unique values only, you can go for Set. But in the Set, the order of elements is random. i.e. when you retrieve the elements, you will get in random order.
+
+we can also use,
+Set<Integer> num = new TreeSet<Integer>();
+TreeSet gives the sorted element. i.e. if you pass 3, 2, 5, 1, 4 to TreeSet, you will get 1,2,3,4,5
+
+To sort the arraylist, we have to use Collections class,
+import java.util.Collections;
+
+Collections.sort(name);
+=> The names will be sorted in ascending order
+
+Collections.reverse(name);
+=> After sorting, if you use reverse() then it will sort in descending order.
+
+for (String i : name) {
+	sout(i);
+	=> prints all the names
+}

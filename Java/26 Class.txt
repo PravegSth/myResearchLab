@@ -1,0 +1,48 @@
+Every class automatically extends java.lang.Objects. So any class can access the property or methods of java.lang.Objects.
+
+When we create a class, if we don't create constructor, then program will automatically take the default constructor. 
+So,
+public class Person {
+
+}
+=> Here, we didn't create any costructor so it will automatically take following default constructor:
+Person() {
+
+}
+
+
+Now, when we create a child class of Person. It will also have default constructor and from that default constructor it will call super() to the default constructor of parent or Person.
+So,
+public class Praveg extends Person {
+
+}
+=> Here, automatically we will have,
+Praveg() {
+	super();
+}
+
+But, in the Person, if we create our own constructor like this,
+Person(String name){
+	sout("Hello" + name);
+}
+
+Now, in the Praveg class, it will still have that automatic default constructor that is calling super() for default constructor of Person, but in the Person, there is no default constructor because there we have our own constructor. So, in the Praveg, we have to create following constructor:
+Praveg(String name){
+	super(name);
+}
+
+Always create the object of Child class because from the child class we can access all the methods or variables of the Parent class.
+
+
+Method Overloading:
+In the same class, we can create the multiple methods with the same name but we have to make different method signatures i.e. different parameters. 
+eg.,
+String getName()
+String getName(String name)
+String getName(String name, int age)
+
+Here, we are changing the parameters but by changing the return type, we cannot create method overloading.
+
+
+Method Overwriting:
+When we create a child class, if we create a method in the child class that is already in the parent class, then this is called method overwriting. So, when we create an object of child class and call that method, the method in the child class will be executed, if the method is not in the child class, it will go to the parent class and execute the method of parent class. 

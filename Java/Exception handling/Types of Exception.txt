@@ -1,0 +1,11 @@
+Checked Exception:
+These exception can be spotted by IDE itself before running the code. There are two types of Checked Exception; 
+IOException
+SQLException
+
+Unchecked Exception:
+These are Run time exception:
+AirthmeticException
+ArrayIndexOutOfBoundsException
+FileNotFoundException
+etc...

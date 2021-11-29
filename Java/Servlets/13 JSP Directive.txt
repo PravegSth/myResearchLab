@@ -1,0 +1,25 @@
+We have 3 types of JSP Directive,
+@page
+<%@page attribute="value" attribute="value" attribute="value" .... %>
+
+We have following attributes:
+import="imortList"			we can import packages
+language="scripting language"		java by default
+extends="className"
+session="true|false"
+autoFlush="true|false"
+contentType="ctinfo"
+errorPage="error_url"
+isErrorPage="true|false"
+info="information"
+isELIgnored="true|false"
+isThreadSafe="true|false"
+
+@include
+=> To use other jsp page in your current page
+<%@ include file="filename" %>
+<%@ include file="header.jsp" %>
+
+@taglib
+=> To use some external html tags using tag libraries
+<%@ taglib uri="uri" prefix="fx" %>

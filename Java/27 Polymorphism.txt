@@ -1,0 +1,51 @@
+class Bird {
+	public String name = "Bird";
+
+	public void sing(){
+		sout("Tweet Tweet");
+	}
+
+	public void getName(){
+		sout(name);
+	}
+}
+
+class Crow extends Bird {
+	public String name = "crow";
+
+	public void sing(){
+		sout("Kwah Kwah");
+	}
+
+	public void getName(){
+		sout(name);
+	}
+
+	public void CowName(){
+		sout("Cow name is" + name);
+	}
+}
+
+class Main {
+	psvm(){
+		Bird bird = new Crow();
+		//Here we are creating object of child but storing it on parent object
+		  This bird object will only access the variables and methods of Bird not Crow,
+		  but if the same method is available in Crow, then it will execute the method of Crow
+		  but if the same variable is available in Crow, it won't take variable of Crow, it will take variable of Bird
+
+		bird.sing();
+		=> It will call the sing() of child so, Inside Crow and prints Kwah Kwah
+
+		sout(bird.name)
+		=> It will print Bird
+
+		bird.getName();
+		=> It will print Crow
+
+		bird.CowName(); => Error, because CowName() is not available in Bird
+
+		[NOTE: Here, only if the same method exists in the child, that child method will execute. child variable and other child methods are not available.]
+
+	}
+}

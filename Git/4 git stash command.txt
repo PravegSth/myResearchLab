@@ -1,0 +1,28 @@
+git stash is used if you want to make some changes but you don't want to add those changes in the staging area yet, then you can just keep the changes as backup to apply it later.
+
+For eg.,
+you have a file in the local repo named calc.py. You changes something in the file and you want to keep that change for later to apply. You do,
+-> git stash save "Changes something on calc"
+
+Now, if you look at the file, there will be no change because you haven't applied that change yet.
+-> git stash list
+=> It will show the list of stash i.e. the changes that haven't applied yet. in the following way,
+stash{0}: sdflsdflkjsdlsldfj Changed something on calc
+
+To apply the change, you can do
+-> git stash apply stash{0}
+=> It will apply all the changes. But when you use apply, even if the changes have been aplied, the stash will be stored on the stash list.
+So you can do,
+-> git stash pop
+=> It will apply the latest stash of the list and also remove that stash from the list.
+
+If you created a stash, but you don't need to apply them later then you can drop that stash by doing,
+-> git stash drop stash{0}
+
+You can create multiple stashes. The last stash will be the first item of stash list.
+
+
+If you made changes on the master branch but you were mean to make changes on other branch, then also you can use git stash on master branch. Then switch to other branch and then do either git stash apply or git pop.
+If you are ready to add those changes, then do
+git add -A
+git commit -m "Commit message"

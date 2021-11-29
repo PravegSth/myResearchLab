@@ -1,0 +1,88 @@
+Create a new app in our proj project, 
+python manage.py startapp task2
+
+In task2, create forms.py, and create a ReviewForm with name, email and review.
+Once, the user fill in the form and click on Submit, django will assing celery for all those emailing review task.
+from django import forms
+from taks2.tasks import send_review_email_task
+
+class ReviewForm(forms.Form):
+	name = 
+	email = 
+	review = 
+
+	def send_email(self):
+		send_review_email_task.delay(
+			self.cleaned_data['name'], self.cleaned_data['email'], self.cleaned_data['review'])		
+
+create email.py, and do
+from django.template import Context
+from django.template.loader import render_to_string
+from django.core.mail import EmailMessage
+from django.conf import settings
+
+def send_review_email(name, email, review):
+	context = {
+		'name': name,
+		'email': email,
+		'review': review,
+	}
+
+	email_subject = "Thank you for you review"
+	email_body = render_to_string('email_message.txt', context)
+
+	email = EmailMessage(
+		email_subject, email_body,
+		settings.DEFAULT_FROM_EMAIL, [email, ],
+	)
+
+Go to settings.py, and do
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = 'veryacademydemo@gmail.com'
+EMAIL_HOST_PASSWORD = 'yusomuhudfhtyec'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL = 'veryacademydemo@gmail.com'
+
+[NOTE: Go to your gmail account, go to security, enable 2-step verification, go to apps, create app, it will generate password, copy that password and paste to EMAIL_HOST_PASSWORD]
+
+
+Create templates folder and inside it, create email_message.txt, and do
+Hello {{name|safe}}
+Here is a copy of review:
+{{review|safe}}
+
+Thank you!
+
+
+create tasks.py, and do
+from celery.decorators import task
+from celery.utils.log import get_task_logger
+from .email import send_review_email
+
+logger = get_task_logger(__name__)
+
+@task(name = "send_review_email_task")
+def send_review_email_task(name, email, review):
+	logger.info("Sent review email")
+	return send_review_email(name, email, review)
+
+
+In views.py, do
+from .forms import ReviewForm
+from django.views.generic.edit import FormView
+from django.http import HttpResoponse
+
+class ReviewEmailView(FormView):
+	template_name = 'review.html'
+	form_class = ReviewForm
+
+	def form_valid(self, form):
+		form.send_email()
+		msg = "Thanks for the review!"
+		return HttpResponse(msg)
+
+Now, in the template create a review.html with the form. Create a path for that template.
+
+Run as adminstrator the rabbitmq, open another terminal and run celery for the celery workers.

@@ -1,0 +1,44 @@
+We use super keyword when there is inheritence in Class.
+super in variable, method and constructor:
+
+super in variable:
+class Vehicle {
+	public int maxSpeed = 150;
+}
+
+class Car extends Vehicle {
+	public int maxSpeed = 100;
+
+	public void getSpeed(){
+		sout("Car's maxSpeed: " + maxSpeed);
+		=> It prints 100
+
+		sout("Car's maxSpeed: " + super.maxSpeed);
+		=> It prints 150 because super.maxSpeed means Vehicle.maxSpeed.
+	}
+}
+
+
+super in methods:
+class Vehicle {
+	public void sound(){
+		sout("Vroom Vroom")
+	}	
+}
+
+class Car extends Vehicle {
+	public int maxSpeed = 100;
+
+	public void sound(){
+		sout("SKURRTTT");
+		=> It will print SKURRTTT
+		
+		super.sound();
+		=> It will print Vroom Vroom because it is callingthe sound() of super class.
+	}
+}
+
+
+super in constructor:
+When we create a child class, it's default constructor automatically calls the super() first i.e. the default constructor of child class will always call the default constructor of parent class.
+If the parent class doesn't have default constructor, then either create a default constructor in parent class or create the similar constructor in child class and pass that parameter to super method.

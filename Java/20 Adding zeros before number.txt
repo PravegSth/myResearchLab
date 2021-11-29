@@ -1,0 +1,10 @@
+we have int n = 2;
+now, if you want to disply it as 02,
+sout(String.format("%02d", n))
+=> 02
+
+sout(String.format("%03d", n))
+=> 002
+
+sout(String.format("%010d", n))
+=> 0000000002

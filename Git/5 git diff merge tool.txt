@@ -1,0 +1,2 @@
+download git diffmerge tool.
+then we can use git difftool and git mergetool. git difftool will make it easier to see the differnce between the old file and new file. git mergetool will make it easier to merge branches if there is a merge conflict between them.

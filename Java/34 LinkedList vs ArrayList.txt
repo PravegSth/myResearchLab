@@ -1,0 +1,22 @@
+Both implements List interface.
+
+LinkedList follows the concept of Double LinkedList and ArrayList follows the concept of Dynamic Array.
+What does that mean?
+
+In ArrayList, le't say we have following values:
+index	value
+0	5
+1	7
+2	8
+3	12
+
+Here, if we want to add the new number between 7 and 8, then in the 2 index we add the new value. Now, 8 and 12 has to shift to the down indices i.e. 8 will shift to 3 index and 12 will shift to 4 index. Likewise if we want to remove 7 which is on the 1 index, now 8 and 12 has to shift to the up indices i.e. 8 will shift to 1 index and 12 will shift to 2 index.
+These shiftings take more time. So, in the ArrayList adding and removing items is time consuming.
+
+
+In LinkedList, since it follows the concept of DoubleList, here each items are stored on the node and the node has two links; one for next node and another for previous node. So, here when we need to add a new item in between two nodes or remove the existing item, only the links i.e. next and previous has to be changed, not the node itself. So, LinkedList is faster when it comes to adding and removing items in List.
+
+
+Now, to fetch the item from LinkedList and ArrayList i.e. to search or get the items, ArrayList is faster because here we know the index and we use index to search the items. But in LinkedList, we don't have index, we have nodes, so to search and fetch the item from LinkedList is time consuming.
+
+Most of the time, We use ArrayList.

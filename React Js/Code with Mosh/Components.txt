@@ -1,0 +1,49 @@
+create-react-app counter-app
+cd counter-app
+npm start
+
+we want to install bootstrap.
+Go to terminal,
+npm i bootstarp@4.1.1
+
+Go to index.js, add
+import 'bootstrap/dist/css/bootstrap.css';
+
+In src folder, create components folder. Inside components, create counter.js, He is suggesting to use counter.jsx extention for better code completion.
+counter.js or counter.jsx,
+Inside this file, we can use the shortcuts that we get from Simple React Snippetts which we installed in the beginning in the Visual studio.
+We can type imrc and tab to get,
+import React, { Component } from 'react';
+
+We can type cc and tab to get,
+class youClass extends Component {
+	state = {}
+	render() {
+	   return (  )
+	}
+}
+
+export default yourClass;
+
+We can delete the state for now, and we can return,
+render() {
+   return <h1>Hello World</h1>;
+}
+
+Now, we can go to index.js and add,
+import Counter from './components/counter';
+
+We also have to replace <App /> to <Counter /> to render it on the index.html
+
+[NOTE: In counter.js, we did import { Component }, but here we did import Counter, that is because we export Counter as default, so we don't need to enclose it with curly braces. ]
+
+In counter.js, let's add a button next to Hello World. If we have multiple html elements being returned, then we need to wrap them with <div> tag. If there are multiple lines  being returned, then we have to add ( ) in return.
+Less do,
+render() {
+  return (
+ 	<div>
+	   <h1>HEllo World</h1>
+	   <button>Increment</button>
+	</div>
+  );
+}

@@ -1,0 +1,44 @@
+When we use UserCreationForm, the form looks so ugly because it also displays all those rules for each fields. So instead of doing,
+<from method="POST">
+	{% csrf_token %}
+	{{form}}
+
+	<input type="submit" name="Create User">
+</form>
+
+
+We can either use the loop for each fields,
+<form method="POST">
+	{% csrf_token %}
+	{% for field in form %}
+		{{field.label}}
+		{{field}}
+	{% endfor %}
+
+	<input type="submit" name="Create User">
+</form>
+=> This will not display all those rules for fields. So this is one option.
+
+OR, instead of using the loop, we can retrieve each form fields like below,
+<form method="POST">
+	{% csrf_token %}
+	{{form.username.label}}
+	{{form.username}}
+
+	{{form.email.label}}
+	{{form.email}}
+
+	{{form.password1.label}}
+	{{form.password1}}
+
+	{{form.password2.label}}
+	{{form.password2}}
+	
+	<input type="submit" name="Create User">
+</form>
+
+And here, we can also use widgets to style the form fields.
+
+After closing the </form>, we can do
+{{form.errors}}
+=> This will show errors (if any) below the form.

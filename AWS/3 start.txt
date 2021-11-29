@@ -1,0 +1,41 @@
+EC2
+Go to aws free tier and sigh in to AWS mgmt console.
+
+Search for EC2
+
+Click Launch Instance
+
+Once you create Intance you can create the image or template of that instance as well using AMI (Amazon Machine Images).
+
+When you click on Launch Instance, You will be given lots of options to choose from.
+For now, click on
+Microsoft Windows Server 2019 Base (But it muse be free tier)
+You can choose t2.micro,  Click next
+Config instance details, Click next
+Add Storage: choose storage size
+
+You have Root volume which is primary, you can't choose HDD volume for root, if you want to choose HDD volume type, you have to add new volume which will be seconday and there you can choose HDD volume type.
+For now just use Root volume type with Gerneral Purpose SSD type with 30 gb size. Click next
+
+Add Tags,
+You can provide key value for sake of identification. So put key = Sample and value = Today for eg. Next
+
+Config Security Group
+Type RDP means you can access with Desktop or Remote Desktop etc. You can TCP, HTTP rule as well. You can select port range, source etc. For now let's put it default i.e. we can access our instance from anywhere. Click Review and Launch.
+Click Launch.
+
+Now it will ask you to select a key pair
+To create new pair, choose create new key pair, give key pari name eg, Praveg123 and download key pair.
+Now download and copy paste it on desktop. You have to keep it safe. Now press Launch.
+It will take around a minute to launch the instance.
+
+When you click on EC2 on you AWS mgmt tool, you will see your instances. You can select your instance and click on Actions to see what you can do with your instances.
+
+While your instance is creating, it will show Initializng on the Status Checks. After it is done initializing, select it and click Connect, now click on Download Remote Desktop File(THis is RPD part), Click on Get Password, Choose file i.e. the file you downloaded named Praveg123, then click Decrypt, now copy the password, and launch the remote desktop file, paste the password and Connect.
+
+Now, it will open windows instance in remote desktop. It is the virtual environment.
+
+In AWS, in the images, you can see the images of your instances.
+In the Elastic block store, there is Volumes, click on it, you will see your volume that you created for your instance. You can use the same volume for other instance. For that you have to stop the instance first. Then detach the image from the volume and attach another instance on that volume.
+
+NOTE: Make sure to Terminate your instance after you are done using it. Because they may charge if you don't terminate.

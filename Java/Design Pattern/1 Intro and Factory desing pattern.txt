@@ -1,0 +1,64 @@
+Design Patterns are the best practices when comes to software development.
+It is the solution for common problems.
+
+In Factory design pattern, we have a class which behaves like a factory and it will return the required object based on some condition. So, instead of showing the users what class are we using to create object, here we are using the factory which will return the object of class so that's one benifit.
+
+Also, here the users don't have to be familiar with exact class for the object. Let' say the user wants to user OS but they don't need to know each OS available. Here, they can only say they want the Open source OS or Closed source OS or other types of OS and based on that, factory will return the OS for them.
+For eg., when use say Open Source OS, the factory will return object of Android OS, when they say Closed OS, factory will return IOS, and for type factory will return Windows.
+
+
+Okay, now let's implement the above case.
+We will create an interface named OS which will be implemented by all the OS's.
+
+public interface OS {
+	void spec();
+}
+
+Now, let's create Android, IOS and Windows class which implements OS,
+
+public class Android implements OS {
+	public void spec() {
+		sout("I am Android OS")
+	}
+}
+
+public class IOS implements OS {
+	public void spec() {
+		sout("I am IOS")
+	}
+}
+
+public class Windows implements OS {
+	public void spec() {
+		sout("I am Windows OS")
+	}
+}
+
+Now, let's create Factory class,
+public class Factory {
+	OS getOS(String name) {
+		if(name == "Open")
+			return new Android();
+
+		else if(name == "Closed")
+			return new IOS();
+
+		else
+			return new Windows();
+	}
+}
+
+
+Now, in the main class,
+public class Main {
+	psvm(){
+		Factory factory = new Factory();
+		OS obj = factory.getOS("Open");
+		obj.spec();
+		=> It will print "I am Android OS"
+		   because we passed "Open" in getOS() of Factory class which returns OS type.
+	}
+}
+
+
+In the above example we could also use abstract class.

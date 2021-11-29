@@ -1,0 +1,145 @@
+In this lesson, we are going to determine different permissoins based on the different users.
+
+Scenario:
+Okay, so we have User model(Built-in) and we also create Customer model. Now, when the user of User model or let's say the superuser logs in, he can view every other pages of the website. But when the user of Customer model or when the customer logs in, he can only view his profile page.
+
+
+Let's create a customer.html in template.
+
+In the urls.py, do
+path('customer/', views.customerPage, name='customer-page'),
+
+In the views.py, do
+def customerPage(request):
+	context = {}
+	return render(request, 'account/customer.html', context)
+
+
+When we create a superuser using manage.py, that user will have the permission of Active, Staff status and Superuser status (You can view this on admin panel). But when we create the user using the UserCreationForm, that user will only have the permission of Active.
+
+In your app, create decorators.py, and do
+from django.http import HttpResponse
+from django.shrotcuts import redirect
+
+def unauthenticated_user(view_func):
+	def wrapper_func(request, *args, **kwargs):
+		if request.user.is_authenticated:
+			return redirect('home')
+		else:
+			return view_func(request, *args, **kwargs)
+	
+	return wrapper_func
+
+=> So here, we just created a function named unauthenticated_user(view_func) which we will use as a decorator. view_func is any function that will use unauthenticated_user as the decorator. So, if we use this decorator function on loginPage view, then the view_func = loginPage. Likewise, if we use this decorator function on registerPage view, then the view_func = registerPage
+
+So, in the views.py, do
+from .decorators import unauthenticated_user
+
+then, above loginPage and registerPage views, do
+@unauthenticated_user
+
+Now, remove the if and else condition from these views and only write the required code for these views, i.e. creating form and passing that form in the respective templates.
+
+Now, when the loginPage and registerPage is called, first unauthenticated_user will get called, then if the user is logged in, the user will be redirected to home page instead of redirecting to register page or login page. If the user is not logged in, then only the user will be redirected to register page or login page.
+
+
+Okay, now let's get back to the permissions.
+In the admin panel, go to Groups and add group named 'admin' & 'customer'. The user can be part of both admin and customer group.
+Now, let's say in the User model, we have two users:
+dennis => The super user
+john => The normal user
+
+Let's add dennis in admin group & john in customer group. You can do this by going into User model, click dennis, scroll down and choose the admin group and do the same for john.
+
+
+In the decorators.py, do
+def allowed_users(allowed_roles=[]):
+	def decorator(view_func):
+		def wrapper_func(request, *args, **kwargs):
+			group = None
+			if request.user.groups.exists():
+				group = request.user.groups.all()[0].name
+
+			if group in allowed_roles:
+				return view_fucn(request, *args, **kwargs)
+
+			else:
+				return HttpResponse("You are not authorized to view this page")
+
+		return wrapper_func
+
+	return decorator
+
+
+In the views.py, we set the home view with @login_required(login_url='login'). Now, we want only the admin users to be able to go inside this view. So under @login_required(login_url='login'), do
+@allowed_users(allowed_roles=['admin'])
+
+[NOTE: if we want both admin and cusomer users to go inside this view, we can do @allowed_users(allowed_roles=['admin', 'customer']), But for now let's only have admin users.]
+
+=> Now, when the user tries to go to home page, first the website will check if the user is logged in or not. If the user is not logged in, it will redirect the user to login page. 
+If the user is logged in, it will call the allowed_users decorator by passing 'admin' in the allowed_roles parameter. The decorator will check if the user has any group, if yes it will take the name of the first group of user and put it in group variable, else the name of group will be None.
+It will again check if the name of the group that the user is part of is in the allowed_roles, in this case 'admin'. If yes, user will be redirected to home page else it will say "You are not authorized to view this page".
+
+
+We can use this decorator on any views, and pass the group name in allowed_roles paramter to deterimne only those user groups can go to this views.
+
+
+Here, since the home page is the main page. Instead of displaying "You are not authorized" to customer group users, we can simply redirect them to customer profile. So allowed_users can be used for other views, but for home page, we can create another decorator to let the customer groups go to the customer profile page.
+So, in decorators.py, do
+def admins_only(view_func):
+	def wrapper_func(request, *args, **kwargs):
+		group = None
+		if request.user.groups.exists():
+			group = request.user.groups.all()[0].name
+
+		if group == 'admin':
+			return view_fucn(request, *args, **kwargs)
+
+		if group == 'customer':
+			return redirect('customer-page')
+
+	return wrapper_func
+
+Now, in the home view, replace @allowed_users to @admins_only
+
+
+Okay, so instead of going to admin panel and determine group for each user, we can use the django signal to assign a group to the user at the time of user creation.
+
+OR, for the quick fix, we can do this on our registerPage view. 
+So, in the views.py, do
+from django.contrib.auth.models import Group
+
+@unauthenticated_user  => decorator for skipping this view to authenticated user
+def registerPage(request):
+	form = CreateUserForm()
+	if request.method == 'POST':
+		form = CreateUserForm(request.POST)
+		if form.is_valid():
+			user = form.save() => It will save the user on db and also take that instance on user variable
+			username = form.cleaned_data.get('username')
+
+			group = Group.objects.get(name='customer')
+			user.groups.add(group)  => Here we added the new user into 'customer' group
+
+			messages.success(request, 'Account was created for ' + username)
+
+			return redirect('login')
+
+	context = {'form':form}
+	return render(request, 'accounts/register.html', context)
+
+
+Now, the last thing.
+We normally extend the main.html or base.html in each of our other templates. In the base.html, we will have the navigation bar.
+In the navigation bar, we might have some menu that we just want the logged in user or the authenticated user to see. For that, we put those menus, inside
+{% if request.user.is_authenticaed %}
+<li> <a> Menu 1 </a> </li>
+<li> <a> Menu n </a> </li>
+{% endif %}
+
+But, we might also have some menu that we just want the admin users to see. So, even if the user is logged in, if the user is not on the admin group, we want those menu to be hidden.
+So for that, we put those menus, inside
+{% if request.user.is_staff %}
+<li> <a> Menu 1 </a> </li>
+<li> <a> Menu n </a> </li>
+{% endif %}

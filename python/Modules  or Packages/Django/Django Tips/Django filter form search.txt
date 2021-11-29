@@ -1,0 +1,74 @@
+pip install django-filters
+
+add 'django_filters' in Installed_apps
+
+Create filters.py in your app, and do
+import django_filters
+
+from .models import *
+
+
+class OrderFilter(django_filters.FilterSet):
+	class Meta:
+		model = Order
+		fields = '__all__'
+
+
+In the views.py, do
+from .filters import OrderFilter
+
+def customer(request, pk)
+	customer = Customer.objects.get(id=pk)
+	
+	orders = customer.order_set.all()
+	order_count = orders.count()
+
+	context = {'customer':customer, 'orders':orders, 'order_count':orders_count}
+	return render(request, 'accounts/customers.html', context)
+
+=> This view will go to customer.html which will show all the Orders the customer has made based on customer id. And we want to be able to apply filter on those orders, so that we can see the orders let's say based on the status, date created, product name and so on.
+So, in this customer view, after the order_count(), do
+myFilter = OrderFilter(request.GET, queryset=orders)
+orders = myFilter.qs
+
+And, also add this to the context i.e.
+context = {'myFilter': myFilter}
+
+Now, go to the template i.e. customer.html
+Here, just above the code where we are displaying all the Orders that the customer has placed, create a form, so do
+<form method="GET">
+{{ myFilter.form }}
+=> This is give all the fields of Order model to be filterd
+
+<button class="btn btn-primary" type="submit"> Search </button>
+</form>
+
+Now, there are certain changes that we want to make. Like, we don't want it to display Customer because we are already on the customer page, then we want to type some letters and display the result that contains those letters etc.
+
+Go to filters.py, do
+from django_filters import DateFilter
+
+class OrderFilter(django_filters.FilterSet):
+	start_date = DateFilter(field_name='date_created', lookup_expr='gte')
+	end_date = DateFilter(field_name='date_created', lookup_expr='lte')
+	class Meta:
+		model = Order
+		fields = '__all__'
+		exclude = ['customer', 'date_created']
+
+=>Here, we created custom fields start_date and end_date that is related to date_created field of Order Model. In the loopup_expr 'gte' means greater than or equal to, 'lte' means less than or equal to. Likewise 'gt' means greater than, 'lt' means less than. So these two filter will let us to filter the Order based on the date that is greater than equals to & less than equals to.
+
+We also want to create a custom field so that we can look for certain letters in the fields. First, let's add a new field in Order model with CharField because so far we just have Drop down field in Order, so in the Order model, do
+note = Models.CharField(max_length=100, null=True)
+
+migrate
+You can go to admin panel and add some notes in this field for each customer.
+
+Now, in the filters.py, in the OrderFilter, do
+from django_filters import DateFilter, CharFilter
+
+after end_date,
+note = CharFilter(field_name='note', lookup_expr='icontains')
+=> 'icontains' mean look for that letter in note filed and also ignore case sensitiviy
+
+Now, in the customer, there will be Note contains field, where can type some letters and it will display those Order that contains those letters in the note field.

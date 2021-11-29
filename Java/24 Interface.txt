@@ -1,0 +1,30 @@
+In Java, we cannot have multiple inheritence. That means one class cannot inherit multiple classes. Interface helps us to achieve multiple inheritence.
+Interfaces are used to implement abstraction. So the question arises why use interfaces when we have abstract classes?
+The reason is, abstract classes may contain non-final variables, whereas variables in interface are final, public and static.
+
+Variables declared inside interface are alwayse public static and final.
+
+In the interface, we define the method for eg, we have an interface named Talk and we have a method named sayHello() inside Talk.
+public interface Talk {
+	void sayHello();
+}
+
+Now, any class that implements the interface must declare the void sayHello() and write the code inside.
+
+Now, when the class inherit class, the subclass can use the methods of superclass that are already written in the superclass. But when the class implements the interface, the methods in the interface are only defined, there is no body, so the classes that implement interface can write the body of that method based on what they want to do with that method.
+
+In the interface, we can also give the body to the method but we have to give it default access modifier. i.e.
+public interface Talk {
+	default void sayHello(){
+		sout("This is default")
+	}
+}
+
+now,
+public class Dog implements Talk {
+	
+}
+
+Here, since the sayHello() is the default method, we don't even need to create sayHello() method in Dog. If we create an object of Dog and call dog.sayHello(), we can call the sayHello() of Talk.
+
+[NOTE: If an interface has only one method, we call that Functional Interface.]

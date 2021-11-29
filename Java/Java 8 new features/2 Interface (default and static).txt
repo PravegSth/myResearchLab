@@ -1,0 +1,28 @@
+Before Java 8, in the interface, we could have only abstract method. i.e. when we create a method inside interface, it automatically becomes public abstract method. That was the difference between interface and abstract class. In the interface we can have only abstract method, but in abstract class we can have abstract method as well as normal methods.
+
+To define a method inside an interface, you use default keyword.
+interface New {
+	void add();
+	default void show() {
+		sysout("This is default method");
+	}
+}
+
+Now, java doesn't support multiple inheritance. That is class A cannot inherit class B and C. Because if same method is defined in both class B and class C, then class A will get confuse which method to run.
+That's why we had interface. Because in interface, we don't define the method we just declare it. So, no matter how many interface we implement, in the class we had to define the method by itself.
+
+But now, in java 8, in the interface itself we can define the method. So, if class A implements interface B and C, and there is same method defined in both interface B and interface C, again there is the same problem. In this case we get error. So, to solve this, we must overwrite that method in our class.
+
+Now, lets say class C extends class A and implements interface I. In both class C and interface I, we have a method show(). In the class A it is a normal method which prints A, in the interface I it is default method which prints I.
+Now, we create an object for class C and call show(). In this situation, it will call the show of class A because class has more power than interface so it will print A.
+
+
+In Java 8 or 1.8, we can also define static methods inside interface. 
+interface I {
+	static void show() {
+		sout("Hello");
+	}
+}
+
+now, we don't even need any object to call that method. we can do,
+I.show();

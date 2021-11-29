@@ -1,0 +1,15 @@
+Implicit or Builtin object:
+request (HttpServletRequest)
+response (HttpServletResponse)
+pageContext (PageContext)
+out (JspWriter) ~ PrintWriter object
+session (HttpSession)
+application (ServletContext)
+config (ServletConfig)
+
+pageContext is to set or get attribute or parameter, just like we do with session or request.
+pageContext.setAttribute("name", "Praveg");
+=> Now, this name attribute will only be accessible in the current page where it is created
+
+pageContext.setAttribute("name", "Praveg", PageContext.SESSION_SCOPE);
+=> Now, this name attribute will be accessible in all the pages that are using the same session

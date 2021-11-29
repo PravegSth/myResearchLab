@@ -1,0 +1,35 @@
+Comparison Operators.
+
+int x = 1;
+int y = 1;
+sout(x == y);
+=> It prints true
+
+sout(x != y);
+=> false
+
+We can use:
+x > y
+x >= y
+x < y
+x <= y
+
+
+Logical operators: And(&&), Or(||) and Not(!)
+int temperature = 22;
+boolean isWarm = temperature > 20 && temperature < 30;
+sout(isWarm)
+=> true
+
+boolean hasHighIncome = true;
+boolean hasGoodCredit = false;
+boolean isEligible = hasHighIncome || hasGoodCredit;
+sout(isEligible)
+=> true
+if both hasHighIncome and hasGoodCredit is false, then isEligible is also false.
+
+boolean hasHighIncome = true;
+boolean hasGoodCredit = false;
+boolean hasCriminalRecord = false;
+boolean isEligible = (hasHighIncome || hasGoodCredit) && !hasCriminalRecord;
+=> Here, either hasHighIncome or hasGoodCredit must be true and hasCriminalRecord must be false. So, isEligible will be true.

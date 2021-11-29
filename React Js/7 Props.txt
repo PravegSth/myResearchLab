@@ -48,7 +48,7 @@ class Welcome extends Component {
 	}
 }
 
-If you want to pass number as props, you need to enclise it with {}. For eg., if you want to pass 5 as a prop in Welcome.js, then you do
+If you want to pass number as props, you need to enclose it with {}. For eg., if you want to pass 5 as a prop in Welcome.js, then you do
 <Welcome number={5} />
 
 

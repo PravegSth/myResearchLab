@@ -1,0 +1,49 @@
+Filter are pluggable. i.e. we can use same fileters for any servlets. Filter are independent with each other. 
+
+home.jsp,
+<form action="add">
+	<input type="text" name="aid"> <br>
+	<input type="text" name="aname"> <br>
+	<input type="submit">
+</form>
+
+MyServlet.java,
+@WebServlet("/add")
+public class MyServlet extends HttpServlet {
+	public void doGet(..request, ..response) {
+		int aid = Integer.parseInt(request.getParameter("aid"))
+		String aname = request.getParameter("aname");
+
+		out.println("Welcome " + aname);
+	}
+}
+
+Here, if we give id 1 and name Praveg, it will print Welcome Praveg.
+But if we give id -1, it will still work. We can't give negative id, but it is working. So, we can use filter here.
+
+When we want to check for initial values, session, cookie, if the user is logged in, it is better to check them on Filters. We can do that in servlet as well, but Filter is better because filter is pluggable.
+
+Create new Filter in your project,
+Name: IdFilter,Next
+target: /add, Next, i.e. we will use this filter for /add url
+
+This IdFilter implements Filter, Here we have init(), destory() and doFilter(). we can use init() to initialize a value or object, we can use destory() to destory the value or object and doFilter() is the most important method. It is similar to doGet() doPost() of servlet.
+
+public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) {
+	//FilterChain is used if we have multiple filters for the same servlet. So after checking one filter, we will go to another and so on, and finally we go to servlet. But now we are working with just one filter.
+	PrintWriter out = response.getWriter();
+	
+	HttpServletRequest req = (HttpServletRequest) request;
+	
+	int aid = Integer.parseInt(request.getParameter("aid"));
+	if(aid>1) {
+		chain.doFilter(request, response);
+	}
+	else {
+		out.println("Invalid id")
+	}
+}
+
+Now, if we provide id less than 1, it will print Invalid id
+
+We can create another filter to check the name, for eg, the name should be more than 3 character. DO it.

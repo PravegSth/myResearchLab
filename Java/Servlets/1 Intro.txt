@@ -1,0 +1,15 @@
+Servlet takes the user request, process it and returns the html page as response.
+So user sends the request to server, server will send that request to web container i.e. Tomcat or websphere or glassfish etc. web container will choose the servlet to map that request that can be done with web.xml file which is a deployment descriptor.
+
+Servlet is a class which extends HTTP servlet, because HTTP servlet will provide you all the features you need i.e. taking the request, processing the request and sending the response.
+
+here we are dealing with xml file, but we can use annotations @WebServlet("/abc.html") to avoid using xml file.
+
+From CBL Sumanth:
+Servlet can have only default constructor. We cannot even have default constructor with any parameter. 
+If we want to print something whenever we load the servlet, instead of writing that in constructor we will write that in init method of servlet. The init method is like a alternative to constructor.
+
+response.setContentType("text/html");
+PrintWriter out = response.getWriter();
+out.print("from do Get() <br>");
+=> When we are using <br>, we have to use setContentType("text/html")

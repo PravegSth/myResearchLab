@@ -1,0 +1,40 @@
+Map has key and value. Map is implementd by HashMap and Hashtable, TreeHashMap, LinkedHashMap. HashMap is asynchronized i.e. Not ThreadSafe and Hashtable is synchronized i.e. ThreadSafe.
+
+Map map = new HashMap();
+map.put("myName", "Praveg");
+map.put("actor", "John");
+map.put("CEO", "Marisa");
+
+
+Map with generics:
+Map<String, String> map = new HashMap<>();
+map.put("myName", "Praveg");
+map.put("actor", "John");
+map.put("CEO", "Marisa");
+
+sout(map)
+=> {actor-John, myName-Praveg, CEO-Marisa}
+-> Here, the order can be different
+
+sout(map.get("myName"));
+=> Praveg
+
+Set<String> keys = map.keySet();
+=> map.keySet() will give all the keys of map.
+
+for(String key: keys) {
+	sout(key + " " + map.get(key));
+	=> It will print all the key value pairs
+}
+
+
+Another way to print all the keys and values is to use Map.Entry, Entry is the interface inside Map interface.
+
+Set<Map.Entry<String, String>> values = map.entrySet();
+for(Map.Entry<String, String> e : values) {
+	sout(e.getKey() + " : " + e.getValue());
+	e.setValue("III"); 
+	=> I don't what is this e.setValue("III") doing here, try it.
+}
+
+so entrySet() will give the entry of key and value, so from here you can get keys from getKey() and values form getValue()

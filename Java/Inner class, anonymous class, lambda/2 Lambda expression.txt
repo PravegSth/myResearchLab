@@ -1,0 +1,4 @@
+List<Integer> values = new Arrays.asList(1,2,3,4,5);
+
+Using lambda expression to print all the values,
+values.forEach(i -> System.out.println(i));

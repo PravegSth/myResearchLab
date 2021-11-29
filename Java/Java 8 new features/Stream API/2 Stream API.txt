@@ -1,0 +1,15 @@
+so in the last video we did,
+values.forEach(System.out::println);
+
+now to use stream api, we do
+values.stream().forEach(System.out::println)
+
+We can do,
+values.parallelStream().forEach(System.out::println)
+=> Here we have parallelStream(), it will automatically create the multi threads for us. If our processor has 4 cores, then it create 4 threads for parallel processing.
+
+In stream api we have lots of functions like filter(), map(), findFirst(), forEach(), reduce() etc.
+
+These functions are lazy evaluation function. That is when they are required to actually execute their function that time only they execute their tasks.
+
+

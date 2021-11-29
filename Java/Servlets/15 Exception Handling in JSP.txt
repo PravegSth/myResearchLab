@@ -1,0 +1,18 @@
+We can use try catch within <% %>. 
+But lets say we want to create a separate error page to show the errors. At the top of the page, do,
+<%@ errorPage="error.jsp" %>
+
+Create a new jsp file in webContent called error.jsp,
+In the <body>,
+ERROR
+
+Now, if there is any error in the page, it will go to error.jsp and print ERROR
+We can also use exception object in the error.jsp, but for that we need to define the error.jsp as the errorPage.
+So, at the top of the error.jsp, do,
+<%@ isErrorPage="true" %>
+
+<body>
+Error
+<%= exception.getMessage() %>
+</body>
+

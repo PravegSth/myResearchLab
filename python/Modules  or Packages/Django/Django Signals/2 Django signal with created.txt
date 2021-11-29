@@ -1,0 +1,52 @@
+We have User model. We will create a Profile model so that each user can have their profile. When the new user sign up, we want the profile to be created automatically for that model. Here, the signal comes in really helpful. So let's create a Profile model with the signal.
+
+models.py,
+from django.contrib.auth.models import User
+from django.db.models.signals import post_save
+
+class Profile(models.Model):
+	user = models.OneToOneField(User, on_delete=model.CASCADE, blank=True, null=True)
+	first_name = models.CharField(max_length=200, null=True, blank=True)
+	last_name = models.CharField(max_length=200, null=True, blank=True)
+	phone = models.CharField(max_length=200, null=True, blank=True)
+
+	def __str__(self):
+		return str(self.user)
+
+def create_profile(sender, instance, created, **kwargs):
+	if created:
+		Profile.objects.create(user=instance)
+		print("Profile Created!")
+
+post_save.connect(create_profile, sender=User)
+
+def update_profile(sender, instance, created, **kwargs):
+	if created == False:
+		instance.profile.save()
+		print("Profile Updated!")
+
+post_save.connect(update_profile, sender=User)
+
+So, here we used post_save.connect for both functions. But using the @receiver decorator might be a better option although it works the same as post_save.connect. 
+So, at the top, first import the receiver decorator,
+from django.dispatch import receiver
+
+Now, delete the post_save.connect(), and above both functions, add the decorator,
+@receiver(post_save, sender=User)
+
+Now, we wrote the signal functions on the models.py, but the django documentation recommends that we write the signal functions in a seprate file called signals.py, So let's create the signal.py in our app and copy paste all the signal functions there along with imports for User and Profile model as well.
+
+When we create a sepreate signals.py, we also need to customize this signal in apps.py to make our code work. So,
+go to app.py, and do
+class AppNameConfig(AppConfig):
+	name = 'appName'
+
+	def ready(self):
+		import appName.signals
+
+[NOTE: In the apps.py appName and AppName refers to the name of your app so change it into your app name.]
+
+Now, when we create the ready function in our apps.py, In the settings.py in Installed_apps, we have to add our app in a following way
+'appName.apps.AppNameConfig'
+
+That means, we are only providing the name of our app in the insalled_apps, the signal won't work, so we have to provide the full AppNameConfig in the installed_apps

@@ -1,0 +1,39 @@
+Install Node.js so that we can use npx and npm.
+
+Installing create-react-app package:
+npm i -g create-react-app@1.5.2
+=> i is for install, -g is for global. @1.5.2 is so that we install the same version as he is installing.
+
+He is using Visual studio.
+For easier, In Visual studio he is installing two extensions. He is installing Simple React Snippets and Prettier - Code formatter. Prettier will help to format your code nicely. To do that, you have to go to code menu -> preference -> settings
+In the User settings, add
+"editor.formatOnSave": true,
+
+Creating react app named react-app,
+create-react-app react-app
+
+Running the app on dev server:
+cd react-app/
+npm start
+It will open the app on port 3000
+
+In the react-app folder, we will have:
+node_modules which contains all the third party libraries.
+
+public where we have public assests which also contains index.html, in index.html we have <div 
+id=root> which is the container of our react app.
+
+src cotains the basic components i.e. App component. In App.js we have JSX code which displays the react logo and other texts in our home screen. JSX is like the mixture of javascript and html code. In react we have Babel which the compiler of javascript which converts the JSX into browser readable format.
+
+He deleted all the files insdie src folder and he wants to write all of them from scratch.
+He created index.js in src. index.js is the entry point of our react app i.e. it is file that opens the index.html in our broswer.
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+const element = <h1>Hello World</h1>;
+ReactDOM.render(element, document.getElementById('root'));
+
+=> We always need to import React from 'react' because Bable will use React.createElement to convert the JSX into browser readable code.
+With ReactDom we are rendering the element variable inside the element which has id 'root'. index.html has <div id='root'> so we are basically putting <h1>Hello World</h1> inside <div id='root'> </div>
+
+Now, in the browser 'localhost:3000' you will see Hello World.

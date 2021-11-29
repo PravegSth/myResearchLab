@@ -1,0 +1,77 @@
+We changed something in a file index.html, we have not yet commited the file in our local repo. But we realized that all those changes were mistake and we want to undo those changes, we can do
+git checkout index.html
+=> It will undo all the changes in index.html if we have not commited it.
+
+If we changed something in a file and we commited like this,
+git commit -m "Completed Index.html"
+
+if we do,
+git log
+=> It will show all the commits we have done.
+But we realized that we didn't completed index.html, actually we completed user.html, now we have given wrong commit message. To correct the commit message, we can do,
+-> git commit --amend -m "Completed user.html"
+
+Now, if we do git log,
+It will replace that old commit message to new commit message.
+
+Here, when we commited next time, it will also change the change history. Changing history is okay if we are the only one working on the git, but if there are other people working with the same git, then we might not want to change the history. So, for that we would have to do commit differently so that history stays the same.
+
+Now, lets say we create a file .gitignore. Now instead of creating new commit to add this file, we can make it a part of previous commit i.e. "Completed user.html" by doing this,
+git commit --amend
+=> It will open editor with the same commit message, so we can just do
+:wq
+
+Now, if we do git log
+It will still show the prevoius commit but .gitignore has been added to that commit.
+This will also change the history.
+
+
+Now, lets say we were trying to do all the commits for the user branch, but accidently we did those changes on master branch. Now, we have to move those commits from master to user branch.
+Now, when we do git log, it will show "Completed user.html" commit and at the top it will show the commit hash. So copy the first 8 or 9 characters of those hash.
+Now, switch to user branch,
+-> git checkout user
+
+Now, do
+git cherry-pick 'paste_the_hash_charcter'
+
+Now, if you do git log, it will show that "Completed user.html" on the user branch.
+But this commit still exists on the master branch, so to get rid of that commit from master branch,
+-> git checkout master
+
+Now, we have to use reset. We have git reset --soft, git reset and git reset --hard.
+Now, in our master branch we have "Initial commit" and "Completed user.html". We only want "Initial commit" to be in the master branch because other one was actually for the user branch. So, copy few characters of "Initial commit" hash and do,
+git reset --soft "paste_the_hash_charcter"
+
+Now, if you do git log, you will only see "Initial commit". But if you do git status, it will show that all the changes that we did for "Completed user.html" are still in the staging area, we can do those changes by doing commit.
+It's because we used git reset --soft.
+
+If we do,
+-> git reset "paste_the_hash_character"
+Those changes will be on the working directory i.e. we can do git add and then we can do git commit. It's because we used git reset.
+
+If we do,
+-> git reset --hard "paste_the_hash_character",
+Those changes will not be in the master branch i.e. git status will not show those changes. But if there are untracked files or directories i.e. the file or directory that we never added in the git are there, then it will still show those untracked files/direcotries in the git status.
+To get rid of those untracked files/direcotires, do
+-> git clean -df
+-d is for untracked directories and -f is for untracked files.
+
+
+Now, you should not change the git history if other people have pulled those changes already. 
+But if you need to correct some mistakes but other people have already pulled those changes, then you use git revert. git revert creates new commit by undoing the changes without rewriting the history. i.e. It will not modify or delete the existing commit, it will just create the new commit that will undo the chages of existing commit.
+
+Now, in the "Completed user.html" commit, we made some changes in the user.html file. But we want to undo all those changes. Now, if other people have pulled after that commit, then they will have the changed file. If we undo the changes in that commit, it will create problems on the git of other people. So in this case, do
+-> git log
+copy the hash of that commit
+
+-> git revert "paste_the_hash"
+:wq
+
+Now, if you do git log, you will see one additional commit that will show Revert "Completed user.html" i.e. it undid the changes of that commit. But "Completed user.html" is still there.
+
+If you do,
+-> git diff "hash_of_Completed_uset.html" "hash_of_reverted_commit"
+=> It will show the difference between those two commits i.e. what was changed while we revert that commit.
+
+-> git reflog
+=> It will show all the commits that we did with details.

@@ -1,0 +1,27 @@
+In reference, create os_demo.js
+const os = require('os')
+
+// Platform
+console.log(os.platform());
+=> This will print the platform of OS, so in windows, it will print win32, in mac it will print darwin.
+
+// CPU Architecture
+console.log(os.arch());
+=> It will print x64
+
+// CPU Core Info
+console.log(os.cpus());
+=> It will print info of CPUs of OS
+
+// Free memeory
+console.log(os.freemem());
+
+// Total memory
+console.log(os.totalmem());
+
+// Home dir
+console.log(os.homedir());
+
+// Uptime
+console.log(os.uptime());
+=> It will print the total seconds your OS has been up

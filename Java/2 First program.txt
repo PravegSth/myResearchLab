@@ -1,0 +1,12 @@
+In the Intellij, create new java project.
+Create Commnad Line App.
+
+package is the container of classes. While creating a project, we might have to create hundreds of classes, we use package to organize those classes.
+Base package name will be your domain name in reverse. For eg., if your domain is techvitals.com, package name will be, com.techvitals
+
+You can give any name to package for now. We'll discuss about package in detail in future.
+
+After creating a project, there we will have a src folder where we put our source code. Inside src, there will be a folder with the package name. Inside that, there will a file named Main.java
+
+Inside main(), we can type following to print "Hello World"
+System.out.println("Hello World");

@@ -1,0 +1,33 @@
+fetch api is build in to the browser.
+
+fetch api takes the url as the first property, and the second property is optional for other request like POST, PUT, DELETE instead of GET request.
+
+fetch('https://reqres.in/api/users')
+=> here we are giving a fake url, so it will return all the users in that website
+
+fetch('https://reqres.in/api/users/1')
+=> It will return first user of that website
+
+fetch is a promise based api.
+
+fetch('https://reqres.in/api/users')
+  .then(res => console.log(res))
+=> fetch will return the response, so here we are displaying the response, it will display body, status, ok: true/flase etc. We want to read the body of data, for that we need,
+
+fetch('https://reqres.in/api/users')
+  .then(res => res.json())
+  .then(data => console.log(data))
+=> We called res.json() which will return another promise with data.
+
+
+Now, lets use POST method for creating a user in that url,
+fetch('https://reqres.in/api/users', {
+	method: 'POST',
+	headers: {'Content-Type': 'application/json'},
+	body: JSON.stringify({
+	    name: 'User 1'
+	})
+}).then(res => {
+      return res.json()
+  })
+  .then(data => console.log(data))

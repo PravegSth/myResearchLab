@@ -1,0 +1,16 @@
+primitive data type:
+int, float, double, char
+
+Above data types are not objects. Java is an object oriented programming. Java says everything should be an object.
+
+So, for every primitive data type we have wrapper classes.
+Integer, Float, Double, Character etc
+
+int i = 5;
+Integer ii = new Integer(i); //Boxing
+Integer jj = i; //Auto Boxing
+
+int j = jj.intValue(); //Unboxing
+int k = jj; //Auto Unboxing
+
+Okay, now if we compare int and Integer, int is faster than Integer. So, while using loops, we should go with int or primitive types, but while defining variables, Wrapper classes are recommended because Java is an object oriented programming.

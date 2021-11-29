@@ -1,0 +1,18 @@
+Create django project. the name of django project is todo_drf. Create an app called api which has the rest framework for GET, POST, PUT, DELETE todo tasks. 
+Create a react app on desktop named frontend. Inside frontend/src/App.js, delete the function because we want to create class based component, so do
+class App extends React.Component{
+	render(){
+		return(
+		   <div className="container">
+			<div id="task-container">
+			    //// see the source code
+			</div>
+		   </div>
+		)
+	}
+}
+
+In frontend/src/App.css, write your own css stylings //see source code
+
+In fronent/public/index.html,
+import the bootstrap cdn.

@@ -1,0 +1,28 @@
+function inside a class is called method.
+
+psvm() {
+	sayHello();
+	sayHello();
+	sayHello();
+}
+
+public void sayHello() {
+	sout("Hello World");
+}
+
+=> Here, we created a method sayHello() which is a void i.e. it doesn't return anything, and it also doesn't take any parameters. We are calling this method 3 times from our main(), so it will print "Hello World" 3 times on the console.
+
+
+Method with parameters:
+public void sayHello(String name) {
+	sout("Hello " + name);
+}
+=> Here we can pass one parameter for name variable which is a String variable. so,
+sayHello("Praveg");
+=> Hello Praveg
+
+
+Method with return statement:
+public String sayHello(String name){
+	return("Hello " + name);
+}

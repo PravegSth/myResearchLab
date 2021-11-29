@@ -1,0 +1,4 @@
+We use 'final' keyword to create constant.
+
+final float pi = 3.14F;
+now, we cannot change the value of pi.

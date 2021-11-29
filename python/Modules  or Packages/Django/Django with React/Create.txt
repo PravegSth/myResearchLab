@@ -1,0 +1,76 @@
+First create a django project let's say todo.
+Now, go to cmd, (THe location is in Desktop in tutorial), and create a react app named 'reactapp',
+npx create-react-app reactapp
+
+Go to desktop, find reactapp folder. Move that reactapp folder in the base directory of the django project.
+Now, in cmd, go to the \todo\reactapp\ and type following command to create build directory,
+npm run build
+
+Go to settings.py, In the TEMPLATES, in 'DIRS', do
+'DIRS' [
+	os.path.join(BASE_DIR, 'reactapp/build'),
+]
+=> here we added the build folder to look for templates by django
+
+Go to bottom, and do
+STATICFILES_DIR = [
+	os.path.join(BASE_DIR, 'reactapp/build/static'),
+]
+=> This is to access the static files of reactapp
+
+Go to urls.py, do
+from django.views.generic import TemplateView
+
+Add urlpattern,
+path('', TemplateView.as_view(template_name='index.html')),
+=> here we are setting our default page to be the index.html of reactapp which is inside build. Because we added build directory to TEMPLATES, it will find this index.html from there.
+
+Now, when we go to home page, we get react default page.
+Now, go to reactapp/src/App.js and open App.js, delete eveything that is inside <div className="App"> </div> and put your code. So it will look like this for the todo app,
+<div className="App">
+  <div className="center-column">
+     <div className="item-row">
+	<span>One</span>
+     </div>
+
+     <div className="item-row">
+	<span>Two</span>
+     </div>
+
+     <div className="item-row">
+	<span>Three</span>
+     </div>
+  </div>
+</div>
+  
+
+Now, go to reactapp/src/App.css, replace all the css with your own styles, so here is the css of todo app,
+body{
+	background-color: #282c34
+}
+
+.center-column{
+	width: 600px;
+	margin: 20px auto;
+	padding: 20px;
+	background-color: #fff;
+	border-radius: 3px;
+	box-shadow: 6px 2px 30px 0px rgba(0,0,0,0.75);
+}
+
+.item-row{
+	background-color: #11a5c0;
+	margin: 10px;
+	padding: 20px;
+	border-radius: 3px;
+	color: #fff;
+	font-size: 18px;
+	font-weight: 900px;
+	box-shadow: 0px -1px 10px -4px rgba(0,0,0,0.75);
+}
+
+To save all these changes, we have to run build again, so, go to cmd, 
+cd Desktop\todo\reactapp
+npm run build
+
+Now, in the home page of our django project app, we will see our One Two Three todo tasks.

@@ -1,0 +1,31 @@
+Implicit casting & Explicit casting.
+
+Implicit casting is automatic casting,
+short x = 3
+int y = x + 2
+=> Here short and int both are integer values, so it will automatically does the casting.
+
+double x = 1.1;
+int y = (int)x + 2;
+=> Here, x is double, so to include it on integer, we have explicitly cast it into int that's why we did (int)x, so here x is converted to integer.
+
+[NOTE: when we are converting the data type from smaller into bigger, we don't need type casting but we need for vice versa]
+int a = 10;
+double d = a;
+
+double a = 10.23;
+int b = (int) a
+
+
+Now, we can't convert the different types of data type like above. For eg., if we have to convert string into interger, we cannot do following:
+String x = "1";
+int y = (int)x + 2;
+
+To convert String into integer, we have to do following:
+String x = "1";
+int y = Integer.parseInt(x) + 2;
+sout(y) => 3
+
+String x = "1.1";
+double y = Double.parseDouble(x) + 2;
+sout(y) => 3.1

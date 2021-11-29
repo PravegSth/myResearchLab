@@ -1,0 +1,32 @@
+AWS Compute Domain:
+Following are the 3 main services in the compute domain:
+EC2, Elastic Beanstalk, AWS Lambda
+
+With EC2, you get a raw server, it can be windows, linux or mac as well. It is like your pc but working remotely. You can use it any manner, like you can configure it to be a web server, or to be a worker to your environment etc.
+
+Elastic Beanstalk
+It is an automated version of EC2. So with Elastic beanstalk, you don't get access to the OS, but you still hava a control over the configuration of your system, so you can choose what kind of instance you want to launch. 
+Elastic Beanstalk is used to deploy an application. So you just upload your code and your application will be deployed on AWS architecture.
+
+AWS Lambda
+it is also automated version of ec2. With aws lambda, you don't even have the choice to choose what kind of configuration you want with your server. So, here you just upload your code and it executes.
+Here, you can only execute background tasks. It is not for deploying your application.
+Here, depending on your work load, the server configuration is assigned to you.
+
+AWS lambda is also called serverless compute service, because here you are not choosing the configuration for your server. Here, you can just put the code and it runs. But note that lambda can only be used to execute background tasks.
+
+So, that's the difference between Elastic beanstalk and lambda, Elastic beanstalk is used to deploy the application while lamda is only for executing the background tasks.
+
+
+How can we use these services?
+Using AWS SDK(Software dev kit). AWS SDK is the API which are used by developers to connect to the desired service that they want. 
+We have to use IDE to use these SDK. As of now, we can use either Eclipse or Visual Studio.
+
+Let's see how we can connect SDK with Eclipse. We will use java to connect to lamda.
+
+Open Eclipse, click on Help and click on install new software.
+In Work with:, type aws.amazon.com/eclipse
+it will list you all the tools available
+Select All and Click Finish.
+It will take some time, then it will integreate all the sdks.
+Now, you will get the aws button on the eclipse.

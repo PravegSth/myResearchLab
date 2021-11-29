@@ -1,0 +1,60 @@
+When we are not sure if the code will generate some error or exception, we should put that code inside try catch block. For eg., if we want to divide a variable with another variable, if the dividend is 0 it will generate error so that division part must be inside try catch block.
+eg,
+
+psvm() {
+	int i,j,k = 0;
+	i = 8;
+	j = 0;
+	try {
+		k = i/j;
+	}	
+	catch(Exception e) {
+		sout(e) => it will print the system error msg i.e. in the java format i.e. ArithmeticException
+		sout("Cannot divide by zero") => here we are printing our custome error msg
+	}
+	sout(k);
+
+	=> if j was not 0, then there we won't have any error so catch block will not be executed.
+}
+
+
+Another example,
+int i,j,k = 0;
+i = 8;
+j = 0;
+int[] a = new int[4];
+try {
+	k = i/j;
+	for(int c = 0; i<=5; i++) {
+		a[0] = c+1;
+	}
+}
+catch(Exception e) {
+	sout(e)
+}
+
+=> Here, j is 0 so in the first line of try block it will get error so it will break the try block i.e. the for() part will be ignored and it will go to catch and print the AirthmeticExcpetion error.
+If, j is 2, then i/j has no error, but now in the for() we will get ArrayIndexOutOfBoundException, so it will go to catch block and print the ArrayIndexOutOfBoundException error.
+Now, instead of using same catch block, we can use different catch block for different kinds of exception.
+int i,j,k = 0;
+i = 8;
+j = 0;
+int[] a = new int[4];
+try {
+	k = i/j;
+	for(int c = 0; i<=5; i++) {
+		a[0] = c+1;
+	}
+}
+catch(ArithematicException e) {
+	sout("Cannot divide by zero");
+}
+catch(ArrayIndexOutOfBoundException e) {
+	sout("Array size is excedded");
+}
+
+SO, if you don't know what type of other exception your code can throw, you can just write following catch block after defining all the possible exception catch block first.
+catch(Exception e) {
+	sout("Unknown exception")
+}
+

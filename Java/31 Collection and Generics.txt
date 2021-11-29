@@ -1,0 +1,68 @@
+Collection is an interface which is extended by many interfaces like List, Set, Map etc. We can also call it Collection API package.
+
+Collection values = new ArrayList();
+=> We are creating the collection of Object. We can add any data type value.
+values.add("Praveg");
+values.add(25);
+values.add(1000.00);
+
+Now, to get all the values, we can either use the for each loop or use iterator.
+Iterator i = values.iterator();
+Here, Iterator is an interface and iterator() is a method in Collection which returns the object of Iterator.
+
+sout(i.next());
+=> Praveg
+sout(i.next());
+=> 25
+sout(i.next());
+=> 1000.00
+
+Here, we are using next() three times to get all three values. We can use hasNext() to get all the values at once.
+while(i.hasNext()) {
+	sout(i.next());
+}
+
+Using foreach loop,
+for(Object i: values){
+	sout(i);
+}
+
+Using foreach with lambda expression,
+values.forEach(i -> System.out.println(i));
+
+Using forEach loop (Using Stream API that uses Lambda Expression),
+values.forEach(System.out::println);
+
+Collection<Integer> num = new ArrayList<Integer>();
+OR
+Collection<Integer> num = new ArrayList<>();
+=> ArrayList implements List interface which extends Collection interface so, indirectly ArrayList also implements Collection. We use this to create Resizable array. here <Integer> is the generics. You can use <Double>, <String>, <Float>, <Boolean> as well. Collection does not work with index of elements, so we cannot access or modify the elements here based on the index. For that we have to use List interface.
+
+List<Integer> num = new ArrayList<>();
+=> Now we can create resizable array and also access and modify the list items using the index of elements.
+If we do
+List num = new ArrayList();
+=> Here we are not giving it any generics, so here the it takes the Object type which is the base class for all the classes. so we can add any thing her like,
+num.add("Praveg");
+num.add(25);
+Here, we are not getting type safety because we don't know what type the num actually accept. So, to achieve type safety we use generics.
+
+List<Integer> num = ArrayList<>();
+num.add(25);
+num.add(35);
+num.add(45);
+
+Here, we are using add() to add new items. Instead of using add() to add values in ArrayList, we can initialize values to ArrayList at the time of creation,
+List<Integer> values = Arrays.asList(25, 35, 45);
+
+Set<Integer> num = new HashSet<>();
+=> In List, we can have same list items multiple times, but in Set we can only have unique items i.e. no duplicate values. ArrayList does not implments Set, but HashSet implements Set, thats why we are providing the HashSet type for creating Set object "num". In HashSet, the items will be stored in random order.
+
+Set<Integer> num = new TreeSet<>();
+=> In TreeSet, the elements are stored in sorted order. i.e. if you pass 5,4,3,2,1 the TreeSet will store it as 1,2,3,4,5.
+
+Map:
+In Map, we have key and value. It is like the dictionary of Python. Map is an interface which is implemented by HashMap and Hashtable class.
+Map<Integer, String> values = new HashMap<>();
+Here we created a HashMap that takes Integer as Key and String as a Value.
+HashMap is Asynchronized and Hastable is synchronized.

@@ -1,0 +1,38 @@
+JDBC is used to connect Database from Java.
+7 steps:
+1 - import the package
+2 - load and register the driver (Diff database has diff driver, you need jar file)
+3 - establish the connection
+4 - Create the statement
+5 - execute the query
+6 - process the result
+7 - close the connection
+
+
+For MySQL driver, In netbeans, we have a built-in tool for that. But for Eclipse, we need to download jar file for mysql-connector and store it on libraries.
+
+
+For eg, we have a databse with a table 'student' with following fields and we want to fetch the data:
+id	name
+1	praveg
+2	jaivik
+3	binod
+4	sarswoti
+
+We will do,
+import java.sql.*;
+
+main() {
+	Class.forName("com.mysql.jdbc.Driver");
+	Connection con = DriverManager.getConnection("URL", "Username", "Password");
+	Statement st = con.CreateStatement();
+	ResultSet rs = st.executeQuery("select * from student");
+
+	while(rs.next()) {
+		sout(rs.getInt(1) + " " + rs.getString(2));
+		=> becasue id is int and it's the first column so getInt(1) and getString(2)
+	}
+
+	st.close();
+	con.close();
+}

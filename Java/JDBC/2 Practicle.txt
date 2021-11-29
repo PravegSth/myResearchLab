@@ -1,0 +1,83 @@
+mysql connector jar
+You can download it from mvnrepository.com
+
+Right click on your project -> build path -> configure build path -> Add external jar and select the jar file
+
+Now, let's create a mysql database. Install Mysql server to your computer. You can download mysql workbench which is a GUI tool which helps you to create database and tables.
+Create a database named Demo and table students with id and name.
+
+Main class,
+
+import java.sql.*
+
+public class Main {
+	psvm() throws Exception {
+		String url = "jdbc:mysql://localhost:3306/Demo";
+		String uname = "root";
+		String pass = "";
+		
+		// Load the driver on your project
+		Class.forName("com.mysql.jdbc.Driver");
+
+		[Class.forName will load the class, i.e. when we load a class 
+		it will execute the static block of that class. Here we are executing static block of 
+		Driver class.]
+		
+		Connection con = DriverManager.getConnection(url, uname, passs);
+
+		Statement st = con.createStatement();
+
+		//Let's fetch the data
+		ResultSet rs = st.executeQuery("select username from student where userid = 3");
+
+		//the rs pointer is always before the data, so we need to point it next	
+		rs.next();
+		
+		String name = rs.getString("username");
+		OR
+		String name = rs.getString(2);
+
+		sout(name);
+
+		st.close();
+		con.close();
+	}
+}
+
+To fetch the entire table,
+ResultSet rs = st.executeQuery("select * from student");
+String userData = rs.getInt(1) + " : " + rs.getString(2);
+
+while(rs.next()){
+	sout(userData)
+}
+
+
+To insert data in database, you don't need ResultSet,
+int count = st.executeUpdate("insert into student values (5, "Krishna"));
+=> It returns total number of rows affected
+
+sout(count + "row(s) affected"); 
+
+Here, if we want to store the query in some variable,
+int userid = 5;
+String username = "Navin";
+String query = "insert into students values (" + userid + ",'" + username + "')";
+
+int count = st.executeUpdate(query);
+
+Here, we have to use + and "", which is tedius to use. So, instead of Statement, we can use PreparedStatement.
+We must use PreparedStatement when the query is predefined but only the values for that query will change.
+
+int userid = 6;
+String username = "Dipali";
+String query = "insert into student values (?,?)";
+
+PreparedStatement st = con.prepareStatement(query);
+st.setInt(1, userid);
+st.setString(2, username);
+int count = st.executeUpdate();
+
+sout(count + "row(s) affected");
+
+We can also use Update and Delete query in the same way.
