@@ -20,6 +20,7 @@ Then when you pull the branches, you can use your username and that token.
 username: PravegSth
 password: <paste the token>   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
 
+another token: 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
 
 To restart the dns on robot. (This is not a GIT stuff)
 sudo systemctl restart dnsmasq
