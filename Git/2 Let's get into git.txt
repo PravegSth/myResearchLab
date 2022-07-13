@@ -9,7 +9,7 @@ For example purpose,
 -> Write a simple html code in index.html
 
 -> git init => It will initialize local repository in myapp by creating .git folder
--> git config --global user.name 'Praveg Sth'
+-> git config --global user.name 'PravegSth'
 -> git config --global user.email 'pravegnsth@gmail.com'
 => Here we setup our username and email
 

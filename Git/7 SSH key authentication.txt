@@ -14,6 +14,12 @@ Copy paste your public key on GitHub (Settings -> SSH and GPG keys -> New SSH ke
 Test your ssh connection:
 ssh -T git@github.com
 
+If ssh key doesn't work. And you are still using https url instead of ssh url, you can use personal access tokens instead of your password.
+To generate that token, go to Settings -> Developer Settings -> Personal access tokens and a gnereate a token.
+Then when you pull the branches, you can use your username and that token.
+username: PravegSth
+password: <paste the token>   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
+
 
 To restart the dns on robot. (This is not a GIT stuff)
 sudo systemctl restart dnsmasq

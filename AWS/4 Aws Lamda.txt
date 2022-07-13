@@ -13,7 +13,7 @@ it is also automated version of ec2. With aws lambda, you don't even have the ch
 Here, you can only execute background tasks. It is not for deploying your application.
 Here, depending on your work load, the server configuration is assigned to you.
 
-AWS lambda is also called serverless compute service, because here you are not choosing the configuration for your server. Here, you can just put the code and it runs. But note that lambda can only be used to execute background tasks.
+AWS lambda is also called serverless compute service, because here you are not choosing the configuration for your server. Here, you can just put the code and it runs. But note that lambda can only be used to execute background tasks (like logging, system monitoring, scheduling).
 
 So, that's the difference between Elastic beanstalk and lambda, Elastic beanstalk is used to deploy the application while lamda is only for executing the background tasks.
 

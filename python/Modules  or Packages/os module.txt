@@ -6,6 +6,16 @@ os.chdir('C:\D drive\Python\Projects\Day1') -> changing directory
 
 print(os.listdir()) -> prints files and directories of cwd or pwd
 
+To print directories only,
+for item in os.listdir():
+    if os.path.isdir(item):
+        print(item)
+
+To print files only,
+for item in os.listdir():
+    if os.path.isfile(item):
+        print(item)
+
 make directory
 os.mkdir('OS-Demo') -> create directory named OS-Demo
 os.makedirs('OS-Demo2/sub-dir-1/sub-dir-2') -> create OS-Demo2 and creae sub-dir-1 inside that and also sub-dir-2 inside sub-dir-1
